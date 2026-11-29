@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.47.171.185
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795772965;
-	b=o5FRvA0fxur2ZH0Lm5Lgdv2tJ9lINcdnbjOVN6A/O+MfvIstD4Z+m3E7a/tP7u2TXXBS
-	 dl42GB6SZrj+koUzA1xK4D5lTlgC1MNcYhMZ3WDiBeSZe1UcUlCcHoX+imowls5lXVKWY
-	 SXSn1TT1vIvIZNmvqGROGAa3uRy/01dt57WFkxk0qFYG9bxFVOGY4pu49dZisDnh0039x
-	 siAFvZq3S4NbT/ruUrx9Pw5WhzzO2ytFuH6C/t1kR+ck61BCK15y6c6PC7xHPCeABF6a8
-	 uq32FVuCQe8v4c34L0KUC5fND4kbWbK9BbaCacq352wOp+nzueTeuJYkX3pyNwhGuyA==
+	t=1795957399;
+	b=I9juN/T3aR2byHKGvOTT6odIdqf6c3CXu4egPA4UDpoenohsTSa3NAzNgMOGVeMCTGU5
+	 Qyggde7pNYACQHptrOIV6awyI1WzX3M5bWAiP/oXy80xjK4gUPglCPfiEi8sIOItlxekw
+	 l3tRkRHf5fwVJlAFoVuWTyFmsX4dyNbRV3AQaB1D6wFiYrlHTQWWY83qZDI5Tb5AfqQIo
+	 9wTKpFYH+iX76BH9N3cZj5xEwoZwklqEtulG5z5hhLGODM++gi84eV1Fr98LlTYfQdPVQ
+	 J1c493udqFGvFHj+Cg3VtPIKqrd5rq4vgMQUMDiE18Olkz+uhSN53LmS9LVlvrC4fHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795772965;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Vd7ZQm1Iub6VBWC9SEDsd/uEgDH56WnOYPS/1GTzNX0=;
-	b=0nT2gUIgVi/xBCTbz9Nv1mXOiqnjh8phZ8NcR5DlQClk6noeJfZ+lALqCKb4c0FusFKo
-	 lYNy7SogQAfxqrNz7W/+ffmWs7LabO3sNesv8qBc8MsAgj7ZwPGZSENs5Qmldznx27goo
-	 5jTtzBj1k8adiRGpRfgpIbnDfz1+n/FlqbeC+/wm81yWGkX5OJVgjYZ5t7t7PIa1FfK2t
-	 ngNaCOMHwyCB5ROeY9He2AeCnYFDxePTM98XMrDdnWFt8UJDgxzvADIDxK0gaG2l11irR
-	 f7+qU8luSgqYsrW/krQRswScdyLlEvCnWj56o9eGXRCZjs9yvCWxSdCJBL4IR8AExZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795957399;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=V4hAEtFh3pM3UInC8YGBEWyG3/gZXdMMNx4v59GTCKc=;
+	b=yCGLrL85lrqjbihP75Fx5kofYlHfMkIv/S9QkCkSnQQdJScvt6q/KUjcBfNXbyslnY2v
+	 eWQ8N+2RCszeLJ3jz7fCaXQVaIf8cEOXqrDnZhr2Bp4qE4/ZWzWc7OIFjIVitlc9Kzy3T
+	 wAT4/ANjGJ+R6EYOtgOeOWBdNkGx6BX/lt14tQ/TUzH/KP/Sa5ycnOT47vikVMpDDsRvI
+	 YvlpiWiIuQRnjzFn33wh3PxP0sMvjCLSdtQGGup9PV5aEDfCA/STwBPcnXQ8T2VB46BV8
+	 O2ZRbaeDMsfKvh1mw52TWagFEka6CyrA0qEnL1wgAczeRUCiYZQoYYh90ZWCZynHLzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=datenfreihafen.org;
-	spf=pass smtp.mailfrom=datenfreihafen.org;
-	dkim=pass header.d=datenfreihafen.org header.i=@datenfreihafen.org header.a=rsa-sha256 header.s=2021 header.b=kuIe27Rk;
-	arc=none smtp.remote-ip=78.47.171.185
-Received: from proxima.lasnet.de (proxima.lasnet.de [78.47.171.185])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="W/zvBhlC";
+	arc=none smtp.remote-ip=109.224.244.16
+Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E81B6606A31C;
-	Fri, 27 Nov 2026 09:49:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E81B6606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=datenfreihafen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=datenfreihafen.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB00C606A31C
+	for <linux-wpan@vger.kernel.org>; Sun, 29 Nov 2026 13:03:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB00C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=datenfreihafen.org header.i=@datenfreihafen.org header.a=rsa-sha256 header.s=2021 header.b=kuIe27Rk
-Received: from [192.168.2.30] (unknown [46.253.254.165])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: stefan@datenfreihafen.org)
-	by proxima.lasnet.de (Postfix) with ESMTPSA id 9258AC03CB;
-	Fri, 27 Nov 2026 10:49:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=datenfreihafen.org;
-	s=2021; t=1795772955;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Vd7ZQm1Iub6VBWC9SEDsd/uEgDH56WnOYPS/1GTzNX0=;
-	b=kuIe27Rk37jREZkdWxM1emblDWN6XmlzvqdZ9n8DQpziqtDucavvfStVCVRNszuYLLu1k/
-	o9u5LbEUvfAtvLqRA+MJ0wQ9UxsEPVxMAXE6jC6ft/dREA2RoWwpFyHOQhFtrsArdfDCNk
-	sH+4cY/+7GVKDQ9zhsP6Syyd2Hlh8LXAVGu0S/66VPKAcxKNcM/q4yZUlW+YZ529rg/j71
-	MKlHglwY/fQmRF8G51m8Q9AnV5KkmUS/PdlgDhgE/X2CijCg7VS+VA6vDTLI3TiPbEeW/O
-	H9Fl9etRvKHtCrth/2GJlvg+XBoDm87rmQxPaRGtNf9PTW0alnLV+8dNX6jp6w==
-Message-ID: <9609d9b9-9dfa-40bd-8d67-27a7f8d64806@datenfreihafen.org>
-Date: Fri, 27 Nov 2026 10:49:14 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=W/zvBhlC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1795957395; x=1796216595;
+	bh=V4hAEtFh3pM3UInC8YGBEWyG3/gZXdMMNx4v59GTCKc=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=W/zvBhlC8+xCcmTQs5/pCxIxZXI5Pqz79XznFy9hXOviB7tby+L7zuLuZ+Yh7hT6q
+	 KZ6gVAiqfoyfgaXIkxlNZk90kHOTS6Z8eARkJPTKfey7XAkU75PRLMDk1VEWrn8/OB
+	 l7z0HMKF5jinvLpvvktWbSi5ybKk+VWdnCBhNtOq4f5yQ7uoElyPD88usNqRD0S4uu
+	 27NBIfYGyksv7Kjy2S0jp3G2Rc1SchTSMDw6EzmdOelzvrnvVBZKIa1IwnAYgHGeQZ
+	 tXzBMNqpx7HWVhu7ILZYUWHJZ/aKm7GUW9VxJj50D9Og4V5kShQl/0X/XqSmEqyPUm
+	 k/kYvVh251FHg==
+Date: Sun, 29 Nov 2026 13:03:09 +0000
+To: miquel.raynal@bootlin.com, alex.aring@gmail.com, stefan@datenfreihafen.org
+From: leegun25@proton.me
+Cc: linux-wpan@vger.kernel.org, netdev@vger.kernel.org
+Subject: [PATCH net v2 1/2] mac802154: free the skb when MLME TX is rejected
+Message-ID: <179595738440.2351517.6900122072700162037@proton.me>
+Feedback-ID: 167971190:user:proton
+X-Pm-Message-ID: cb45b2daf4e2f0724be60aca0a2d53cd5296a55a
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -63,73 +61,62 @@ List-Unsubscribe: <mailto:linux-wpan+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mac802154: Cancel scan work synchronously during hardware
- teardown
-To: Miquel Raynal <miquel.raynal@bootlin.com>,
- Jakub Kicinski <kuba@kernel.org>
-Cc: Aryan Arora <aryanarora.w1@gmail.com>,
- Alexander Aring <alex.aring@gmail.com>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@google.com>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, David Girault <david.girault@qorvo.com>,
- linux-wpan@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- syzbot+19cbce4cc656ecd4febc@syzkaller.appspotmail.com
-References: <20261012120934.64632-1-aryanarora.w1@gmail.com>
- <87v77626rq.fsf@bootlin.com> <20261019190736.33bc37e6@kernel.org>
- <87a4n8rczw.fsf@bootlin.com>
-From: Stefan Schmidt <stefan@datenfreihafen.org>
-Content-Language: en-US
-In-Reply-To: <87a4n8rczw.fsf@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hello Jakub, Miquel, Alex,
+>From 0fb563b521939707808b720d3e5801b3370c97f2 Mon Sep 17 00:00:00 2001
+From: Lee Keon-Hyeong <leegun25@proton.me>
+Date: Fri, 27 Nov 2026 11:42:37 +0900
+Subject: [PATCH net v2 1/2] mac802154: free the skb when MLME TX is rejecte=
+d
 
-On 11/16/26 16:51, Miquel Raynal wrote:
-> On 19/10/2026 at 19:07:36 -07, Jakub Kicinski <kuba@kernel.org> wrote:
-> 
->> On Mon, 12 Oct 2026 19:00:41 +0200 Miquel Raynal wrote:
->>> I thought this had already been fixed but apparently not.
->>
->> FWIW / in case it's falling thru the cracks - we're expecting Stefan
->> to pick up mac802154 patches. Please shout if that's incorrect.
-> 
-> Stefan will probably explain it better than me, but he has been our main
-> "sink point" :-) and has been handling the pull requests for many
-> years. Unfortunately he reached out to us recently stating that he was
-> lacking time for the maintainance.
+ieee802154_mlme_tx_locked() returns -ENETDOWN on two paths before
+passing the skb to ieee802154_tx(). Its callers expect it to consume
+the skb, so both paths leak it. Free the skb before returning.
 
-Indeed. Very obviously I have been missing in action on this role again 
-and again. Reality is that I simply do not have the time for this 
-anymore. :/ Time to hand over.
+I found this during an LLM-assisted review of the MLME TX error
+paths. An earlier review of beacon TX also noted the leak.
 
-I sent a pull request yesterday with some of the pending patches that 
-had been reviewed by Miquel already.
+The association tests exercised only successful transmissions. I did
+not test either error path or run the in-tree selftests.
 
-There is another one coming up next week. (currently ~30 patches pending 
-in patchwork). Once I am done through them I will send my last pull 
-request. And afterwards the removal from MAINTAINERS.
+Link: https://lore.kernel.org/linux-wpan/179370015236.488856.90621354054915=
+25675@kernel.org/
+Fixes: ddd9ee7cda12 ("net: mac802154: Introduce a synchronous API for MLME =
+commands")
+Fixes: 4f790184139b ("net: mac802154: Add a warning in the slow path")
+Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
+---
+ net/mac802154/tx.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-> Right now there is a bit of backlog since I was off the past weeks, I am
-> catching up on the ieee/mac802154 reviews (except llsec and 6lowpan,
-> where Alexander has a lot more knowledge).
-> 
-> I believe the flow that works best is if you (net maintainers)
-> "continue" applying the patches directly, especially since these days
-> there are only AI bug fixes. We can definitely re-instate a formal
-> pull-request relationship between us as soon as there are new "features"
-> being discussed. We (wpan folks) will do our best to respond with timely
-> feedback/reviews.
+diff --git a/net/mac802154/tx.c b/net/mac802154/tx.c
+index 4d13f18f6..af5003b93 100644
+--- a/net/mac802154/tx.c
++++ b/net/mac802154/tx.c
+@@ -147,14 +147,18 @@ int ieee802154_mlme_tx_locked(struct ieee802154_local=
+ *local,
+ =09ASSERT_RTNL();
+=20
+ =09/* Ensure the device was not stopped, otherwise error out */
+-=09if (!local->open_count)
++=09if (!local->open_count) {
++=09=09kfree_skb(skb);
+ =09=09return -ENETDOWN;
++=09}
+=20
+ =09/* Warn if the ieee802154 core thinks MLME frames can be sent while the
+ =09 * net interface expects this cannot happen.
+ =09 */
+-=09if (WARN_ON_ONCE(!netif_running(sdata->dev)))
++=09if (WARN_ON_ONCE(!netif_running(sdata->dev))) {
++=09=09kfree_skb(skb);
+ =09=09return -ENETDOWN;
++=09}
+=20
+ =09ieee802154_tx(local, skb);
+ =09return ieee802154_sync_queue(local);
+--=20
+2.56.0
 
-As you already discussed it would be good if Alex and Miquel review for 
-their respective areas, add the tag and net team picks up the fixes 
-directly into the net tree.  Miquel also already offered pull-request 
-for new functionality and bigger changes, when they appear.
-
-Thanks to everyone taking on some of these!
-
-regards
-Stefan Schmidt
 
