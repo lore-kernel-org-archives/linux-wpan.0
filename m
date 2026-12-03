@@ -1,33 +1,33 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.47.171.185
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213774;
-	b=rDNLGbXwoTJMjWMDX83ZOMN7zZzjStoBxUjmZgASzH+tNYuUutWgmo4vPNQDitMsCUkb
-	 gF31HpbTn6v+ZjA7UY6LQja8IRy8R3C1wIYXQH6t+JJg2yHHMmSHwBZrwzoH+oIPomhUS
-	 wnoe1C552lCJ21vGXbGq/yzu08B0lVi6GYECC3MiRN+JdMR5Jq5BPBgw5uuKrdKMjGUds
-	 Y8X8vhJRG/61+1omQ2jnCxA+uvrqoivusuAHy7QlKaLxye6kkwrYoGhFWlptAJ0FIi+MW
-	 7qUsCxiBxOxDGREm0jTxpZ9+H4+I8iBI15RibPUPzYG7ZHLZXAnY2K7oAb7U1iWOsXA==
+	t=1796284787;
+	b=a/Cs7O12Hn1ATfIms8yyQpVCLAs5ljGdempuYtuNU9Ppql7Y4PeyVuszLqdZ3LSZXH1X
+	 lMtAkFM+W70WSoQubcALZVIqPqU5J69ZaXrvMTd6hmLbeY+MXpJyOsBrvAA6FG8cfXp7v
+	 9AdVE1MqUFywSQdy17VBTDuZ/zZC3R+VFDPqXlTkoija8j//xmicpI+c2x+eM9FfpSNF9
+	 DT1b1EqerJdb9X3JsETOcEExlzD9XHSoZnZtPRQL6FdB4U4rgxFsfuOb6sMqyeouUb3CI
+	 f5K0BkH7pIGPO9H7Jg6u7lBeUGmr7bW+9ifHQMLAohQ7bTvOm8K6g8fMS0Ac1yHp6qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284787;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+/+E0ayGvktuL+B4zoX61McPsEoIewdFKpfzUJ74/bM=;
-	b=AJuj1LwTjVekP7aafVpmwTNT32WH/YhMrLK/KJSlWPoQszPQlgPlYfIjcOf1mEfsQCVn
-	 L/Ku/PIEgxStYmzbr2I46nHTom7RlkRm7pkZKMajYHaoJzzeYhpxRgRxirpDEszmjs9sJ
-	 l8ELNN2mbGWWJ+A0EnHVf07h6ybSp84YGb5AfXcrE6jxNzzQNEoEpRp7jVqkxjaUKY8e8
-	 mROwyfsGsev7LFaCxUfDBb7EXbP4QgDg9VlfozJuq4KclQcMOMo0Bq6odIQW72eLk+rsY
-	 GEZzxaYCq5VhynZXhHMxTtrFPGEUpKpYW15YbKV8trfYaeo53+iitxWWeLqu2ect6aA==
+	bh=swaxO2sgOB6eyey970cqGHgzDdE+0HlgKVMKnh2JaEI=;
+	b=bYqusTCoZ9fepxYQJEXREIyape2+BGMETWNa0HuktID+EnH/8yOndP5zaWOl+7EyF51E
+	 13uEbYfW81IkFg7eIVrspbDAhYdPcuPaobQBWJJk2B3/iQrpav1T5+DOWL8cxbT2mwH32
+	 zdujreL5F66azmg2eatejK8PYvVq3gwq/JSl87/7Q1lue+REtLC75M0a0Xi50ixxCP9ZV
+	 5r37PsupHrEekxefDRnEd0Ignupnk35XqsCoLTcggfXdNf/8ibEykoxnFkZibyWXRdsPj
+	 dbNlTMTA4f+Y5e/Y4xFQ9kEnPtndMfSdGansYiUf4+Xp5qaLx6gcTn9GfwytLc+XopQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=datenfreihafen.org;
 	spf=pass smtp.mailfrom=datenfreihafen.org;
 	arc=none smtp.remote-ip=78.47.171.185
 Received: from proxima.lasnet.de (proxima.lasnet.de [78.47.171.185])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D24F8606A325;
-	Wed,  2 Dec 2026 12:16:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D24F8606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE66606A32C;
+	Thu,  3 Dec 2026 07:59:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DE66606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=datenfreihafen.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=datenfreihafen.org
 Received: from work.datenfreihafen.local (unknown [46.253.254.165])
@@ -35,23 +35,26 @@ Received: from work.datenfreihafen.local (unknown [46.253.254.165])
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: stefan@sostec.de)
-	by proxima.lasnet.de (Postfix) with ESMTPSA id 7DF50C0338;
-	Wed,  2 Dec 2026 13:16:11 +0100 (CET)
+	by proxima.lasnet.de (Postfix) with ESMTPSA id 28576C07F4;
+	Thu,  3 Dec 2026 08:59:43 +0100 (CET)
 From: Stefan Schmidt <stefan@datenfreihafen.org>
 To: Alexander Aring <alex.aring@gmail.com>,
 	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Hui Peng <benquike@gmail.com>
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Wentao Liang <vulab@iscas.ac.cn>
 Cc: Stefan Schmidt <stefan@datenfreihafen.org>,
 	linux-wpan@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v2 1/4] ieee802154: cc2520: ensure tailroom before skb_put() in promiscuous TX
-Date: Wed,  2 Dec 2026 13:16:05 +0100
-Message-ID: <179621376050.4008582.1804800093169027009.b4-ty@datenfreihafen.org>
+	netdev@vger.kernel.org
+Subject: Re: [PATCH] ieee802154: atusb: drop the URB reference after a failed resubmit
+Date: Thu,  3 Dec 2026 08:59:38 +0100
+Message-ID: <179628477012.215400.6628154324037488262.b4-ty@datenfreihafen.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260921074207.2289391-1-benquike@gmail.com>
-References: <20260919213639.3316625-1-benquike@gmail.com> <20260921074207.2289391-1-benquike@gmail.com>
+In-Reply-To: <20261104021458.1468481-1-vulab@iscas.ac.cn>
+References: <20261104021458.1468481-1-vulab@iscas.ac.cn>
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -64,35 +67,22 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-Hello Hui Peng.
+Hello Wentao Liang.
 
-On Mon, 21 Sep 2026 07:42:04 +0000, Hui Peng wrote:
-> In cc2520_tx(), when priv->promiscuous is enabled, skb_put(skb, 2) is
-> called unconditionally to append the 2-byte software CRC without checking
-> whether the skb has at least 2 bytes of tailroom, triggering
-> skb_over_panic when skb_tailroom(skb) < 2:
+On Wed, 04 Nov 2026 02:14:58 +0000, Wentao Liang wrote:
+> usb_get_from_anchor() returns the URB with a reference held by the
+> caller.  When atusb_submit_rx_urb() fails, that reference is not consumed,
+> and re-anchoring the URB takes an additional one.  The caller's reference
+> is then never dropped.
 > 
->   skbuff: skb_over_panic: text:ffffffffc080071a len:386 put:2
->   kernel BUG at net/core/skbuff.c:214!
->   Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
->   RIP: 0010:skb_panic+0x170/0x172
->   Call Trace:
->    <TASK>
->    skb_put.cold+0x23/0x23
->    cc2520_tx.constprop.0.isra.0+0x8a/0x1d0
+> Release it after putting the URB back on the idle anchor.
 > 
 > [...]
 
 Applied to wpan/wpan.git, thanks!
 
-[1/4] ieee802154: cc2520: ensure tailroom before skb_put() in promiscuous TX
-      https://git.kernel.org/wpan/wpan/c/07cea87df087
-[2/4] ieee802154: cc2520: flush fifop_irqwork before destroying buffer_mutex in probe
-      https://git.kernel.org/wpan/wpan/c/3b5b47d6c91c
-[3/4] ieee802154: mcr20a: drop corrupted RX frames instead of reading 125 stale bytes
-      https://git.kernel.org/wpan/wpan/c/7e81761c90c9
-[4/4] ieee802154: mcr20a: fix 1-byte out-of-bounds read in mcr20a_handle_tx()
-      https://git.kernel.org/wpan/wpan/c/3e55353ea9c7
+[1/1] ieee802154: atusb: drop the URB reference after a failed resubmit
+      https://git.kernel.org/wpan/wpan/c/28fe35febc69
 
 regards,
 Stefan Schmidt
