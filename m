@@ -1,49 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679014;
-	b=iikS7bmJR+Pl/GBUKfzbFJirZJZaoJCrkAePEQkQ8Z4Wnnh02JMyy9NS+9qiuyMENpFq
-	 99GBEgTor76zl5tshzif+UyfC4zdlKnpk8VBdFSyb/YjIunOs1PimAJWXlmoilx2xx/jN
-	 psBPIozukm0Y8WsAgE3aPl5vxfJb6s+XsC7a7Bb7wdNekJ636BFdsvzAkAhb+I1+RMjZX
-	 ZD4K0J3yiCXtHILcKed4lfE+90PFdBbghUGi+tU6ebLlWsvWz+NG8rlrszJabEVFcnwsS
-	 5HHtdioh7TS2rF4NoWJTbA73HD1pydE0EsaQlzhmKMR/UCbFLLkxuGOK6PFUI9/GuAQ==
+	t=1796721155;
+	b=d1Lm0I3P2ciaSS2je/z3JgiWsrPeaaCPKD9tcWVJsjWZDbW8bZtZFQx1csvnsl4Rb8VA
+	 HIS8V3mo4rSONozl/YRDOY2hL8fUMd8l/Q0ZXO3hoODWax+x+X+wtXFp7572Rr/+abrK2
+	 5KLVijLqg2InFT2GW2NXDzuHGuqgCU3Bzo6rpEl2pUIl8qW46csnszpKXges52uXwbHlo
+	 KCcG4XQck6ATAeXdpN8N0HrORNAPdJLMxziD5/NyEIdaGmiaZttEK/+Jpj36cZ4+HfemK
+	 fEJKGb383B6ICYDuawXv0zuKHYsK4aT+ngUKjKn+miqqwgkDFjHCPRCJ2n5FHnx6sAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679014;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=acTNlwbe3U/I92n/fz0lYNuukPPVo29s64f1IrfFIPM=;
-	b=mtSWmEVH7zWH4Y8nR2tpcXbjYrX2dQTY3Zndle8MR229DrqsPfjLd23gdSeLP79xpC6c
-	 kkk8vCJH5vqIL17ajecw6EwCNWwJ+tGo+vvCqOKuX02tkZOuhM6lBY9KCei57YjRhTUA9
-	 xkXcAfIbDEIRKlKeuVGpFynwxP4JpegsGXbs2dqlZMKtQaFZKk6nCQSU+2xejkkrugQ0J
-	 XmheHOA0q1YER3vGzpbYYtYv4O5Rc9l4xJ9jZZf17BFU2mOqBouzaxN9W7kymqc5D7YzZ
-	 +OLZR2g2kLqwDIraFtBfAtObhRofvXKQ1aSPSJOL4LSYhxYuY78gMgUeWQYSnzbJDZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721155;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=8x92HZ/r/eR6OwrCCWS8yUXoPWTvDpGs+Zwa0nWEz0k=;
+	b=4GgDpFYENJ8d0Pg4oq/mra8p1JiXjCn/qQtWfh20r/PKCO7LHEWuQpjAWkQbiD2tsYye
+	 QsM4KXGQAF977yZk/WIRjgxLV9SFevDxzN9l1e09GyeqoR6UHFIHc+aCfWnvIg6g0Ui1J
+	 3yHSSyT7kRHp9obz7y/11PyVieDNrfLNbIY7F9oRSu6Rf1tY+8qQdo8iKxScnSB0zBVp7
+	 IZnh46OQGcKLUixb2L0CgmvYFp7d+HI1olJseIIbDO/7wWrToxXgVOYRLl1HXiaSXbxZY
+	 v7HwVKeKJSlL91QRARcj1jfPF9RQ/gctU6AzFLxOUkyQgtKZGvcrPj/uWWskCsMHjwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0jYOfNt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=do2pHFEZ;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0173A606A698;
-	Mon,  7 Dec 2026 21:30:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D76606A31D
+	for <linux-wpan@vger.kernel.org>; Tue,  8 Dec 2026 09:12:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48D76606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0jYOfNt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A06E11F00A07;
-	Mon,  7 Dec 2026 21:30:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679013;
-	bh=acTNlwbe3U/I92n/fz0lYNuukPPVo29s64f1IrfFIPM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=b0jYOfNtkZrdGSq4GgXlyIfCvhVu5VSSwz1fosoGYxar8go1Gp+douky/EsE2sC+k
-	 sLh1jONSIccmAK5VWTDZr9ZD6JQ/OMeVMXTiLkwrrUStBeaNncCWYLsBVaJAR0qB6s
-	 GQBJY6hcx4ao+LDArfGlGLij3Hb2j+t8ZqhlVNlaBU8l9xTULbJDRu4VNy5HSltxA3
-	 93pVMlOblcluPnHDoY+ICUbc0xzUinPln0AiR+gmVfHjjADd7CUgAuosl5pf1orHH9
-	 feBOSaC4XVqEleqeyxB69IIhw0lu4dID31NqxBzgboRepxELaQgOUm/vkkqyS3qepO
-	 pLSz50NfmpXhA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BD6380044D;
-	Mon,  7 Dec 2026 21:30:13 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=do2pHFEZ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 782024E41906;
+	Tue,  8 Dec 2026 09:12:33 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4A10960259;
+	Tue,  8 Dec 2026 09:12:33 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BD35911EA090A;
+	Tue, 08 Dec 2026 10:12:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796721152; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=8x92HZ/r/eR6OwrCCWS8yUXoPWTvDpGs+Zwa0nWEz0k=;
+	b=do2pHFEZf7SnrkDSyISCHpPFX3ys6HzYEEXtLfLqJHL+OoYUB3frrsaRpsbHS2jRrya2Za
+	gjr9HLy/SqkClSVNFoxV8rMfBFtNXeVo1SMBsIWc6Iww2oATCYxUPM+vWApJbqYULIFwDv
+	atDPiXdjT6acCiYVtR8eavwP5PFpor3k1aSjXiEgLNB/FXGAzmiYnGD9zvCdprKBLTQ9Gg
+	QYxvECl1YSfAF0/+TH7b5DlIa0yU4wHdknRKLX7i2N6VXR3b3pKb94FVD5wz7/kcBnJ5os
+	2dp8r3LTnDS9aM7841MqVvnoelnwmQiouy2BsLh/X0mmQyali2UqQ05GjhUjbQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: patchwork-bot+bluetooth@kernel.org
+Cc: Jiayi Zhang <zhangjiayi1014@gmail.com>,  alex.aring@gmail.com,
+  davem@davemloft.net,  edumazet@kernel.org,  kuba@kernel.org,
+  pabeni@redhat.com,  willemb@google.com,  horms@kernel.org,
+  kaixuan.li@ntu.edu.sg,  linux-wpan@vger.kernel.org,
+  linux-bluetooth@vger.kernel.org,  netdev@vger.kernel.org
+Subject: Re: [PATCH net] 6lowpan: don't take RTNL in the short_addr debugfs
+ getter
+In-Reply-To: <179667901214.271656.5243092551303320580.git-patchwork-notify@kernel.org>
+	(patchwork-bot's message of "Mon, 07 Dec 2026 21:30:12 +0000")
+References: <20261207073618.4119793-1-zhangjiayi1014@gmail.com>
+	<179667901214.271656.5243092551303320580.git-patchwork-notify@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Tue, 08 Dec 2026 10:12:26 +0100
+Message-ID: <87wlpk87b9.fsf@bootlin.com>
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -53,47 +76,37 @@ List-Unsubscribe: <mailto:linux-wpan+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] 6lowpan: don't take RTNL in the short_addr debugfs
- getter
-From: patchwork-bot+bluetooth@kernel.org
-Message-Id: 
- <179667901214.271656.5243092551303320580.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 21:30:12 +0000
-References: <20261207073618.4119793-1-zhangjiayi1014@gmail.com>
-In-Reply-To: <20261207073618.4119793-1-zhangjiayi1014@gmail.com>
-To: Jiayi Zhang <zhangjiayi1014@gmail.com>
-Cc: alex.aring@gmail.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- kaixuan.li@ntu.edu.sg, linux-wpan@vger.kernel.org,
- linux-bluetooth@vger.kernel.org, netdev@vger.kernel.org
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hello:
+Hi Luiz,
 
-This patch was applied to bluetooth/bluetooth-next.git (master)
-by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+> This patch was applied to bluetooth/bluetooth-next.git (master)
+> by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+>
+> On Mon,  7 Dec 2026 07:36:18 +0000 you wrote:
+>> Reading /sys/kernel/debug/6lowpan/<dev>/ieee802154/short_addr can
+>> deadlock against deleting that lowpan device.
+>>=20
+>> lowpan_short_addr_get() takes RTNL. The lowpan device is deleted with
+>> RTNL held, either by "ip link del" or when the underlying wpan device
+>> goes away, and the deletion removes the device's debugfs directory.
+>> debugfs removal waits for reads that are still running on the removed
+>> files. So if a read is waiting for RTNL at that moment, the deletion
+>> waits for the read, the read waits for RTNL, and RTNL is never
+>> released:
+>>=20
+>> [...]
+>
+> Here is the summary with links:
+>   - [net] 6lowpan: don't take RTNL in the short_addr debugfs getter
+>     https://git.kernel.org/bluetooth/bluetooth-next/c/6b29fb2a2d55
 
-On Mon,  7 Dec 2026 07:36:18 +0000 you wrote:
-> Reading /sys/kernel/debug/6lowpan/<dev>/ieee802154/short_addr can
-> deadlock against deleting that lowpan device.
-> 
-> lowpan_short_addr_get() takes RTNL. The lowpan device is deleted with
-> RTNL held, either by "ip link del" or when the underlying wpan device
-> goes away, and the deletion removes the device's debugfs directory.
-> debugfs removal waits for reads that are still running on the removed
-> files. So if a read is waiting for RTNL at that moment, the deletion
-> waits for the read, the read waits for RTNL, and RTNL is never
-> released:
-> 
-> [...]
+Not a problem, the patch is okay, but the target branch (bluetooth-next)
+seems weird. Just raising this in case that was a mistake, but I guess
+it's fine anyway.
 
-Here is the summary with links:
-  - [net] 6lowpan: don't take RTNL in the short_addr debugfs getter
-    https://git.kernel.org/bluetooth/bluetooth-next/c/6b29fb2a2d55
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Cheers,
+Miqu=C3=A8l
 
