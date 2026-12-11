@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005406;
-	b=WCfBafbNQMoeHXt2TTqkL+hA2VJ4wBxXlIaAqzi9W0//JtuGzs02a/svXls7tXRzHNpv
-	 ELkisPR4G0MKJMq5W+j7JfFQIT0G9wbKqKhIPq7AaVScTLAhBAcM6RCdzzQEHLWX/IB5e
-	 kaldbS5Z7vSEZQf0uwJuuOUVA93tMrS2xb6km8G5OlPznWOZ1sir25CIX7VEraJxt0eLK
-	 5BfuZG5DC7y6PxStY7ElJNkJVEQYfCxel/u2Y2RaFtsDHXtxi0HVvHzZFGIu9Q2Y8DKbV
-	 iiRwY89Sl5rIaBG9/BJt3S+ocZTennFHwjJLd5lV+QOiTSc53eZjgi6mOW9XV9FQTsw==
+	t=1797005418;
+	b=I/iOAA+EKaApx7ITxyQJsdhVqRi1iMbZKyutm1WIOcnaqjPQ+XDPlCE4TllaprRK2hf2
+	 IQRYB/nJNZ4yFxtIUNOPFRMMC4U7QNndanJqkMxBX5OfPPgM37afm6UIEbNzJQBvdLYyf
+	 XBfLhmSYH9DZtrfJyJd8dp6wFnjvvmcbQB3Bi1kJfu6wnmL+lTHzvedwK0Bro07syDDfB
+	 8GFkp08H0CWUqphalW621qtyDrI/tanj3DXNYvFsLa62WN9hDpwqX1FBnf8U3M+lUj96Z
+	 TPkFZ5RBWaIBu/ImNt17vQI2Z4YCjpyuWTx0M5kEXn1Ww9cj8yV/D9PB2AXuvvvXBjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005418;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=cIZYkgmlwsIfCeHu6Xv4khEaSkpTZuIEeLoNljVIeSM=;
-	b=yKvd3ReTjwYgQubkovGJbZxFVD2MkBmUi6fxFnv/dLvyMIIvOGg41CcECql18X5qgewB
-	 mdZ1E7+pfLSRc9b7Sp3o97ugf/wYu1VgwxIkjzo0o0fQEAat3Y0N+A6xi79hVaV6bkonX
-	 jwSYEnGjfa0Eal4G9OND9oLvfm6ZJ+jhUX58nSoMP9mS2i+xl2kFUwWapbMeCFIv0Gmgt
-	 5cpHCZGbep0DLgbxWhjyp3ah4os+ZiWgycaHxWFn50f01+EtWnWOtcCrDNmi8AQXMIY93
-	 1hZLe3T2GBL0qBqSmWzZb5xSsCpQM2oAVrPLTUnH7HTJhh/aGl5tZtduXCjr6BTQSKQ==
+	bh=e1vojGzFl7oCCZS3q0vInLct4ATNZ+mlEuwZL93p2WY=;
+	b=J17fggwA0OfKW8IQ0k/g7NDC9x7kVyRHCLyXxrJXhPzSz7lawDbJcpRi7Ap4pt5Yq1xh
+	 tSZqnNo3Ms0ZPilZpFfGgnSu0KEP0EElVwI4Zp/5hkY0QcfwT23aMjew1iy/mtaRVMd2c
+	 EXJ4CqqKJyXZsR7WhTFonq/yazMpkhCZPUvebenLLpUzVV+k8QE7yXDuLshRn/h3lvsrj
+	 fW+mJpGjaC0Y1RDXI/+BjWESfDWXm8t/Mm9x2rOfBnaEOin/oCMP4MqRQ1P0Fot1dSCOJ
+	 +Bhnuv+Cee35FafbvQfH5aQiJeGDX8IHSIe3guZAf2QGbXH1hRI7tTrcQNQEQZjph5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm93pDoU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UW4waQtd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EFF606A325;
-	Fri, 11 Dec 2026 16:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB4FA606A31D;
+	Fri, 11 Dec 2026 16:10:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm93pDoU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 640651F01564;
-	Fri, 11 Dec 2026 16:10:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UW4waQtd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 636231F01563;
+	Fri, 11 Dec 2026 16:10:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797005406;
-	bh=cIZYkgmlwsIfCeHu6Xv4khEaSkpTZuIEeLoNljVIeSM=;
+	s=k20260515; t=1797005418;
+	bh=e1vojGzFl7oCCZS3q0vInLct4ATNZ+mlEuwZL93p2WY=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Hm93pDoUq0NwbHRdq7aDGsevzypQlcCS4izFpuzmEaYz11uc0/8le/FY9ka3/0wUC
-	 OKFNjm5YqRci4yhgDjDW6JSV83O9tkpgYVhdjjWMRbinyIy2DPWDRznFNDH4WAEWV5
-	 3Q9mvDdw5SizirE37MxKI8ivtcutEFSAK6eOLpcZ130v4QtRxLDQPsm299d7CFw3zd
-	 Zylr6rB0QmJE8iX9Bnpf7b09niHDfOt4k8FNuTJ0nbHq+tjer0Qm6fzjdmkq8EeHWs
-	 NEJol3JqcUUr+jTpOLm6uGmvBUil0Mx2w6qtCggYoD5JeO2lT2Kvpun6czTbhdHCNq
-	 CzdoNcPgw221g==
+	b=UW4waQtdTVJssLuOmjSzMxQ+GXQzY8w/tGIC9qyV4QhkCxpXeiBv145s1ht5UL91n
+	 cDmZGY8qWQYq7YqvecDLt0AbsTKsC30eC+SG9kbZrsrMl38KMNkxE0PyhyvSjgQUtE
+	 bYtL/fcxeJMraFTCxxtvaaumec0aCsy7LO4XjaQy/vp0pWVbPunOGOSDrFW5K7EkGl
+	 D5tCqsfjk8QOPgVUQbUxBj5YOA/Cw1NIz+oHyYShgTaxaIVaKgYXacMFQAgGIhaX01
+	 bu26ZufoN+f5vOs0+pAv0tUVO3IoO4ZpNgE4yNG4N23vfoXBZFCD6PP49N3D1G0dWT
+	 wUQgWBuHgiF3g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BEF391B053;
-	Fri, 11 Dec 2026 16:10:06 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B46391B053;
+	Fri, 11 Dec 2026 16:10:18 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
@@ -54,38 +54,42 @@ List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] MAINTAINERS: Stepping down from ieee802154 core and
- drivers
+Subject: Re: [PATCH net] 6lowpan: don't take RTNL in the short_addr debugfs
+ getter
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179700540516.763066.4064396008731911040.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 16:10:05 +0000
-References: <20261203112009.307728-1-stefan@datenfreihafen.org>
-In-Reply-To: <20261203112009.307728-1-stefan@datenfreihafen.org>
-To: Stefan Schmidt <stefan@datenfreihafen.org>
-Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- linux-wpan@vger.kernel.org, alex.aring@gmail.com, miquel.raynal@bootlin.com,
- netdev@vger.kernel.org
+ <179700541689.763066.10838415054605879625.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 16:10:16 +0000
+References: <20261207073618.4119793-1-zhangjiayi1014@gmail.com>
+In-Reply-To: <20261207073618.4119793-1-zhangjiayi1014@gmail.com>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: alex.aring@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ kaixuan.li@ntu.edu.sg, linux-wpan@vger.kernel.org,
+ linux-bluetooth@vger.kernel.org, netdev@vger.kernel.org
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+This patch was applied to netdev/net-next.git (main)
+by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-On Thu,  3 Dec 2026 12:20:09 +0100 you wrote:
-> It has been a long, interesting and rewarding journey. Time to hand
-> over.
-> ieee802254 will still be maintained by Miquel and Alex. Drivers will
-> switch over to orphaned, but patches send for them should still be
-> picked up from the mailing list.
+On Mon,  7 Dec 2026 07:36:18 +0000 you wrote:
+> Reading /sys/kernel/debug/6lowpan/<dev>/ieee802154/short_addr can
+> deadlock against deleting that lowpan device.
 > 
-> Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
+> lowpan_short_addr_get() takes RTNL. The lowpan device is deleted with
+> RTNL held, either by "ip link del" or when the underlying wpan device
+> goes away, and the deletion removes the device's debugfs directory.
+> debugfs removal waits for reads that are still running on the removed
+> files. So if a read is waiting for RTNL at that moment, the deletion
+> waits for the read, the read waits for RTNL, and RTNL is never
+> released:
 > 
 > [...]
 
 Here is the summary with links:
-  - MAINTAINERS: Stepping down from ieee802154 core and drivers
-    https://git.kernel.org/netdev/net/c/e5868cdc60f7
+  - [net] 6lowpan: don't take RTNL in the short_addr debugfs getter
+    https://git.kernel.org/netdev/net-next/c/3045c2e4909c
 
 You are awesome, thank you!
 -- 
