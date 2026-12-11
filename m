@@ -1,70 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985694;
-	b=ZA/J8jiQPAdcpdkksSVofl+K2l5Bunh/Jfyfd9XSLiDZ87D/OQxDJiBsSgnp13zRTfdM
-	 FDaVB6wbYIVBrY5yTmNBjnPMjDQpiGx1va+sBB/ghDTcxefmgsWSS2XbQLK227r+jQ8Ck
-	 u2+TWPuMbw7O60mTkT0PcxvRaSwdGW5mMNNi0kYXRa1cTOID4QChZx6BtSOqKm/GmBBBN
-	 IEzhtO7jcRotoXPXTEXeJ97NKTGlK2Up+sin0oZZP0WeRyEwADRIFO3mVwMZiXYcBv6U3
-	 6OEN4tK/NEy8Rhr3SXsXvm8RZIY2dSg2OZ8u88Y5YaWymFVVz8m83ZR03Qzbuic+yVg==
+	t=1797005406;
+	b=WCfBafbNQMoeHXt2TTqkL+hA2VJ4wBxXlIaAqzi9W0//JtuGzs02a/svXls7tXRzHNpv
+	 ELkisPR4G0MKJMq5W+j7JfFQIT0G9wbKqKhIPq7AaVScTLAhBAcM6RCdzzQEHLWX/IB5e
+	 kaldbS5Z7vSEZQf0uwJuuOUVA93tMrS2xb6km8G5OlPznWOZ1sir25CIX7VEraJxt0eLK
+	 5BfuZG5DC7y6PxStY7ElJNkJVEQYfCxel/u2Y2RaFtsDHXtxi0HVvHzZFGIu9Q2Y8DKbV
+	 iiRwY89Sl5rIaBG9/BJt3S+ocZTennFHwjJLd5lV+QOiTSc53eZjgi6mOW9XV9FQTsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985694;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=5XUzl+6nNdFtZjuYn5EFgRsAnpe/49FXvBc6FOdxI4M=;
-	b=cUHeYFLNYcIz5UH2JQJatnYuYfDKjajlzvaQmAE0iCyZ+UQkx0WKJAKntWq476qQeYfQ
-	 bw+oh6ZQ4aET87LXeQBk3mg6TFmtTnAy6EpGqtlReC0orr/AyiLx3Jd5ow/VsaxBhSk0R
-	 fOedfcuZV1wT6+6nP4w09H0z+EKrLtWnN+bRWukmgfaSHYnHdmdcmAYxR42UqBR32ayoK
-	 MfA6owBEwmSl6sdfV5nJjmsUGRQI4Z8nNkfAOMjSdjMlxCy6OvO7WioU1A3uB8f9Ix/Sh
-	 JyStSbRgAjioC6xNf5xDr9/FlhroI6brD2Dk/kKbhd74q/X0PRJXu/5gfHvI2T9kY7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005406;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=cIZYkgmlwsIfCeHu6Xv4khEaSkpTZuIEeLoNljVIeSM=;
+	b=yKvd3ReTjwYgQubkovGJbZxFVD2MkBmUi6fxFnv/dLvyMIIvOGg41CcECql18X5qgewB
+	 mdZ1E7+pfLSRc9b7Sp3o97ugf/wYu1VgwxIkjzo0o0fQEAat3Y0N+A6xi79hVaV6bkonX
+	 jwSYEnGjfa0Eal4G9OND9oLvfm6ZJ+jhUX58nSoMP9mS2i+xl2kFUwWapbMeCFIv0Gmgt
+	 5cpHCZGbep0DLgbxWhjyp3ah4os+ZiWgycaHxWFn50f01+EtWnWOtcCrDNmi8AQXMIY93
+	 1hZLe3T2GBL0qBqSmWzZb5xSsCpQM2oAVrPLTUnH7HTJhh/aGl5tZtduXCjr6BTQSKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QNjpvWrg;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm93pDoU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B21606A31A
-	for <linux-wpan@vger.kernel.org>; Fri, 11 Dec 2026 10:41:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55B21606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EFF606A325;
+	Fri, 11 Dec 2026 16:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QNjpvWrg
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id A67F1C000A4;
-	Fri, 11 Dec 2026 10:41:47 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B428A60223;
-	Fri, 11 Dec 2026 10:41:32 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D7D8E11ED04E6;
-	Fri, 11 Dec 2026 11:41:29 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796985691; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=5XUzl+6nNdFtZjuYn5EFgRsAnpe/49FXvBc6FOdxI4M=;
-	b=QNjpvWrgBc4CZcZsDgwCGTiTWSNBLIdHueUKIsHhG8uQ+0D5WFlPwopN5GWvDcuvA52mUW
-	99CJbPbyIgU6+G9JyYlnsjcF3NTxp7bNccH7DgSfokKYtSp7MRXGCgqZ6KXdhdLnBuGQce
-	YJDaMeH+fQXC+tHdZh9veMJUd4unFe6ub+tRwogjh2FD2b3qdlOjUSfzw6WKdT0/XuYgPy
-	8Jm3wLe01r5Gg9A743bjNuwT9qXbc5AnwVi17Woqn2VvTATkI0beLsnUCGzkSgTr+kNyTZ
-	8etzwXzSFhqPoPwREeWSTayyjD4GuOUr5ttyKA0cUAIpbLHvGtR/DOLu7fNmhw==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Stefan Schmidt <stefan@datenfreihafen.org>
-Cc: Paolo Abeni <pabeni@redhat.com>,  linux-wpan@vger.kernel.org,
-  alex.aring@gmail.com,  netdev@vger.kernel.org,  davem@davemloft.net,
-  kuba@kernel.org
-Subject: Re: pull-request: ieee802154 for net 2026-12-03
-In-Reply-To: <3afa0f13-34d2-4fd2-9e0b-08916b1218de@datenfreihafen.org> (Stefan
-	Schmidt's message of "Fri, 11 Dec 2026 10:04:59 +0100")
-References: <20261203111447.305861-1-stefan@datenfreihafen.org>
-	<b565556a-cc59-4627-b9c7-c13a03d2450c@redhat.com>
-	<3afa0f13-34d2-4fd2-9e0b-08916b1218de@datenfreihafen.org>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Fri, 11 Dec 2026 11:41:29 +0100
-Message-ID: <87fqw4nlpi.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm93pDoU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 640651F01564;
+	Fri, 11 Dec 2026 16:10:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797005406;
+	bh=cIZYkgmlwsIfCeHu6Xv4khEaSkpTZuIEeLoNljVIeSM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Hm93pDoUq0NwbHRdq7aDGsevzypQlcCS4izFpuzmEaYz11uc0/8le/FY9ka3/0wUC
+	 OKFNjm5YqRci4yhgDjDW6JSV83O9tkpgYVhdjjWMRbinyIy2DPWDRznFNDH4WAEWV5
+	 3Q9mvDdw5SizirE37MxKI8ivtcutEFSAK6eOLpcZ130v4QtRxLDQPsm299d7CFw3zd
+	 Zylr6rB0QmJE8iX9Bnpf7b09niHDfOt4k8FNuTJ0nbHq+tjer0Qm6fzjdmkq8EeHWs
+	 NEJol3JqcUUr+jTpOLm6uGmvBUil0Mx2w6qtCggYoD5JeO2lT2Kvpun6czTbhdHCNq
+	 CzdoNcPgw221g==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BEF391B053;
+	Fri, 11 Dec 2026 16:10:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -74,28 +53,43 @@ List-Unsubscribe: <mailto:linux-wpan+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] MAINTAINERS: Stepping down from ieee802154 core and
+ drivers
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179700540516.763066.4064396008731911040.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 16:10:05 +0000
+References: <20261203112009.307728-1-stefan@datenfreihafen.org>
+In-Reply-To: <20261203112009.307728-1-stefan@datenfreihafen.org>
+To: Stefan Schmidt <stefan@datenfreihafen.org>
+Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ linux-wpan@vger.kernel.org, alex.aring@gmail.com, miquel.raynal@bootlin.com,
+ netdev@vger.kernel.org
+
+Hello:
+
+This patch was applied to netdev/net.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
+
+On Thu,  3 Dec 2026 12:20:09 +0100 you wrote:
+> It has been a long, interesting and rewarding journey. Time to hand
+> over.
+> ieee802254 will still be maintained by Miquel and Alex. Drivers will
+> switch over to orphaned, but patches send for them should still be
+> picked up from the mailing list.
+> 
+> Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
+> 
+> [...]
+
+Here is the summary with links:
+  - MAINTAINERS: Stepping down from ieee802154 core and drivers
+    https://git.kernel.org/netdev/net/c/e5868cdc60f7
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
->>> This will be my last pull request for ieee802154, I am stepping down as
->>> maintainer. Miquel and Alex will review/ack patches on the list directl=
-y.
->>> It has been an interesting decade. So long, and thanks for all the fish.
->> I'm sorry for the latency.
->> Quickly skimming over the contents, most of the patches there address
->> issues broken from day-1 - with one notable exception.
->> We received explicit guidance from Linus to defer if possible this
->> kind
->> of fixes, especially when the impact is low.
->> I'm wondering if make sense to pull this series _after_ rc8, so that
->> it would
->> land into 7.5-rc1. WDYT?
->
-> That is totally fine with me. Given the little exposure of this niche
-> subsystem nothing here is critical for 7.4.
-
-Agreed, of course.
-
-Miqu=C3=A8l
