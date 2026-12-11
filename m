@@ -1,78 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796971516;
-	b=dVuJccy4oj9mo1hcQ/8N2/vwobGnpP9AS2MQRQZwqsOjucshXaJsHrXEZq8t8vxS6sx9
-	 CGYguBi6FlCSt98Z9QAKneEUHh53oJ6QeK6+rIOYHtPpyvjgK1Bw6DSosEfTS674DUfhY
-	 KEFWF0HH4ehDHFfUaPqhsAc/XoT47XDyj/OTqLtdk7nP81WrnBdB2WG+iVuIwDLBIQBk+
-	 BZdXAtG5b0EjmMQOiP7VOOK0VIceJIP/bxXQFFPvhKYEIfFGJ4dluWJH3JMl2gFz8HnsT
-	 oeO28KFUCZrLsKmxkFZO0i5+1JpLHbc7dwk8roexxh2f0nAG1P6G7dIYf6mr6sahAhA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796971516;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=B0w4+hcCb/GSVVCcWoSvdJLjsjHqatDr8nCjZStbQaQ=;
-	b=OVr6oRburCnqlzGUqnSrS94bIOtvDot5cFto4TIIRMnHrE0+RFMTQP+w6QxT9Q6zQrTG
-	 cy3mVGB0LXp81aDjAZvFlb3sLWDJSQLReInfd1U9MF2CUPWllZPEcJ3M/Jjw4x8N7tCZq
-	 ay0z/vfZ6fPW9d17CVXTbDrLixrix+JK6kz8hhBnRb4rnh4Eil05CNe8Zxdp6FB8fxSdw
-	 os+FeR4pbODRBchIFiumIWpOzfL8ynRwXneqaWvGD865JRJT4p86OX3jXEAKikJvxtpzV
-	 LtdsKJOSM6X/kZjDqWtNv2KlE3JV42l6zdkJvpIO4bC5FjTdzI+gHIIv19U3t9PTvzA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fnpM+wZD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7522606A31A;
-	Fri, 11 Dec 2026 06:45:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fnpM+wZD
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796971516;
-	b=A5n1Z0aPtM74UaRGwqqh0DTN6GHGcnXU/tLVPMOkQXhWwS7pAhTVkKbUbpMZrtc/suDV
-	 FlYFzp00mZjIzykT4p/YCdcyV61yhQK58VA/RjxTQ4j15gVBb+vD7vImGYHRsaj9LarHL
-	 Rffl1IlbTD1likEAW213RSV6tTaudUpVwrpViCJ+YGpsFQztpRuuADMdIOe/npocv/7T2
-	 y6qfdnxucmktbs9DEueqORuu7hB3AMHMMi37K4U40fiAga2Aa/nfohG42y+tg6qxFiT9O
-	 6lhPddQ85FKRNOWzdP5S3hqW7YHkNvf23N9Qa4Sri81xkvF9dzjuN9eaHghTeEX0v6g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796971516;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=B0w4+hcCb/GSVVCcWoSvdJLjsjHqatDr8nCjZStbQaQ=;
-	b=YcrNlQV0Ivhoy4BcbE6kPPkW5Rw75KBv8dtZ17sRXeOtemwYobdiTmsJKURWI2xGshQU
-	 zwgLNbifCVH+g6i7pXMbNL3iAHlcYiL41aBN+J4ESyl2o5OalewZdkisy6kRq3ooDziDV
-	 XHqRfqfHOW8Y/rneLKvBQaEDdW7DEYWpaxa7bljkzRiRa3LGVCapuEUNm7vs/ZZAAS+T+
-	 MqK1aEOVIuFdhkLyfJeT5cRQq87QqZ/SP1hLs6rvKfZamdlLJqca867gdS4wNHMVI1wmF
-	 Js6e4QTrdt9Nz7cQ8FGE8QIuIaj0y+TiQ2wipIqRKUUxx67fWReUqV6wczfvRlEEKIw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796979649;
+	b=pLQouMbEpHH1/EqOUhin5KBDwNiKVerBB8bhlhar3eSNTkEBxwfexnfonOI0yurJpZrO
+	 5CzbAyybuF3qn2mswECKfRStnY/Kcsy9RpIzbOdTdnCO8cAuy+Yo2QdUsmEpcvLtfMsh0
+	 PUm9JCeQWcYlv8fyA4T6FkkT98dnFhTOlVNxkrLGBiRoomc4NeY7M8XHmtsya32KOgvjw
+	 xfJhMQ9a/vh26pu8yYhOaTMoFVp+prGEvTc5kqN1oUpxe45ri9LchlDQZS4slvx+KPISH
+	 PeCP2p7fDs8A5szk7CWCx9QcC4MMgL0Dk98S4YCyq2toD6HP0rVUUljJymCancy0kZA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979649;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rJqHwS2J3p+DRD7cp0MgwXb2jSr6wCQIi7UlNBHZuKg=;
+	b=iV0eV+J8zvHsXprtlCSn+V0+VQeXChV7cbnnxs3u5Qy56sgJXA/+h9Cvz/GMxrm33r2T
+	 JT+1bqTi/8ipYa6mvf/7Tf/p/i5DcP/8EMbz/cyNbC95WyEpbraN0CY5eyssHSQKYY0yn
+	 wA93QnJxbH8cOtIcgRznJDzCh7vyohWegQOIBJf12tgfrBoqFGrtvl/U4S9p8+SkR2it0
+	 9TT45WfVG/hbjvhtqKDxUz1n6M+Y/3qeWv190j8UOCIuzZ54uV9BxVV4oBKWnA+umhTOl
+	 uyAKYebrAwoD6zOAZr6/u2bRP4ElBZn3Ep99z1qwXeWqH5wz8W0Y2X39B3C4WAEbqvQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NsGEajIt;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SIVRpy0c;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DF0BA1F00A07;
-	Fri, 11 Dec 2026 06:45:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796971516;
-	bh=B0w4+hcCb/GSVVCcWoSvdJLjsjHqatDr8nCjZStbQaQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fnpM+wZD/feh4sveno1jcwrQ0UhPajuCCGpjIyF+gM2vkbvaNtplsGCgBbxyHYKIH
-	 mq6JuBoa2ZxEBbM835tvU0rS48YvkQIW0pMhC14QZixiPvshkYBlSE/S2dlNwmZS7i
-	 eKn6BYvQAm1BFMs+aV+u2IE6wdiOQO9OZtrht7dEij4Aub69dTuuCGuoeMSIzLDe1u
-	 9nPmr/kKzXdHLSaPjaITGkGKR2dw6sbXUgL/H+cpqeZAB6akQP7mBo6ys5+iRR1sJo
-	 RHhl6BePLoXz0yalrEADmIg0ZXuz9LLecHUxAeB3BPna3FTbsQDWorzB27MRdCvJYn
-	 RNuXEfJMsFPrg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7310652584;
-	Fri, 11 Dec 2026 06:45:15 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 11 Dec 2026 06:43:09 +0000
-Subject: [PATCH 6.1.y 1/2] xprtrdma: Fix ep kref imbalance on ADDR_CHANGE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C75DE606A681
+	for <linux-wpan@vger.kernel.org>; Fri, 11 Dec 2026 09:00:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C75DE606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NsGEajIt;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SIVRpy0c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796979647;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rJqHwS2J3p+DRD7cp0MgwXb2jSr6wCQIi7UlNBHZuKg=;
+	b=NsGEajItnxNCRUJ9sDJxbHHu+YgwvcwfUjJcFLkRQr9OOSuufgzPSmTTa/9ZSdgDm05OOg
+	Me5i25KQwj1sEfevDjw+yHHaqvjNvf/Wscmh/O2nogC7uclHnPvaSd4Z+sMdg2HLLB5cDE
+	0Acso8PvTEj5TZxNPt5Otiy0gZ0TXG0=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-488-cw8gVFnoOoaRwRLVoKVYjQ-1; Fri, 11 Dec 2026 09:00:45 +0000
+X-MC-Unique: cw8gVFnoOoaRwRLVoKVYjQ-1
+X-Mimecast-MFC-AGG-ID: cw8gVFnoOoaRwRLVoKVYjQ_1796979644
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4db89ee9994so219463f8f.2
+        for <linux-wpan@vger.kernel.org>; Fri, 11 Dec 2026 01:00:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796979644; x=1797584444; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rJqHwS2J3p+DRD7cp0MgwXb2jSr6wCQIi7UlNBHZuKg=;
+        b=SIVRpy0c19gb8h9iQbYD7gBRKJWcYDNtuA32Gg0q1oWOHPHDIurFCwUZ+trcoqkKeL
+         VaPzlI3BOehmR3tnDMpmcmq510U1GOdGhSTdkuQZFe1FBDIo/VI+uJsMLsKhwuSQG2w3
+         kKe61jfFq/fM2oh4auBsqFy5IcNvq59GYQEx1+sJdZJySYc/jgd9Wy+Wg2+ARMhTnnRr
+         eSoN3bdxKXCfArRnaOILQj9cqQ6jmQfOIVxK+ToTklKkcFaFYyaGlcu27KysvckHBaer
+         mZVz6sJyB+wT5ObFucuGcMCGi8I++Ouf5IXFyJd6OisebD887CbtmAm5Cq9nydaY3oTT
+         f4eQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796979644; x=1797584444;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rJqHwS2J3p+DRD7cp0MgwXb2jSr6wCQIi7UlNBHZuKg=;
+        b=h0PuNXsZoOsYtcMtebmEFSS9vg/GqRxRweQaICASUJ/C4wGQmBrRpwUPtmB5UCSA1F
+         NQQlzmCnyeS+VR+1jpFXDTbCrk3ZASYtjJVNQWYjocYc4Kp5PwrERIFBZ6yY2AqSscoW
+         TltZIBVVe/C+8QOeLWVC6VwEnqA+okhdsOedZ4LTPEXXdwY5ff0L6d7OJog420EgQsM/
+         kjqtC9T9Orvokqwt3dTUwywJ7AcuLn7mIDjcMqSoDY3ET9LCY5PkfJkkB5WupUnK+DrE
+         093usSgjBRMO2gJWVAuktqqkxTs70KSsLpe4lROgvE6fDVcxuRVvuyHJT5t9dvb5hX2D
+         A1Ng==
+X-Gm-Message-State: AB4q+uHezwlii5aNm2FKJzReLcjjzmFIK0SQWBUhVnNcxU+NLY6VQ9zd
+	byfo8qyH+/2759l6YLTDkx0WN8B4C+zrTOjsly0YOYpD8hay3/RpFWCBAPFrb1jZML5HjEQFUpW
+	7UXr2gEmTRs+yrYeUs5igK5AodsQonyrAsWi7D/PIy+V6n+VekwQH+IbVA5kp9Rc=
+X-Gm-Gg: AZFdTZfamVSD4vrEIyykV4RzogqEfisq8vTDrQx4oxcSwD4v+66JLxVHC+I66GU8C8R
+	rSkDzanjftoki5uiRys1TiAb9kE84y1Ps1/9O7W8vonLcnJYq0qepwZXQbTesjMrM97iI66LTEf
+	QAZE5NYuc2f4xzI3UG+oTQtFdQMSf9zSxfKfuoVjhvEPFqM3XmQe1vdHQbEhSAn/ieESo6DeaPw
+	Md1r+E4eiPJuCdILDln3aZuZTZuSNqUipJobCcPOI2uG6NxJkPYAuukxpQpldxAxj//FmuOf15I
+	srVs9AylMAv9hzzRFL6XZUApIUJ4X7aTMYidkfMugzHbcAeswVRf2FNOBGa67KFjHKXL0alvZrc
+	xwZcREK0keYRNrdXK26hax2dtwbsglxlCnENYg3/UrANf5Bw8s8blPL1rzc4nzMv9VDgYwgsd2n
+	ORvx/Ws/tgz7Pus/TOSI8oVYpJ3ZImHA==
+X-Received: by 2002:a05:6000:2ad2:b0:4ac:7595:6f67 with SMTP id ffacd0b85a97d-4e33d82bd6amr2008729f8f.40.1796979643145;
+        Fri, 11 Dec 2026 01:00:43 -0800 (PST)
+X-Received: by 2002:a05:6000:2ad2:b0:4ac:7595:6f67 with SMTP id ffacd0b85a97d-4e33d82bd6amr2008601f8f.40.1796979641994;
+        Fri, 11 Dec 2026 01:00:41 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3496sm3957753f8f.18.2026.12.11.01.00.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 01:00:41 -0800 (PST)
+Message-ID: <b565556a-cc59-4627-b9c7-c13a03d2450c@redhat.com>
+Date: Fri, 11 Dec 2026 10:00:40 +0100
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -82,115 +111,44 @@ List-Unsubscribe: <mailto:linux-wpan+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: pull-request: ieee802154 for net 2026-12-03
+To: Stefan Schmidt <stefan@datenfreihafen.org>, miquel.raynal@bootlin.com
+Cc: linux-wpan@vger.kernel.org, alex.aring@gmail.com, netdev@vger.kernel.org,
+ davem@davemloft.net, kuba@kernel.org
+References: <20261203111447.305861-1-stefan@datenfreihafen.org>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261203111447.305861-1-stefan@datenfreihafen.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-rdma-bond-61-v1-1-8ef750bfa8b9@certik.com>
-References: <20261211-rdma-bond-61-v1-0-8ef750bfa8b9@certik.com>
-In-Reply-To: <20261211-rdma-bond-61-v1-0-8ef750bfa8b9@certik.com>
-To: stable@vger.kernel.org
-Cc: Chris Mason <clm@meta.com>, Chuck Lever <chuck.lever@oracle.com>, 
- Anna Schumaker <anna.schumaker@hammerspace.com>, linux-nfs@vger.kernel.org, 
- linux-rdma@vger.kernel.org, Eric Dumazet <edumazet@google.com>, 
- Jakub Kicinski <kuba@kernel.org>, Jay Vosburgh <jv@jvosburgh.net>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, netdev@vger.kernel.org, 
- linux-wireless@vger.kernel.org, linux1394-devel@lists.sourceforge.net, 
- linux-wpan@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796971388; l=3459;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=CKkXO8DUab79YT1Fhrs51LBDVVFAb9UHRJlMZPff69c=;
- b=X6qIjSI+Cl9I0b/xwgbc8jb2YSFgR/Mclva8mwq/IvyADeKsxozeR3VEIoFzo5jh3ZaGORUFj
- Om3JAjmqtXzBBYGxEAJyOpJgxF1EecLfIglfwmDJHD1bu82kDlpx7Pq
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
 
-From: Chris Mason <clm@meta.com>
+On 12/3/26 12:14, Stefan Schmidt wrote:
+> An update from ieee802154 for your *net* tree:
+> 
+> Hui Peng fixed problems in the ca8210, cc2520 and mcr20a drivers.
+> 
+> Joas Antonio dos Santos ensured that frame submissions are handled correctly in
+> corner cases for the atusb driver.
+> 
+> Wentao Liang fixes a pending urb in atusb and ensures references are relased in
+> fakelb and phy.
+> 
+> This will be my last pull request for ieee802154, I am stepping down as
+> maintainer. Miquel and Alex will review/ack patches on the list directly.
+> It has been an interesting decade. So long, and thanks for all the fish.
+I'm sorry for the latency.
 
-commit af9b65b29af341932625c4283dc7a23cdb62688a upstream.
+Quickly skimming over the contents, most of the patches there address
+issues broken from day-1 - with one notable exception.
 
-rpcrdma_cm_event_handler() falls through to the disconnected: label
-on RDMA_CM_EVENT_ADDR_CHANGE and calls rpcrdma_ep_put() with no
-matching get when the event arrives before RDMA_CM_EVENT_ESTABLISHED.
-The kref then underflows during connect teardown and
-rpcrdma_xprt_disconnect() operates on a freed ep.
+We received explicit guidance from Linus to defer if possible this kind
+of fixes, especially when the impact is low.
 
-Reference counts across a normal connection lifecycle:
+I'm wondering if make sense to pull this series _after_ rc8, so that it would
+land into 7.5-rc1. WDYT?
 
-    rpcrdma_ep_create()             kref_init     ->1
-    rpcrdma_xprt_connect()          ep_get        ->2  (before post_recvs)
-    RDMA_CM_EVENT_ESTABLISHED       ep_get        ->3
-    RDMA_CM_EVENT_DISCONNECTED      ep_put        ->2
-    rpcrdma_xprt_drain()            ep_put        ->1
-    rpcrdma_xprt_disconnect() tail  ep_put        ->0  (ep_destroy)
+/P
 
-The connect-time get in rpcrdma_xprt_connect(), taken just before
-rpcrdma_post_recvs() "while there are outstanding Receives," is
-balanced by rpcrdma_xprt_drain. ADDR_CHANGE before ESTABLISHED has
-no get to consume, so its put drops the count to 1 and the drain
-put then frees the ep while rpcrdma_xprt_disconnect() still holds a
-pointer to it.
-
-Fix by dispatching on the prior re_connect_status via xchg(): for
-prev == 0 (pre-ESTABLISHED) wake the connect waiter and return with
-no put; for prev == 1 call rpcrdma_force_disconnect() and return.
-The case-1 arm relies on the subsequent RDMA_CM_EVENT_DISCONNECTED
-event -- reliably delivered when rdma_disconnect() is called on a
-still-connected cm_id -- to balance the ESTABLISHED get;
-rpcrdma_xprt_drain() continues to balance only that connect-time
-get. Any other prior value means teardown is already in flight.
-
-Fixes: 2acc5cae2923 ("xprtrdma: Prevent dereferencing r_xprt->rx_ep after it is freed")
-Assisted-by: kres:claude-opus-4-7
-Signed-off-by: Chris Mason <clm@meta.com>
-Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
-[ adapted to 6.1.y: retain DEVICE_REMOVAL's disconnect label ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-6.1.y still needs the disconnected: label for its DEVICE_REMOVAL
-case, so it stays; the ADDR_CHANGE handling is the upstream one.
-
-Tested on v6.1.194: x86_64 W=1 build of net/sunrpc/xprtrdma/verbs.o,
-base vs patched, no new warnings; base and patched kernels boot under
-QEMU/KVM. A live ADDR_CHANGE event was not exercised.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
-
- net/sunrpc/xprtrdma/verbs.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/net/sunrpc/xprtrdma/verbs.c b/net/sunrpc/xprtrdma/verbs.c
-index 650798c02c1e..056c3c7f6efe 100644
---- a/net/sunrpc/xprtrdma/verbs.c
-+++ b/net/sunrpc/xprtrdma/verbs.c
-@@ -256,8 +256,17 @@ rpcrdma_cm_event_handler(struct rdma_cm_id *id, struct rdma_cm_event *event)
- 		}
- 		return 0;
- 	case RDMA_CM_EVENT_ADDR_CHANGE:
--		ep->re_connect_status = -ENODEV;
--		goto disconnected;
-+		switch (xchg(&ep->re_connect_status, -ENODEV)) {
-+		case 0:
-+			goto wake_connect_worker;
-+		case 1:
-+			/* The later DISCONNECTED event balances the
-+			 * ESTABLISHED get; do not put here.
-+			 */
-+			rpcrdma_force_disconnect(ep);
-+			return 0;
-+		}
-+		return 0;
- 	case RDMA_CM_EVENT_ESTABLISHED:
- 		rpcrdma_ep_get(ep);
- 		ep->re_connect_status = 1;
-
--- 
-2.43.0
 
 
