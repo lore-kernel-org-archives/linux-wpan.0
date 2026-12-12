@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797064184;
-	b=tGUuKsqFePbMHtG3/fL0AkVwAfEHNMEmdrqZ9OJPepbVlu0Knj+VCtz8Y4yN3JndKRjZ
-	 Z/xC99ghukGkqPHCkXOSRynQcczRTL5vagdCqzzll9o1O+kxmlyNrNB0w14xCU3Ea8Gns
-	 eU6EdUACBJGaTUUynNqdvDoezxZt2fZQgbWADPz+bZQjWgzhYXKrG+7V9XuFgMHtW3gc/
-	 yHiP9TfXD1g4TKFae7wkyoXNwK2tEWHD+/fArC29/teArqqroqabKOODYDjP2Y43sQ52e
-	 tvnXyt7vMrrkMfZol+ko7X2fFUzKEAc9B+4fEA+rugHLPq8irja5XeMBjEVo++mGYGA==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797083407;
+	b=WtKT/a72F6OtqOIw7fmFyKdJGv5ZUF53lnMBb4YZ+0QtiPR6h2y5Go5GGLIvX8eVxRlH
+	 HY1W+/OzcWq7nV71cA8DXjsL3a/L6haakEzBDuhK+uW5Xn0mH1NVRi2ReveFhfDa+a3fg
+	 z0qGCjsUNIfEVF8d0K7Pxzznrog+QGpd0I8YcuhguCztnXVggerpV+cI9ZNMOLmx/zNMR
+	 f/RNCYXgwDXzAjgco5qE9hww6/wjHuai4wiBeabhf+nVd9bNbxa2NPUOeHlRQRQVJdDMy
+	 XU/ms24MHe9pLxyzAHwuKvBqlwdRAv7Grf/PCOfcmpWQ7OK5QgJXwooZlkoF1owvZ5g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064184;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=q1/PXGs1xotorFDAG+iUOl0KiVXm5jxJTNrqiULVfIo=;
-	b=BDDLzKR8QCAPAlDrxbsKAlQQ3dIsZGimeLoLaFiX1Ku36JQ0kvPi9o5xjKfrzIUVXfHx
-	 4xmjmUQmMO5m5xI2Tk8onW3KIkJme7C/TKHcfGx3QNNTI5nly5GhrJY40JTDSfDexmuZq
-	 eLnJuNpIdCC9rvvJkIkFaAXTDvojxE7Zja2ok6JZ90Q6a/zZ/HpQHxbuCgn8LD+1e80Bi
-	 Qz62D6M1S0ggU5jEAKVvfhu4AaFHDR9t3fc/5Z+kOSpghqgIb91BbdxTtvtZxeOxemLDI
-	 +pTc0m8J54EBPBjtOUpXJTrfHvoLs4U6dEPDiLIjbyUZvR9ZaN7n2AE5nxuC0thrKgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083407;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=iDzDd1smVY/6R6Tw6ZMJlC2eKDZHGAQdm02t4zR0TrM=;
+	b=JHMJkwJeApK2zgOI/btgUQx8dURQID/Pdw2plnlHK7j7eG46jQliz7aSkdoX4ypwU3Vu
+	 lOFfmgcZhY1JyiNtyXlDp5PJBBzr6fXVx8iTpGOtSEIVhhwvphQarDWbY4EUzxxwWpAS1
+	 j1wrQAZeExV9yAkTyDJzs7Vk+tvH0xNu8bkOV9z+WMobEAEJwykPYmDf0ZEOxUr/5zgHH
+	 GnEz5EL5YHnmyYivuN8U6C/gkN8xubYpt+qLG4lOaEQ+DtgWjixN745M8nGfhduY0wY3a
+	 s5NnJVwmq0U86WN0zQGF1LTX4It9vIoPZTNwAJ01EpSYODp4vhVKGh4x4Fea+OAAS/g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=certik.com;
-	spf=pass smtp.mailfrom=certik.com;
-	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=AIwAASbL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c9L7G/Mm";
+	arc=fail smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A30AF606A31D;
+	Sat, 12 Dec 2026 13:50:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9L7G/Mm
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797083407;
+	b=PPr9sCMiZN3hMQuKSwe3MuU4zR+R8rlHqyBlgK4+enFQe0gux+r/iX4eZafw0WbaxAo6
+	 lFGprA1lU0DuUQBL3bZTmuJNsAm9uugZwRVrhggNstRWUAgdLJ8IRpqmNxRXH2v3IS54j
+	 4QUuc36Ip0wjDBOxLPMAteQ+RBBODfw0WV03HbhDd52AIpk3HlYprY0w8Tk2ujuXPuK4U
+	 q5b8HZc2LeHbx1D7Ymf4QZmAtqgQvz/p3JN7hXAONOR2PDlGvfaq2n+p7MkEz4DfEZjKu
+	 ofFlNOYqMThntd1GICTY0E6tYmHdldgcB5eI33sr7C7qsdTKkHZPDgEus0i3FImKBQw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797083407;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=iDzDd1smVY/6R6Tw6ZMJlC2eKDZHGAQdm02t4zR0TrM=;
+	b=FMhPH/HMjAQeyll81nJQjl/fHYRorxonwsJ758gXEKDo0PlyCA+KLtqfduupgVDYgFzV
+	 1HtpXzPTlo/4k3EkFPhQQrMi3+vSAfp8rqhYIeWiC8aNpJt0/aR4QUfwVX5CFK+MKWY2W
+	 M38kIz0kGtpNtM6iD3tlfaKI7LDUzyuRdYtBO/24i4weKwAJ4yCilPfLa9Og58vpiCC2a
+	 P0v2iHHaEkWSdCadn+wVCzFXlUNL2D17lx1gcAnaAQ/W4YGMAPq0x+QTBR06HTw1lWxiW
+	 MqduyrVYoJzqW2nHAdfD8htn09WjkLnDh9PoV8EOmL1yGkyTsx+Pv3yHD+pbP0H+vZw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F1E606A325
-	for <linux-wpan@vger.kernel.org>; Sat, 12 Dec 2026 08:29:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6F1E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=AIwAASbL
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-67c6a0abc2eso1884216d50.0
-        for <linux-wpan@vger.kernel.org>; Sat, 12 Dec 2026 00:29:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797064183; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ul/b7i57FeT83wRn/RRta3zg4OYTcM6V7RhYPtaFADX7auOGqtlnlSrdLOZzZ0hckH
-         +eb3q8BLOHPoc2ysuq1v+EGzNhZicTZfGF/L7IXSDMbDDatlox2dsQpu8noqvmZDchXF
-         rOesWDEEu5kPAjL3clVwrXmUPeLr5kTsDVAEeVM2N2t+eiHpjTleZSaywl3AaG+OTuas
-         tMA6Sm8elMMptwzDPUxB1GKq4JfnzxZfRxqRKMVSYnYStOsAGKzxdoqztlPSJX/jeEFs
-         zN/2SWa2bVA0ib90TkCOyNqL+9gbrHT2Gmi2sqhSpxGO7GT6a9cbAP5A5NCW2PIL3uaw
-         BOlw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=q1/PXGs1xotorFDAG+iUOl0KiVXm5jxJTNrqiULVfIo=;
-        fh=nirOEWop3EzxhfdResID5HHIC19i394apbZfq44IrK8=;
-        b=O3HUYTAij17g4zAiBlInRQvP4NAGwp4e2LCzmmqLgFAaaxVWmRyBg98kxFnM5bGm2e
-         2uYJNDrSf8TlNyiLj7Sa4Egniq7ln2zB61gGs+poqiMSk3Mt/WD4ehdWSqDCDwbVbusr
-         kyO0GuIpcFfON5skQM70+7Bw5pU6/PnhcdU2e1r6DQG8KFTwve0p5U2dIIuKUkZAXCn8
-         G/e07C66wJom63kWFgyRsX/mcSZW1koxxfGl6MfnqrjlBmmaLCMeXicmEzVCIJv3fDUD
-         pEUVdzKbsifnyvQn4MkxFwjy0PM4KWxR2OclB3kl/EZMsnRfXtMtBG3k6w/PeAt84sjd
-         xwvg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=certik.com; s=google; t=1797064183; x=1797668983; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=q1/PXGs1xotorFDAG+iUOl0KiVXm5jxJTNrqiULVfIo=;
-        b=AIwAASbLfUYKzGdZACunTxF+t3O8jXTHp/buSdXV2B2QYNiglUC7NL1/b+ibv9v4tW
-         1l687VZsP3jchzn3cGLLgXLybqTiL4AzJHOMVx107CZUWflgdH69XG+wsIaIdA3PLLsK
-         aOawf99OT4mIJy2dKbhiZyfmqVRjVu4i4AiiE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797064183; x=1797668983;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=q1/PXGs1xotorFDAG+iUOl0KiVXm5jxJTNrqiULVfIo=;
-        b=nWmXKpe++o5LPkc6Wq29cnPAT97sc6T3XG3Bo+uXbDeq1sOAQa6EBtKKQ8WS1rVaKn
-         NdsBF+UEXPKSdoxee0ZPZjebgR7T00iOiR4s5FrcnGVQrxkhB6mQfZPaD/JHgthpJNuO
-         q3+1z6S4cjaAv31PLkTaZTNT0pw0iG9o933pQLuVm0Z3tAHduqa2sfEHIIDpyW6E2nfQ
-         wi0G1zdWNVFsFKKO0GQSRZQELg43JvmRA1SOBoW9rmYjam20m374lEu7/KeHKn3NC+CD
-         niALYQwkhZhAK0UnC3bK4b2OYxS9LWhoPp00sfsbpN/CWaTl+q8S/yrYCVk12gauxXfs
-         P9Gg==
-X-Forwarded-Encrypted: i=1; AL+hErE30Ny2sGynWpx8cx9Wac6o9s80mU7nK2aPbl+153FwC6c3aeLrG+mKe73gQuh64cFFdRfW+frwFI70@vger.kernel.org
-X-Gm-Message-State: AB4q+uGOgMvc2MpPBIwEtjQxX13/QCj4RXzD6AU2V7rMPgD1P52SsnJt
-	FpCd+iHyfSFa2crIy/6kW1wsWxEbpftK+ArE1wJZE3ztwn/is14CEKkIaKY+/3Y81sZ/5hT5qm1
-	VHC1/XkyiH5Q81BX9FKUT40SO/b8lgo1fVmS2HL93cg==
-X-Gm-Gg: AZFdTZc+vdngTRPsfG5vGbbHg8dfETWNZxHr+rrFqopvRfk9ERjujtaUrtdmb3+Csta
-	Rv23y39a+vsA5fgr52AXQ+wc0DYimd1Ic25r5M6JKKcvhqylRtnm9JYTmvWrluQ4gZyWqFLVU55
-	UaYCyxe71SaNRHzJt3H3F0HbPHjXDKbTbzaJ/Lmg+SBDDViy2s3+6j0kOsRgM+V+P2x6WfD6m6e
-	A4DJ4NQRVnaXMH3LVJEr91OAAuOdIOXKGL73YU8gighHVe5JF1fGr41SLMSVLFO/w95nf6HGTAY
-	bmePK22jFgKn9hd5YSZQXxsLZDmtoHN9RFpkSHw+tDH64TYx/Ksn2IYD+GabxM0srNQSON2dTkk
-	eQAIRuPUaHn23Dciw1/9KHiOKURlu8HOeekS5tb3klUFnJ5trp2ieFqUFxdBbF+5yvr261Tjz5E
-	zgC3ytxSbSIC3h5hfvCetrkuhyVwuVa2aAHMBHjqseSMnAJbX0tsjsUGGnGozLrbA9YJctXhFXw
-	eGC5riEFXy14MQLJCs7VysqCN9zo5OpucRH
-X-Received: by 2002:a05:690e:d03:b0:679:2a90:d3ad with SMTP id
- 956f58d0204a3-68067e9e612mr42279d50.102.1797064182705; Sat, 12 Dec 2026
- 00:29:42 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sat, 12 Dec 2026 02:29:41 -0600
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sat, 12 Dec 2026 02:29:36 -0600
+	by smtp.kernel.org (Postfix) with ESMTPS id B7D691F01564;
+	Sat, 12 Dec 2026 13:50:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797083407;
+	bh=iDzDd1smVY/6R6Tw6ZMJlC2eKDZHGAQdm02t4zR0TrM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=c9L7G/MmAREMKPQ6maCKgIaOaQsdOFCs6V/2lE2A7ZcZZZf7C9CRwocM7PsFxGXqs
+	 H80JK/bAYUNzITNzqcSWzweN+/Rdc8J1PGUV5sG8OyCIzoLl8zFubjfhLm3fImVj+h
+	 jySTQ+4F9IjhoXOE+PjlUYx8rgDX4V8SHLmVLGz9om9WZYOA+OSvUZVExz3/txuXHc
+	 0rUUEu5kOxNGCdN+J13s1SQRy81KcxNrqD996AyDqp1We9m0g32E6BB9g8pDp2pq+K
+	 INa7B2rnrjsxdH3GU0znkyXvQ+Tz2FcgOUnXK9Xfyo+6ky+MPt+s56jG+PZGYbfGvm
+	 CiAD9PolgOlHw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 43B3452EC7;
+	Sat, 12 Dec 2026 13:50:06 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Sat, 12 Dec 2026 13:50:04 +0000
+Subject: [PATCH wpan 1/2] ieee802154: adf7242: Undo a failed start and skip
+ stop when not started
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -106,47 +83,106 @@ List-Unsubscribe: <mailto:linux-wpan+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Sat, 12 Dec 2026 00:29:13 -0800
-In-Reply-To: <2026-12-11-1-daily-reply-0021@kernel.org>
-References: <20261211-rdma-bond-61-v1-0-8ef750bfa8b9@certik.com> <2026-12-11-1-daily-reply-0021@kernel.org>
-From: Dickson Wu <dickson.wu@certik.com>
-Date: Sat, 12 Dec 2026 02:29:41 -0600
-X-Gm-Features: Aa3M54pChsYX7V4WsAh7A8B6eUAFCfX9dGHRQ0QN9i4-M5G86oGC-X-tkNcIWWM
-Message-ID: <CAFaZ9eq-tVac1AxPRr22gb=xJP3NzWVUDtizgNigMKws1Hh9pw@mail.gmail.com>
-Subject: Re: [PATCH 6.1.y 0/2] Two security fixes for 6.1.y
-To: sashal@kernel.org
-Cc: stable@vger.kernel.org, clm@meta.com, chuck.lever@oracle.com, 
-	anna.schumaker@hammerspace.com, linux-nfs@vger.kernel.org, 
-	linux-rdma@vger.kernel.org, edumazet@google.com, kuba@kernel.org, 
-	jv@jvosburgh.net, andrew+netdev@lunn.ch, netdev@vger.kernel.org, 
-	linux-wireless@vger.kernel.org, linux1394-devel@lists.sourceforge.net, 
-	linux-wpan@vger.kernel.org, devnull+dickson.wu.certik.com@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-ieee802154-start-v1-1-ef74692a0b69@gmail.com>
+References: <20261212-ieee802154-start-v1-0-ef74692a0b69@gmail.com>
+In-Reply-To: <20261212-ieee802154-start-v1-0-ef74692a0b69@gmail.com>
+To: alex.aring@gmail.com, michael.hennerich@analog.com, 
+ miquel.raynal@bootlin.com
+Cc: edumazet@kernel.org, linux-kernel@vger.kernel.org, kuba@kernel.org, 
+ andrew+netdev@lunn.ch, linux-wpan@vger.kernel.org, pabeni@redhat.com, 
+ netdev@vger.kernel.org, davem@davemloft.net
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797083404; l=2600;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=AxbYoCCiNYKaBfhehVwS9dpdoi6MXtfpcEefK3A5Xxc=;
+ b=IXHOVKntZphz4jsjBdgZohgrFGjdWDeNqDmEu/Rmbl6DriG2W1+pKgg0bhX5pFao9PoiMLro2
+ lbz0a9rcltrBMu2FJtRZOYZl67cfVgpMI0+gOP9zowO16FnUTaJuGIk
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-On Fri, Dec 11, 2026 at 06:56:35PM +0000, Sasha Levin wrote:
->> 1. xprtrdma: Fix ep kref imbalance on ADDR_CHANGE (CVE-2026-72469)
->> 2. bonding: prevent potential infinite loop in bond_header_parse()
->> (CVE-2026-23451).
->
-> Queued the series for 6.1, thanks.
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-Could you drop patch 1 (xprtrdma) from 6.1, please? The bonding
-patch is fine.
+adf7242_start() enables the interrupt and sets FLAG_START before it
+puts the radio into RX mode:
 
-Sashiko flagged it and I've confirmed it in the 6.1.y code. 6.1.y
-still handles RDMA_CM_EVENT_DEVICE_REMOVAL in
-rpcrdma_cm_event_handler(); mainline moved that out with 3f4eb9ff9234
-("xprtrdma: Handle device removal outside of the CM event handler").
-With the backport, ADDR_CHANGE after ESTABLISHED sets
-re_connect_status to -ENODEV and leaves the put to DISCONNECTED. If
-DEVICE_REMOVAL comes first it skips the put, and cma_ib_handler()
-drops the later DISCONNECTED once the id is in RDMA_CM_DEVICE_REMOVAL,
-so the ep leaks and device removal waits forever.
+	enable_irq(lp->spi->irq);
+	set_bit(FLAG_START, &lp->flags);
 
-6.6.y has had the same combination since 6.6.160.
+	return adf7242_cmd_rx(lp);
 
-Sorry for the extra work.
+adf7242_cmd_rx() also queues the 400 ms RX calibration work before it
+sends CMD_RC_RX. If sending that command fails, start() returns the
+error with the interrupt enabled, the work queued and FLAG_START set.
+When this happens while opening the interface, mac802154 does not call
+adf7242_stop(), so these steps are never undone, and the next start
+does a second enable_irq() on an already enabled interrupt.
 
-Thanks,
-Dickson
+Undo these steps when adf7242_cmd_rx() fails, in the same order as
+adf7242_stop() and adf7242_xmit() do.
+
+The scan code in mac802154 can also call stop() for a device that is
+not started: the scan cleanup stops the device again after the scan
+worker has already stopped it, or after a failed start. adf7242_stop()
+then disables the interrupt a second time, and it stays disabled after
+the next start. Return early from adf7242_stop() if FLAG_START is not
+set.
+
+Found with a static analysis tool and checked by hand.
+
+Fixes: 7302b9d90117 ("ieee802154/adf7242: Driver for ADF7242 MAC IEEE802154")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+ drivers/net/ieee802154/adf7242.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ieee802154/adf7242.c b/drivers/net/ieee802154/adf7242.c
+index cc7ddc40020f..8f4ee8110430 100644
+--- a/drivers/net/ieee802154/adf7242.c
++++ b/drivers/net/ieee802154/adf7242.c
+@@ -697,19 +697,31 @@ static int adf7242_ed(struct ieee802154_hw *hw, u8 *level)
+ static int adf7242_start(struct ieee802154_hw *hw)
+ {
+ 	struct adf7242_local *lp = hw->priv;
++	int ret;
+ 
+ 	adf7242_cmd(lp, CMD_RC_PHY_RDY);
+ 	adf7242_clear_irqstat(lp);
+ 	enable_irq(lp->spi->irq);
+ 	set_bit(FLAG_START, &lp->flags);
+ 
+-	return adf7242_cmd_rx(lp);
++	ret = adf7242_cmd_rx(lp);
++	if (ret) {
++		disable_irq(lp->spi->irq);
++		cancel_delayed_work_sync(&lp->work);
++		clear_bit(FLAG_START, &lp->flags);
++	}
++
++	return ret;
+ }
+ 
+ static void adf7242_stop(struct ieee802154_hw *hw)
+ {
+ 	struct adf7242_local *lp = hw->priv;
+ 
++	/* Not started, or a failed start has already been undone */
++	if (!test_bit(FLAG_START, &lp->flags))
++		return;
++
+ 	disable_irq(lp->spi->irq);
+ 	cancel_delayed_work_sync(&lp->work);
+ 	adf7242_cmd(lp, CMD_RC_IDLE);
+
+-- 
+2.34.1
+
+
