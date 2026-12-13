@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171794;
-	b=WIzE5qQKl3PzajJqrt+leBPCyJMUZrFdObt7AvkB8v/DjeTHmiOX9bKE6Jg/j43EnSgY
-	 ReoTQIRR7ArbhVB/uWFViNKiw/ujwd5H72eBS2VAvJvocf6Z2W2/ZtBTzfr5TWPp/G/Dc
-	 +6/shY0Jp7neEpJr7RGjc/cb86zLz3gyoSMWya+Qor9l1f0uW7FXZ+MbyTVNtyDL0aNlq
-	 f5barLv1li5ubXS+SrhRMwbUd702yFpmlVuP093T8u84o/DG30YFNGxolrCp1NfkjKUoG
-	 8iFbq1MyzlUCTn1sf2Xka2Spq6kMOxPXKNWPCTeBNgaoZyI+6q/pOyDr3zRicNin+2Q==
+	t=1797171795;
+	b=NCtnaThpbmLvLmew+BnH1lAwzA7ci8AVvt58jSo4ofStxd4yMA+TcfHwlW/lB+tjybeT
+	 NPH0za/iHgiNUkrl1sZBNzHrYJ0kHhCo/w6h+JkKQW7eZyatbg5cdBV1oF8bz52NC3pmG
+	 jFIcnyutJ7GR0Ojmbq3lKRGwmIJv36VIQoeQOt65fYE/pQWiBxNStZgh6r9IERFu5ifCg
+	 rwWOuFyocGgefeyUmD4EcstnPvVgg5Nllzy8huUeus0RBOV0I6FhlqIoPFSdJ5iJCMBI/
+	 YsBXIiLx3kSGExAZ8ukTeThKebvza2BwzwTYNLMnz/pwpIlMxxTjGY6CY2En2kPmPVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171795;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=WuzlK/ZAvf/LnxhCO8YMrnldG+booqA50JE9PDnYcjA=;
-	b=iaY5Ek9MyYXijWxyPNOkIochhdv/kZIMvM+zVKZce3AzU17yC7jdVojNY+0qLvRvLCx+
-	 2V+NOvFNaPYvumVW8buzYLFBwkMHc5qdkEq90bZvjI8909Fh1uGMtwkzU/GfICNBut4S6
-	 ECakYTwSM21l8TcC8oMUnaL7e5nXjcc5zZjPYazm8AhBnxHc/oRBzK7CTv6dYnqwqlhFf
-	 Hbo3OTbpxOnMxUmCfEizDsBGBG1tvK3AObsXxP6m+z4Y+iAW0CPI8QNSlvrOYS8s5+TYh
-	 GYlzzzoVXUc7mRemQ63ZqzOO3OkYnUnJsGDKVPyb3kw1h7/OVTma/1C1bzOjjOb03YQ==
+	bh=n2tUdcuNkPBcRiZ31BBXnB+faUoWzT90wKufu3UF4MI=;
+	b=mDBKdnL3MHIt6dtVmxcXF5CUuX8yrjJozRb0jA4i6A/ZYXzeINQfWQ++cxS/tb4sgHWQ
+	 BACbMB3YMEwg8TYV3Z1CIe7L1vv4c3QY0t2mSFYD5710teRMCjhHiUPNHfyFT/uzgIrJ5
+	 9k79PkmBzckCGK+8w4npA1vbHY3QdyqN3Rzxr/MW1aqJxA+xx6sKsUHCFWb8i+RlYgnfW
+	 xyA5eoDoxOjPQCpRT5Wiwx7rYvB1PpnG6V3ISh+WY9wK73EcKl2NuHaogkgQjsbV1w7z7
+	 cCBa/Hqsl/F0A7JzpjRso2c0SmRx3IZxmuvrJnBfQ42l6j7LuRscFuixurjSX2BCuAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzkaBiif;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNp4n35y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56AAF606A339;
-	Sun, 13 Dec 2026 14:23:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80C80606A697;
+	Sun, 13 Dec 2026 14:23:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzkaBiif
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 941951F00936;
-	Sun, 13 Dec 2026 14:23:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNp4n35y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C21801F00936;
+	Sun, 13 Dec 2026 14:23:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797171794;
-	bh=WuzlK/ZAvf/LnxhCO8YMrnldG+booqA50JE9PDnYcjA=;
+	s=k20260515; t=1797171795;
+	bh=n2tUdcuNkPBcRiZ31BBXnB+faUoWzT90wKufu3UF4MI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LzkaBiifgNP5aLJnXXh8K1CE3ZNln95d5hCMFZZAnjNDrtb8TSZqxCG7Jj02JEtKL
-	 lE9u5O/aR79dtHBtc9gRwwr2Aw+XxEBM9ouM/EfsvEZF5OhKggS9v/tFtBWl4OSWng
-	 GFdDzOSPah4hh+dsELHQbeyvSCz9gWk4H49O+Pv8tDjuLCHAEZ9YxcG0KExCBevILc
-	 UJJrdcx8nej8lNdAbvv+eUNGGEntKHClbfBa5pxGmv2Q9MlYLnPVHj0KJvlY9T8+L8
-	 WcRnhGUrI++BMzKPWn6zWvzMNDT0/07gMhsNUnqU+K3rKemngjTNHpPbvUzkIyneur
-	 6kGBoz9AObWFQ==
-Subject: Re: [PATCH wpan 1/2] ieee802154: adf7242: Undo a failed start and
- skip stop when not started
+	b=BNp4n35yoN4CK8FM92E4I5ng1qSPb32G2cGUDF7M0GiBmGU7tiLnzapxC5wMPiDxN
+	 NT/kwOtPYRzIbhJjHaJhlqH+0YNHdkRJKa3r1qyXlnZUApQ3NKQMydscG8alm12Amu
+	 qVv1J4fhYYYlXHg3DyzOx+TL4D3x7WgvFa35X1x0aiqvp2dByqMY3vwzIG1blZxQ+I
+	 jCymPo8WTE4a+6oG5lrkh9cs2NQtTqMTApYgtLKr90wSSNMXp+E5FfOXYcxK0FJZ75
+	 Pvz2Qg42Zu5IdjEeZw9t90X+BPxn6+VNSwqtdsHeZ0px7GX/ja9Ne/mLkq+ZuVU46q
+	 91MCkyU5OkVXg==
+Subject: Re: [PATCH wpan 2/2] ieee802154: mcr20a: Undo a failed start and skip
+ stop when not started
 From: netdev-bot+sashiko@kernel.org
 To: shyckless@gmail.com
 Cc: alex.aring@gmail.com, michael.hennerich@analog.com,
  miquel.raynal@bootlin.com, edumazet@kernel.org, linux-kernel@vger.kernel.org,
  kuba@kernel.org, andrew+netdev@lunn.ch, linux-wpan@vger.kernel.org,
  pabeni@redhat.com, netdev@vger.kernel.org, davem@davemloft.net
-Date: Sun, 13 Dec 2026 14:23:13 +0000
-Message-ID: <179717179318.3136.10659723250545683734@kernel.org>
-In-Reply-To: <20261212-ieee802154-start-v1-1-ef74692a0b69@gmail.com>
-References: <20261212-ieee802154-start-v1-1-ef74692a0b69@gmail.com>
-X-sashiko-severity: Medium
+Date: Sun, 13 Dec 2026 14:23:14 +0000
+Message-ID: <179717179437.3136.10071016747378533006@kernel.org>
+In-Reply-To: <20261212-ieee802154-start-v1-2-ef74692a0b69@gmail.com>
+References: <20261212-ieee802154-start-v1-2-ef74692a0b69@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-wpan@vger.kernel.org
@@ -68,7 +68,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 (1) · Low: 1
+Critical: 0 · High: 1 (1) · Medium: 3 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,203 +76,247 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message puts the double stop() on mac802154.
-- [Medium] The new early return in adf7242_stop() also skips
-  cancel_delayed_work_sync(&lp->work) when FLAG_START is clear.
-- [Medium] The new guard in adf7242_stop() is a plain
-  test_bit(FLAG_START).
-- [Low] The new error path in adf7242_start() (lines 708-711) undoes the
-  IRQ enable, the queued RX-cal work and FLAG_START.
+- [High] The new lp->started flag is a check-then-act gate with no lock.
+- [Medium] The patch protects mcr20a_stop() against being called when the
+  device is not started, but adds no matching check to mcr20a_start().
+- [Medium] The new early return in mcr20a_stop() removes a register write
+  that used to bring the regmap cache and the chip back into agreement…
+- [Medium] ieee802154: per-driver started flag in mcr20a_stop() masks
+  mac802154 core bug
 
 Pre-existing issues:
-- [Medium] adf7242_xmit() calls disable_irq(lp->spi->irq) on entry
-  (adf7242.c:848).
+- [High] This problem wasn't introduced by this patch, but the sibling
+  driver at86rf230 still has both defects that this series fixes in…
 
 --
 
-ieee802154: adf7242: Undo a failed start and skip stop when not started
+ieee802154: mcr20a: Undo a failed start and skip stop when not started
 
-When adf7242_cmd_rx() fails, adf7242_start() now undoes the IRQ enable,
-the queued RX calibration work and FLAG_START. adf7242_stop() now returns
-early when FLAG_START is not set. This avoids a second disable_irq() when
-the mac802154 scan code stops a device that is not started.
+This patch disables the interrupt again when one of the register updates
+after enable_irq() in mcr20a_start() fails. It also adds a started flag to
+struct mcr20a_local, so mcr20a_stop() returns early when the device was not
+started successfully. This covers the repeated stop() calls made by the
+mac802154 scan code.
 
-> diff --git a/drivers/net/ieee802154/adf7242.c b/drivers/net/ieee802154/adf7242.c
-> index cc7ddc40020fd..8f4ee8110430e 100644
-> --- a/drivers/net/ieee802154/adf7242.c
-> +++ b/drivers/net/ieee802154/adf7242.c
-> @@ -697,19 +697,31 @@ static int adf7242_ed(struct ieee802154_hw *hw, u8 *level)
->  static int adf7242_start(struct ieee802154_hw *hw)
->  {
->  	struct adf7242_local *lp = hw->priv;
-> +	int ret;
+> diff --git a/drivers/net/ieee802154/mcr20a.c b/drivers/net/ieee802154/mcr20a.c
+> index d7e076397550b..adee96cb6ef3c 100644
+> --- a/drivers/net/ieee802154/mcr20a.c
+> +++ b/drivers/net/ieee802154/mcr20a.c
+
+[ ... ]
+
+> @@ -533,16 +535,21 @@ mcr20a_start(struct ieee802154_hw *hw)
+>  	ret = regmap_update_bits(lp->regmap_dar, DAR_PHY_CTRL2,
+>  				 DAR_PHY_CTRL2_SEQMSK, 0x0);
+>  	if (ret < 0)
+> -		return ret;
+> +		goto err_disable_irq;
 >  
->  	adf7242_cmd(lp, CMD_RC_PHY_RDY);
->  	adf7242_clear_irqstat(lp);
->  	enable_irq(lp->spi->irq);
->  	set_bit(FLAG_START, &lp->flags);
+>  	/* Start the RX sequence */
+>  	dev_dbg(printdev(lp), "start the RX sequence\n");
+>  	ret = regmap_update_bits(lp->regmap_dar, DAR_PHY_CTRL1,
+>  				 DAR_PHY_CTRL1_XCVSEQ_MASK, MCR20A_XCVSEQ_RX);
+>  	if (ret < 0)
+> -		return ret;
+> +		goto err_disable_irq;
 >  
-> -	return adf7242_cmd_rx(lp);
-> +	ret = adf7242_cmd_rx(lp);
-> +	if (ret) {
-> +		disable_irq(lp->spi->irq);
-> +		cancel_delayed_work_sync(&lp->work);
-> +		clear_bit(FLAG_START, &lp->flags);
-> +	}
-
-[Severity: Low]
-
-This undo path drops the IRQ enable, the RX calibration work and
-FLAG_START. Unlike adf7242_stop(), it doesn't send CMD_RC_IDLE or call
-adf7242_clear_irqstat().
-
-After a failed start, the radio controller can stay in PHY_RDY. It can
-also stay in RX, if adf7242_soft_reset() reissued CMD_RC_RX while
-FLAG_START was set.
-
-With the new early return in adf7242_stop(), a later stop() won't send
-CMD_RC_IDLE either. For example, drv_start() can fail in
-mac802154_scan_cleanup_locked(), which ignores its return value. If the
-interface is then brought down, the chip is left in PHY_RDY or RX instead
-of IDLE.
-
-The impact looks small. The next adf7242_start() clears irqstat before
-enable_irq(), and adf7242_channel() already uses PHY_RDY with FLAG_START
-clear.
-
-Would it make sense to send CMD_RC_IDLE in this undo path as well?
-
+> +	lp->started = true;
+>  	return 0;
 > +
+> +err_disable_irq:
+> +	disable_irq(lp->spi->irq);
 > +	return ret;
 >  }
+
+[Severity: Medium]
+mcr20a_stop() now checks lp->started, but mcr20a_start() has no matching
+check, and this error path doesn't clear lp->started. Can mac802154 call
+mcr20a_start() on a device that is already started?
+
+mac802154_scan_worker() calls drv_stop() without RTNL. It then calls
+drv_set_channel() and drv_start() in two separate rtnl_lock() sections:
+
+net/mac802154/scan.c:mac802154_scan_worker() {
+    ...
+	rtnl_lock();
+	ret = drv_set_channel(local, page, channel);
+	rtnl_unlock();
+    ...
+	rtnl_lock();
+	ret = drv_start(local, IEEE802154_FILTERING_3_SCAN, &local->addr_filt);
+	rtnl_unlock();
+    ...
+}
+
+Between those two sections, nl802154 abort_scan or mac802154_slave_close()
+can run mac802154_abort_scan_locked()->mac802154_scan_cleanup_locked().
+The cancel_delayed_work() call there does not wait for the running worker,
+so cleanup goes on to its own drv_stop() and drv_start():
+
+worker                              cleanup (RTNL)
+drv_stop()
+  mcr20a_stop()
+    disable_irq()  depth 0->1
+    started = false
+drv_set_channel()
+                                    drv_stop()
+                                      mcr20a_stop()  returns early
+                                    drv_start()
+                                      mcr20a_start()
+                                        enable_irq()  depth 1->0
+                                        started = true
+drv_start()
+  mcr20a_start()
+    enable_irq()  depth 0, "Unbalanced enable for IRQ" warning
+
+Before this patch, the same interleaving stayed balanced (worker stop 1,
+cleanup stop 2, cleanup start 1, worker start 0). Does this warning only
+appear once the patch is applied?
+
+Suppose one of the regmap_update_bits() calls also fails in that second
+mcr20a_start(). err_disable_irq brings the depth back to 1 but leaves
+lp->started true from the cleanup start. The next mcr20a_stop() then passes
+the guard and disables again (depth 2). The stop after that is skipped
+because started is now false.
+
+Does the interrupt then stay masked across later opens?
+
+> @@ -552,12 +559,17 @@ mcr20a_stop(struct ieee802154_hw *hw)
 >  
->  static void adf7242_stop(struct ieee802154_hw *hw)
->  {
->  	struct adf7242_local *lp = hw->priv;
+>  	dev_dbg(printdev(lp), "%s\n", __func__);
 >  
 > +	/* Not started, or a failed start has already been undone */
-> +	if (!test_bit(FLAG_START, &lp->flags))
+> +	if (!lp->started)
 > +		return;
 > +
+>  	/* stop all running sequence */
+>  	regmap_update_bits(lp->regmap_dar, DAR_PHY_CTRL1,
+>  			   DAR_PHY_CTRL1_XCVSEQ_MASK, MCR20A_XCVSEQ_IDLE);
 
 [Severity: Medium]
+The err_disable_irq unwind in mcr20a_start() is a driver-local fix.
+The lp->started guard here is different: it works around a mac802154
+core problem instead of fixing it. Should this part go into the core?
 
-Is test_bit() enough to prevent the double disable when two stop() calls
-overlap? FLAG_START is only cleared at the end of adf7242_stop(). That
-happens after disable_irq(), cancel_delayed_work_sync() and CMD_RC_IDLE,
-and all three can sleep.
+struct ieee802154_local already has a started field. drv_start() sets
+local->started = true before it calls ops->start(), and does not clear
+it when ops->start() fails. drv_stop() calls ops->stop() without
+checking local->started.
 
-mac802154_scan_worker() calls drv_stop() without holding rtnl:
+mac802154_scan_worker() calls drv_stop() at entry, without RTNL.
+mac802154_scan_cleanup_locked() then calls drv_stop() a second time
+after a normal scan completion and after a failed drv_set_channel() or
+drv_start(). The worker also repeats drv_stop() each time it requeues
+itself while the device is suspended or not running.
 
+The previous patch adds the same kind of private flag to adf7242. Every
+other driver that does real work in ops->stop() still gets the double
+stop.
+
+at86rf230_stop() calls disable_irq() unconditionally, so its IRQ stays
+masked after a scan. fakelb_hw_stop() calls list_del(&phy->list_ifup)
+unconditionally. On the second stop the entry already holds the
+LIST_POISON pointers, so list_del() faults, or CONFIG_DEBUG_LIST
+catches it. fakelb sets IEEE802154_HW_PROMISCUOUS, so a scan on it can
+reach this path.
+
+The new flag also does not fully protect mcr20a, as noted above.
+lp->started is checked and cleared with no lock held. The worker's
+unlocked drv_stop() can therefore run at the same time as the
+cleanup's drv_stop(), and both can call disable_irq().
+
+Would three core changes cover mcr20a, adf7242, at86rf230 and fakelb
+in one place?
+
+- check local->started in drv_stop()
+- clear local->started when ops->start() fails
+- serialize the worker's drv_stop() against
+  mac802154_scan_cleanup_locked(), for example with RTNL around it, or
+  with cancel_delayed_work_sync() where the context allows
+
+If the core is fixed that way, is lp->started still needed here? Or
+could this patch be reduced to the err_disable_irq unwind? With Cc:
+stable on this patch, I'd rather not backport a per-driver flag that
+only partly covers a core bug.
+
+[Severity: Medium]
+After a failed start, does skipping this XCVSEQ_IDLE write leave the regmap
+cache and the chip out of sync?
+
+The DAR regmap uses REGCACHE_MAPLE. mcr20a_dar_volatile() marks only
+DAR_IRQ_STS1..3 as volatile, so DAR_PHY_CTRL1 is served from the cache.
+
+_regmap_write() updates the cache before it calls map->reg_write(). It does
+not roll the cache back if the bus write fails. _regmap_update_bits() skips
+the write when the new value matches the cached one.
+
+Consider a failed start in the scan path:
+
+mac802154_scan_worker()
+  drv_start()
+    mcr20a_start()
+      regmap_update_bits(..., MCR20A_XCVSEQ_RX) fails
+        cache now holds RX, chip still IDLE
+      goto err_disable_irq
+  goto end_scan
+  mac802154_scan_cleanup_locked()
+    drv_stop()
+      mcr20a_stop()  returns early, no IDLE write
+    drv_start()
+      mcr20a_start()
+        regmap_update_bits(..., MCR20A_XCVSEQ_RX)
+          matches cache, no bus write
+        lp->started = true, returns 0
+
+Before this patch, the stop wrote XCVSEQ_IDLE. That value differed from the
+cached RX, so it reached the chip, and the next start really wrote RX.
+
+With the early return, does mcr20a_start() report success while the radio
+is not in RX? It would stay that way until something else writes
+DAR_PHY_CTRL1, such as the TX completion path or an ifdown/ifup. This
+assumes the failed SPI transfer did not take effect on the chip.
+
+DAR_PHY_CTRL2 already has a similar divergence. mcr20a_phy_init() writes
+0xFF to it. If the SEQMSK clear in mcr20a_start() fails, the cache says
+unmasked while the chip stays masked, and later starts never rewrite it.
+That part predates this patch, but the new err_disable_irq unwind doesn't
+resync it either.
+
+>  
+>  	/* disable irq */
+>  	disable_irq(lp->spi->irq);
+> +	lp->started = false;
+>  }
+
+[Severity: High]
+Is lp->started safe to use without a lock here?
+
+mcr20a_stop() checks the flag, then does an SPI write and disable_irq().
+disable_irq() waits in synchronize_irq(). Only after that is the flag
+cleared. Nothing serializes this against another mcr20a_stop() or
+mcr20a_start().
+
+mac802154_scan_worker() calls drv_stop() at entry without RTNL:
+
+net/mac802154/scan.c:mac802154_scan_worker() {
+    ...
 	drv_stop(local);
 	synchronize_net();
-	mac802154_flush_queued_beacons(local);
+    ...
+}
 
-mac802154_scan_cleanup_locked() runs under rtnl when called from
-mac802154_abort_scan_locked(), or from mac802154_slave_close() during a
-scan. It uses the non-sync cancel_delayed_work(&local->scan_work), so it
-doesn't wait for a running worker before its own drv_stop() and
-drv_start().
+At the same time, an RTNL holder can run mac802154_abort_scan_locked().
+This happens through nl802154 abort_scan, or through
+mac802154_slave_close() when the interface is brought down during a scan.
 
-If both stop() calls see FLAG_START set, both call disable_irq() and the
-depth ends at 2. The next start() only brings it back to 1, so the IRQ
-stays masked. That is the symptom the commit message describes.
-
-The guard also allows a new interleaving with start(). The worker's
-stop() can run between set_bit(FLAG_START) in adf7242_start() and the
-mod_delayed_work() inside adf7242_cmd_rx(). In that case FLAG_START ends
-up clear while the RX calibration work is queued. Every later stop() then
-returns early without cancelling the work. Before this patch, the work
-would have been cancelled.
-
-test_and_clear_bit() alone wouldn't fix this, because
-adf7242_soft_reset() reads FLAG_START to balance disable_irq_nosync() and
-enable_irq().
-
-Is real serialization needed here? That could be a driver mutex, or
-serializing the scan worker's drv_stop() with cleanup in the core.
-
-[Severity: Medium]
-
-The commit message says:
-
-    The scan code in mac802154 can also call stop() for a device that is
-    not started: the scan cleanup stops the device again after the scan
-    worker has already stopped it, or after a failed start.
-
-Since the double stop comes from mac802154, could it be fixed in the
-core instead of in each driver?
-
-When a scan finishes normally, mac802154_scan_worker() calls drv_stop()
-on entry, finds no next channel and jumps to end_scan.
-mac802154_scan_cleanup_locked() then calls drv_stop() again before
-drv_start(), with no start in between. The struct ieee802154_ops
-kernel-doc in include/net/mac802154.h describes stop() as the cleanup
-that pairs with start().
-
-This patch covers adf7242, and the follow-up "ieee802154: mcr20a: Undo a
-failed start and skip stop when not started" covers mcr20a. at86rf230
-still has the same pattern.
-
-at86rf230_start() calls enable_irq() once, and at86rf230_stop() calls
-disable_irq() unconditionally. After every completed scan, its IRQ depth
-goes 1 -> 2 -> 1 and the interrupt stays masked.
-
-at86rf230_start() also returns at86rf230_sync_state_change() errors after
-enable_irq() without undoing it. That is the same failed-start leak this
-patch fixes for adf7242.
-
-Could drv_stop() skip ->stop() when the device is already stopped? Could
-drv_start() clear local->started when ->start() fails? With that, the
-per-driver stop() guards would no longer be needed. Only the driver-side
-undo of a failed start would remain.
-
->  	disable_irq(lp->spi->irq);
-
-[Severity: Medium]
-
-This is a pre-existing issue and was not introduced by this patch. The
-commit message cites adf7242_xmit() as the model for the undo order, but
-its error path leaves the IRQ disabled.
-
-adf7242_xmit() calls disable_irq() on entry. The only enable_irq() comes
-after both SPI operations succeed:
-
-	ret = adf7242_write_fbuf(lp, skb->data, skb->len);
-	if (ret)
-		goto err;
-
-	ret = adf7242_cmd(lp, CMD_RC_CSMACA);
-	if (ret)
-		goto err;
-	enable_irq(lp->spi->irq);
-
-The err label only clears FLAG_XMIT and calls adf7242_cmd_rx(). After an
-SPI failure, the IRQ stays at depth 1 with FLAG_START still set.
-
-adf7242_stop() then passes the new guard and disables the IRQ again,
-which brings the depth to 2. The next adf7242_start() only brings it back
-to 1, so the radio stays deaf and every xmit times out.
-
-The disable_irq_nosync() and enable_irq() calls in adf7242_soft_reset()
-are balanced, so they don't absorb the extra disable.
-
-Should the early goto err paths in adf7242_xmit() re-enable the IRQ?
-
->  	cancel_delayed_work_sync(&lp->work);
-
-[Severity: Medium]
-
-The new early return also skips cancel_delayed_work_sync(&lp->work). Can
-lp->work still be queued while FLAG_START is clear?
-
-One path starts in mac802154_scan_cleanup_locked(). It releases the TX
-queue in ieee802154_mlme_op_post(), then calls drv_stop() and
-drv_start(), and ignores the return value of drv_start():
+mac802154_scan_cleanup_locked() uses cancel_delayed_work(), which does not
+wait for a running worker. It then reaches its own drv_stop() and
+drv_start():
 
 net/mac802154/scan.c:mac802154_scan_cleanup_locked() {
     ...
-	ieee802154_mlme_op_post(local);
+	cancel_delayed_work(&local->scan_work);
+	request = rcu_replace_pointer(local->scan_req, NULL, 1);
     ...
 	drv_stop(local);
 	synchronize_net();
@@ -281,31 +325,86 @@ net/mac802154/scan.c:mac802154_scan_cleanup_locked() {
     ...
 }
 
-If adf7242_start() fails there, FLAG_START is cleared but the interface
-stays up. The next frame reaches adf7242_xmit() and times out because the
-IRQ is masked. The err label then requeues the work regardless of
-FLAG_START:
+If both callers read lp->started == true before either clears it, both
+call disable_irq():
 
-err:
-	clear_bit(FLAG_XMIT, &lp->flags);
-	adf7242_cmd_rx(lp);
+worker                              cleanup (RTNL)
+mcr20a_stop()                       mcr20a_stop()
+  lp->started is true                 lp->started is true
+  regmap_update_bits()                regmap_update_bits()
+  disable_irq()  depth 1              disable_irq()  depth 2
+  started = false                     started = false
+                                    mcr20a_start()
+                                      enable_irq()  depth 1
+                                      started = true
+scan_req is NULL, return
 
-adf7242_rx_cal_work() only checks FLAG_XMIT before it calls
-adf7242_cmd_rx() again, so the work rearms itself every 400ms.
+The interface is then left up with its IRQ masked. Later stop/start cycles
+only move the depth between 1 and 2.
 
-On ifdown, the call chain is
-mac802154_slave_close()->ieee802154_stop_device()->drv_stop()->adf7242_stop().
-adf7242_stop() now returns early without cancelling the work. The work
-keeps sending CMD_RC_PHY_RDY and CMD_RC_RX over SPI while the interface
-is down. Before this patch, stop() always cancelled it.
+Isn't this the case the commit message describes, "disables the interrupt
+a second time, and it stays disabled after the next start", reached
+concurrently instead of sequentially?
 
-adf7242_remove() still cancels the work before destroy_workqueue(), so
-this does not lead to a use-after-free.
+In another interleaving, the worker's disable_irq() and started = false
+land after the cleanup start. The device then runs with its IRQ masked and
+lp->started false until an ifdown/ifup.
 
-Would it be better to gate only disable_irq() on FLAG_START, and keep
-cancel_delayed_work_sync() unconditional?
+What would close this race? Options include a driver mutex around the
+start/stop bodies, or holding RTNL around the worker's drv_stop() in the
+core and using cancel_delayed_work_sync() where possible.
 
->  	adf7242_cmd(lp, CMD_RC_IDLE);
+[Severity: High]
+This isn't a bug introduced by this patch, but the sibling at86rf230 driver
+appears to have both problems fixed here for mcr20a. They are also fixed
+for adf7242 in "ieee802154: adf7242: Undo a failed start and skip stop when
+not started". Nothing in the series touches at86rf230.
+
+at86rf230_start() enables the IRQ and then returns the result of a state
+change that can time out:
+
+drivers/net/ieee802154/at86rf230.c:at86rf230_start() {
+	at86rf230_awake(lp);
+	enable_irq(lp->spi->irq);
+
+	return at86rf230_sync_state_change(lp, STATE_RX_AACK_ON);
+}
+
+at86rf230_sync_state_change() can return -ETIMEDOUT after its 100 ms wait,
+and mac802154_slave_open() never calls stop() after a failed start. Is the
+enable_irq() left unbalanced in that case?
+
+at86rf230_stop() also calls disable_irq(lp->spi->irq) unconditionally.
+Every scan that runs to completion stops the device twice:
+
+mac802154_scan_worker()
+  drv_stop()                          depth 0->1
+  mac802154_scan_find_next_chan() fails
+  goto end_scan
+  mac802154_scan_cleanup_locked()
+    drv_stop()                        depth 1->2
+    drv_start()                       depth 2->1
+
+at86rf230 sets IEEE802154_HW_PROMISCUOUS, so it supports scanning. Does
+its IRQ then stay masked after every completed scan? An ifdown/ifup would
+only move the depth from 2 to 1.
+
+The root cause seems to be in the core. drv_stop() calls ops->stop with no
+local->started check. drv_start() sets local->started before ops->start
+and does not clear it on failure:
+
+net/mac802154/driver-ops.h:drv_start() {
+    ...
+	local->started = true;
+	smp_mb();
+	ret = local->ops->start(&local->hw);
+    ...
+}
+
+Would a guard in drv_stop(), plus clearing local->started when ops->start
+fails, cover every driver instead of fixing them one at a time? It would
+also avoid the mcr20a lp->started flag disagreeing with local->started
+after a failed start.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212-ieee802154-start-v1-0-ef74692a0b69%40gmail.com
