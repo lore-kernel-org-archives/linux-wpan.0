@@ -1,105 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797244519;
-	b=2R9A4gD9ptwrw3WCICmZubLwmc1uTtlkXkos5RJ3b4RA1HKTIoiewwSWBUWBciefeg8Z
-	 cNBp8HzhDziPoKo+hBCu706DQ1IQpXBzhl7Z+f3Q8CzGD4UAusdLKhtdhqYpT7tIfB/Qo
-	 JeQmG0P/zBzEEj9OuAW8VZRXTzorJx2kFy+xDboagR7FA6MRE94XIrWAVrMe5oUeI9pWb
-	 oJ+Sj0zslmSvfDLQT2pMNgtJHcaKvP6DShctiRzIPSecY1pY9RYHudE7n4pSlDw1Tr0iB
-	 OEzsFeKKWy/etAswxnrddiBmjFsLD/0ShhYEB5ve2Ak5ptSDdbrsuX1mPaNlJAILq1A==
+	t=1797269164;
+	b=4WBQ3rDSR/kUYPBGImS7T+zutC2GkEh9i6u4VjvvgfLPEbSNUf0S1NLTsu3HWUVdm/y0
+	 2UiKF4u/Z1tQ4jBRzFla7WiksPKpAClM4n/tzbD7WdNTRuWn8DRY2hj0GIhNJF0iXdIfY
+	 ID61U7Q5dYOJaOy26pOwq8VNpQEHkwWXLqmgKNzYKs/MUiIj/cPyNtlnmOVcEOp/ytf3C
+	 /Ur/inv2OcTImPUrpEH4nC0zYTgBm3ap2UM5CinF8FRh4a3KaXPTy6LWpeIpzWyEqsOMc
+	 2l/RKc4Nz3tgMv+cY8kFPdAeZZizbdN0Vwy3QJx4REdI+7irCPhJXvPH1AWejkn0mEQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244519;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type;
-	bh=G4yxwFohJMHddGwzoPT08bc/8tQY1MlaHJZtVqLodSU=;
-	b=LkBzHqRf8i2ln5DZFR2TAH62TjS4FvG1Tund4l9w/vMK0a7NIBAq0t5/VQeePGfanhlD
-	 Wzxtvrv03TfqYStZSyw1HhqqMaR/TV+oxwcIN+1mGkWTU25Utk/LhLfNZnlnHLKNgR+5R
-	 ZZ4WYrL5A9aPSnPKEDvwQ0q7kFVuYwl5z3fscLAzCPI/YBt5M3O3YF8DjTFZhc1qFghg9
-	 Tger2EXmErbORqjlVhIJERqdqKMEFn1+yYAj2x3bZMmzuV3JRedKvuRIYndrn6YNUrwvB
-	 PG5AxSQD0oZmFarVihWOuRtLX5UyaG6dNMWMv2VMIwVXBKIand/7VOYTROP2aVonGHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269164;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=UZdcHNAOHTdi83h3fZf6wynIj39ThFkJ5iHvrXjoAMI=;
+	b=rp7tVRwfICxZXbKd4cV3SzZMrb1reOI4mBydQbRqC+5TNvdcNDHM7iUikcv63hZ6TnC/
+	 nTv6zOclhDSjyiS02nOLRw74PbUyS6Lra0WzdRC1E3cfNpzlTGaEO7+CI1ld0Y2kYAGBu
+	 +DrJxsoK0RzYkn6QX1kq9v7YrYCTnPEUvowgqknwmvC/kEvRPcDmbu59B7A4cMGHBXkRM
+	 qZUo7FRNc/UdIEth9oehwBJqaIV47ht6KlIYmm17VdPj8C2Fx+tHSmILKA4my6oQH5Fdx
+	 Tv/veUSmSBpYPxz5NsuI7tQvJt+XuBIfF+OosynK/H1LJ2avbmjgGRU0nalzSPVwG2g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SA2wx9zU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgDQmlUs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91410606A331;
+	Mon, 14 Dec 2026 17:26:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgDQmlUs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797269164;
+	b=eCFlbPCV0WX2Rv1xeqS7CNGLKB5x4fpRIjBKxmTaD5kXIB7DcnHjEb+nvpvny4RylXBB
+	 ghra7Sf9G+YcIPPsha3won0pc/eZySfg7N7/WCx6bpGGXqaVD1j5lnFqBag85pwOmd7LG
+	 6DYnYkJyEEOsLxQWoUa8sjT7yNfvtM/7UnUkSWF7mh/Kw63tvFl9vpCaALenn6pkrJJBP
+	 bNtRoxzocLuls9Dt8kp5rSRis/AQ3DHOrBrupYwpGRWUmcqQNocb90Ie2mSwwxlDfoYQ5
+	 TR/ofpjI+rWwsa3Xps4fyx7Jz5INzXQNyqKzHz9Pdrqt5BeHt4RpS59OAuc40j06X+Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797269164;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=UZdcHNAOHTdi83h3fZf6wynIj39ThFkJ5iHvrXjoAMI=;
+	b=xAbFMO5cEAqKE80LIr7M3m4u8d3WWPxileGN65OKLgVdI18JwP+P0Zui+d13IGitzVJ5
+	 6Tc/RPQ9WR8DxHf4SkqnclDMjAxnIdQgZPWOXLl46viW5/Y4z1gPSQT5aOtl2pGPq8H3U
+	 cCL4jdsdbHvih/WdRK7tIQW8hA0tluluGEvdz+OiuqpljCk7U03X5RAJdTpWrpRlQQVw0
+	 EpKfesRX8QyKYpADGsJl/EFaorTXNoZD40r7GTyCoAYzJku7I8FoaWpbPg8DLIz8P2oiV
+	 lduHpoKX1n9VupjBTKiDEaSa3t3wL5DVN5jyNKv7TUV7Y7Kmqy4OPp0s9jRv1OvA9Zg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C17E1606A32E
-	for <linux-wpan@vger.kernel.org>; Mon, 14 Dec 2026 10:35:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C17E1606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SA2wx9zU
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67db23d8892so2548928d50.2
-        for <linux-wpan@vger.kernel.org>; Mon, 14 Dec 2026 02:35:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797244518; cv=none;
-        d=google.com; s=arc-20260327;
-        b=V/iLGwiRF1oeDtwwYpcJnluG1FOPuF4tj00a1aCAgxMroeASf6+/WYMqkw0cUFE1TX
-         BMPqqJjh4I8jN/VYjMmxA3R7tnogpBc7MN8/SBOYxdGd4FuLnaMuGfcsDZc+Rac/cVbD
-         9dJU6Ktk5gBSgDpb7DtqKmgHau1S2Rmg1vgr3V/iO6pbI30fWBqjRoXsPtnxTGHd5yza
-         ZywUlz9Lax/PHq16aremT301VpIXKnZksGMVA/xLVpZrNlGufmfEDMgLjxppZG0CYNwf
-         ykU9/nuGfgj9aSA1eF9/XpdQmaSPDqfbxtlk7Ea/whXskwhskJG2R9q/sI/JzTC0Itrj
-         PK1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
-         :dkim-signature;
-        bh=G4yxwFohJMHddGwzoPT08bc/8tQY1MlaHJZtVqLodSU=;
-        fh=TVsx3a0JG/0Y+MKZsBwYO6cuOA2Y86TnWpko/BkocbU=;
-        b=iE0kcTjLQ34TkKxJ2dYn/xir4kta6EaGKTxH6S0usvBRKgCd8xygQnDcPs1S3BXc+S
-         pRgHBF1IIKyUeG89L8SMxnzaS59ZjwANW33JjhCRukX6KzgTF+rToWjB0dehr9feQrYa
-         O5FjGR9J4ljIcimIWLevMRBaXIwcZqwhLo5FM2QlTOesXy18PXb3ztrMbBSZkEPQPqR8
-         vZOTc6FhwUxrru9Sc7civVWnuIH7vFpyd/hld/CcIGgqELABP4K1UFwBEAsvb3Wrq3xf
-         yuleT7l94bkSyIb9ZfHteY1zF+GCWHnu1lK7EIBpnvvu/iqfXebvfGLRVNyPmELc3xd+
-         rY4Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797244518; x=1797849318; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G4yxwFohJMHddGwzoPT08bc/8tQY1MlaHJZtVqLodSU=;
-        b=SA2wx9zU34fjFABmD4rH8p8nH0xShxuktoIK7HKWvEc4EXGr+g6HyMEuyfULclEhcF
-         XHv8fLHA0BC8ED68i24JIBRMvxS9LGKo8czu5z1lJbbA8qUk39DNd3mGeH4b6rarC8CE
-         OE9RPMzh9s9kNNNxWHzqrY7F1BkbGCmXhALGTWYTuxEcp9/uYFRF3zIkCgc5v7m0gsxY
-         K86n28ofm4QiPFYkOmPjbWKm8l1hzWGuYoUecTlxCLble4ft+7ATAFvb3owT0iYCvHyM
-         t0qQfZpnAinigRUQS05JD9gPpuLALJu2/8G1NdtSXx4EytmDPmzxEmU/2x+NrpfSqqKZ
-         sAZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797244518; x=1797849318;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=G4yxwFohJMHddGwzoPT08bc/8tQY1MlaHJZtVqLodSU=;
-        b=yMmnpI16Tac8jlnGhzIlOO65P8IhAl7qw+4RkYm0jv7MRAiewj7wcHzN6axniuqFLc
-         XKvATnIUDoHw5YoT1C4rFY6n8RBsgZ33fu5Mr72zNNp0LRZyNWXCohaOxX3Z87rHvZ5z
-         3FFfiFBcYFCFPCOPgoQ90srQrx9cCDFbl2AWfrwwpwL5C+hFooVQ/i42Na2kbO6eDNFq
-         tpjbhfaf7c0dRtEcaPVjL6DHda896Oy/Z8kvTDmEoUIuu78RzFPy29JA2neDEJBgEsxw
-         lS7udlTDadKpSAgpK5sa4h/JQL0Fa/Bvc/WbpkmuXQTq9rjNZN3wLvJNKezQgMNauFjV
-         KI3w==
-X-Forwarded-Encrypted: i=1; AL+hErFfS7Hw2SaqzAiYrMsNTKskN81hV42md5CUcEKlYCqK9mP6o83vlQrN+hGROmF9M/FlhG4MTRFzNHIc@vger.kernel.org
-X-Gm-Message-State: AB4q+uGiOn3NAeoZ48/H7Xwb6SlhjilHE2FBtmvZadpZ075kB9k1N3Fi
-	8NRCyAo9msNH6XmECKUyySzqoeK+DgH2Gh0UZRM4vNYP7B5wKKfs2K3mLwdKk/7pNUidk8HaR5L
-	Zh750cj12Ap1OFUCtLvDotGMyBk14JLQ=
-X-Gm-Gg: AZFdTZdWeWxrO0ugSkJ+MIn/iWESBiGnku3SguxAbvLdBBgPvt9x5UKe2kEymohBrUE
-	u1JngVQZOCyvViy74JAqByR9r/siLzpPMwtVv1bE2j9xA92CpC5iDaVjmyHReisDji6VmUqWEPP
-	sp2UfXL1gExSsRUwcT2pByntJADnxVWXUoqn04NrtPKxMGeLC5uYtyw7xk2xy5fqVfA3rp6vGN0
-	3rPz84ct7vJvQh4418cHMEqfWIYkaX+gPz6uSa6gmC/v1/F27a5ne3t/szOHyaY5uJ9FOZGByuW
-	bcnoMoJEtCmgqzf1UeHQq9701z/mnTrjA8TbTUsATsMy+2xgv4SQI52fZxvjpZ+22Ay9WTvFq5y
-	qOvDClWKAqCTkCQbX+uMhUFfxxPiivuUK8P7VvKnHSCfyC0dkg7gVgsPOSAdHsbp1xvaF7qacVf
-	esPH1Rwe/LJGsqvc9R9W2742Cu/gLJeV6fZgLwxGZkBXeAejj7rm1F0dRef66+tvt4I6di4Th8L
-	qxQ3I/33VWk20QBVF60dShernt7NGeMrOAjaagr
-X-Received: by 2002:a05:690e:b86:b0:680:46e4:252 with SMTP id
- 956f58d0204a3-6806448730amr3245569d50.31.1797244517686; Mon, 14 Dec 2026
- 02:35:17 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 14 Dec 2026 05:35:17 -0500
-In-Reply-To: <179724010937.3294.15993087010437518104@kernel.org>
-References: <20261214091700.500-1-luob87709@gmail.com> <179724010937.3294.15993087010437518104@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id D860A1F01565;
+	Mon, 14 Dec 2026 17:26:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797269164;
+	bh=UZdcHNAOHTdi83h3fZf6wynIj39ThFkJ5iHvrXjoAMI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=KgDQmlUsYtmClM6GrtrjESKnxa9UbcwtRpG8nnks9a+chVgixTFL2nR8LN3chZfqv
+	 aVcZUJ+H0cnCymPPJRNh4tY2TVrn9Lp7YsraJqXC99hFvJI1RLpDS5rJFMrNtuKTuF
+	 2rqHJ5LqkIizNC+BnuTelNX9dzJz4wMCls4Mu4PSyqy+542dR2bgVpEFX02rcFh5HU
+	 RAnUo9rADvTQBsghf1lFqL9ukY3RSJbUE3QcGCnPNLgmPpT3Sb4vjDmBm7V7qQ0yK9
+	 tI1Gvd6sZjK37yAy9D0aIx5oJrEGBk4w5z0a+v6+G59ucl8RUlkw0Ou9W7sppe4V8o
+	 XRLiyMxa+NnhA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6196453C88;
+	Mon, 14 Dec 2026 17:26:03 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Mon, 14 Dec 2026 17:26:01 +0000
+Subject: [PATCH wpan v2 1/3] mac802154: Do not stop a device that is
+ already stopped
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -109,34 +83,74 @@ List-Unsubscribe: <mailto:linux-wpan+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bin luo <luob87709@gmail.com>
-Date: Mon, 14 Dec 2026 05:35:17 -0500
-X-Gm-Features: Aa3M54rxwG-G0i6BOg2K17uRAf14dRocS9yqYZ7Ph-k8trPbNkBzDxLhQMwt0HE
-Message-ID: <CALa7h7F0z9KJ5rCV3LN2Jzkwr-e9-YcQHDJ44L642c-FXN4paQ@mail.gmail.com>
-Subject: Re: [PATCH net] mac802154: disable beacon and scan work synchronously
- during teardown
-To: netdev-bot+sinfo@kernel.org, Bin Luo <luob87709@gmail.com>, 
-	Alexander Aring <alex.aring@gmail.com>, Stefan Schmidt <stefan@datenfreihafen.org>, 
-	Miquel Raynal <miquel.raynal@bootlin.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, linux-wpan@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-wpan-v2-1-c4688fefa57a@gmail.com>
+References: <20261214-wpan-v2-0-c4688fefa57a@gmail.com>
+In-Reply-To: <20261214-wpan-v2-0-c4688fefa57a@gmail.com>
+To: alex.aring@gmail.com, miquel.raynal@bootlin.com
+Cc: linux-wpan@vger.kernel.org, pabeni@redhat.com, edumazet@kernel.org, 
+ andrew+netdev@lunn.ch, davem@davemloft.net, linux-kernel@vger.kernel.org, 
+ michael.hennerich@analog.com, horms@kernel.org, netdev@vger.kernel.org, 
+ kuba@kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797269161; l=1578;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=p4bzQ13XrkUT4fLZtapIgtSaiEiVbGlx8b+omhvZudY=;
+ b=+q/LNQyQlPCQaQWa6FmdsKmHF18W4N4U7tJ6uwvrOvW9sUO+/GRx5qV71eKx+06QVl1YLcdyt
+ uSMN4PzAqOVCQHcmoE855tGYWhVVbfh28g8mqj4rnij6DonvNon6j1V
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-Hi,
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-This issue was discovered by a static analysis scan for delayed-work /
-reference-transfer lifecycle inconsistencies across net/mac802154,
-followed by manual code inspection comparing commit f89a03c1e1db
-("mac802154: Cancel scan work synchronously during hardware teardown")
-against local->beacon_work.
+mac802154_scan_worker() calls drv_stop() before it looks for the next
+channel. When there is no channel left, it calls
+mac802154_scan_cleanup_locked(), which calls drv_stop() again and then
+drv_start() once. So every scan that runs to its end stops the device
+twice and starts it once.
 
-It was then reproduced and verified on an unmodified kernel in QEMU KVM
-(KASAN + PROVE_LOCKING + DEBUG_OBJECTS_TIMERS) using mac802154_hwsim
-and nl802154 by deleting a radio with active periodic beacons
-(reproducing ODEBUG: free active on mac802154_beacon_worker in 5/10
-rounds before the fix, and 0/30 rounds plus start/stop/restart
-functional tests passing after the fix).
+This matters for drivers whose stop() and start() must be balanced. The
+at86rf230, adf7242 and mcr20a drivers call disable_irq() in stop() and
+enable_irq() in start(), so their interrupt stays disabled after the
+scan. fakelb calls list_del() twice on the same entry.
 
-Thanks,
-Bin Luo
+local->started already records whether the device is started, but
+nothing reads it. Return early from drv_stop() if the device is not
+started.
+
+Found by reading the code.
+
+Fixes: 57588c71177f ("mac802154: Handle passive scanning")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+ net/mac802154/driver-ops.h | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/net/mac802154/driver-ops.h b/net/mac802154/driver-ops.h
+index a7af3f0ddb3e..1f5fe1df3e10 100644
+--- a/net/mac802154/driver-ops.h
++++ b/net/mac802154/driver-ops.h
+@@ -216,6 +216,10 @@ static inline void drv_stop(struct ieee802154_local *local)
+ {
+ 	might_sleep();
+ 
++	/* The scan code may stop a device that is already stopped */
++	if (!local->started)
++		return;
++
+ 	trace_802154_drv_stop(local);
+ 	local->ops->stop(&local->hw);
+ 	trace_802154_drv_return_void(local);
+
+-- 
+2.34.1
+
+
