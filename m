@@ -1,79 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797269165;
-	b=jUDJuUL3DnmS/ABgrQL+jeN5Lri+24ccvX/eP4qi2QSlFcCN5zr1h2zNU2vmMScpPS8a
-	 mTI46wVvOPd4Si7eOIMTkZSVwV9mCmBsOwtkhkR2ndwJZ2cklb+yoDpJ7p5apvafwIdaf
-	 smFFfrUtrdWLDqpV9wuCU1txFgi91Imoy31K2My1jAVdben9dPR7C1Z5EdyWARi3cqd3L
-	 PDrLLEKLeKOLYDPkbBmtOLOo9twAQHviOdvfsctLOWk2Nu1tsbstcpqXQrcf8/gnG+WpG
-	 t+C2yraVKaZT59qPAo8CP12fWQvdpkP8v3blCoYpSITb2cFPM9YPPgSaZ3oyLcVfIQA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269165;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=+xiH2WWb0IpiGK8yl9NDOjjzdi88kElP6f++hpJbECU=;
-	b=E1qwWMN9QPrmDdVcITooSufScPEiiLpirjjSvK6s00C/66sJFBd+7t0/U+nxbWLzIpQm
-	 c72mYHMO96nXHYi/nS6D4uLQkIOfvx4SWATvTeSj8g9w8kFNLtCY6Udied7LUJ2ZF7hCB
-	 ts7/8+Ox3B6+hAVIqO+Ik/rOitXcJ2gONLHPfuscscpPRwn9S6GcotazJE+bcXN9QTSqi
-	 3ephyWEhMqjhfFCOYg6lTkl4XcPktEyCs5jN0KXGNzmnNSoj+gYQxlOMsOWJXpuzK/dq8
-	 0q4JAVmr+K+IhYKhq757JHNzuZjmlrcxXP0euGBgxUtsDXIcn+xmWz+pVkIzL1xIEfg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/2oXFrn";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31810606A334;
-	Mon, 14 Dec 2026 17:26:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/2oXFrn
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797269164;
-	b=Z5CQWt/v+haXnuCOgzWsER08XkmAGZ51hJZV+8y8v5yfcYv1qQAplaxm/1qHe4h2NbYs
-	 zk94lSJOWGVmvhTiqSavQpPmg7vL22jfxObElyZjCaWEU90t2bNDVSKCviXsVV06hrQYt
-	 xqmCqFJAqwpHB1GymVARiIgzeXjShSnHLOapsxkZQsutvxlqX9zHx1P8Phhcxf30uhK/3
-	 Ca6NlHA5Bb7nfYsvPxmZfl4f8v1mt+vA79/3YRDOprUyY47Rosr1sFHMQMx6uOytV9e56
-	 mwM6US6rgoB/aGYqJx2FMBIX07dr2Y8biqzK3CaSRZZgFx37MGz6dUDUXZA3C1tAiAg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797269164;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=+xiH2WWb0IpiGK8yl9NDOjjzdi88kElP6f++hpJbECU=;
-	b=XsM4NHVz1hEhf485ElTZhVrlA/E51LrqqfgDH1RowqPU+bqGulznJWUHaIXY6sfiwL7t
-	 Nu0djlUwirS70tcZw+qAuqcOLSSx1N2T+pl4DIE4zc0ds5/w5TgFG8F0i4bHAvHbNsLoH
-	 xCuYFdPinjBSPtTstWMPpcmAAWll/B0KoTpLxLXj5s8/0NyjuhEenHn6OqH9yWd/JFidK
-	 +nRxFN56gAR3/1K8Le2VuSeN4AVFqXu7P1s05cNv9NI53V2y9WqutPzrgBxJJilI10Led
-	 TOFKSMmaQhPkFqCCmxwiGYL8k1apcuXBV7MXtekm6AK3/GX91aNYOVvyzkjqjvyZsaQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797403742;
+	b=S/t4+7uwuoZK4DWC4lv2NL+sBDu4GIYGMVz+9aFSMJMgWLAh8MvD0ByQkU0I55y3djc/
+	 w+MjSaagvWJxjm1okFGcxw9PLorOXOPuO9wSZPZns2VwKHGmecZuWp95znYDv1ZdpF2nb
+	 TCXzqPaM6V/LxUZR5gtMhqt76AYkcS4XI8CyeDsT3SMgH2uPU0deJCXFOYH7rf7ddTSCq
+	 yLoPF9XR85MypYdaK0HkLMONHjudu/AGjvIUHjvFLpsvtCbg488Evw9lwvcTW+v+XxlLP
+	 5pg4hRIfYjUOIZI0XREX/DdhwPACx1SycywnqZAwHozqjX5da1H9jpT40On/sqrpXKA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403742;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iCF1ws+ybXWIMRHI+2QxzrU17OLuNfphogzN+kCQvdw=;
+	b=PA1p9M4zHd59wf3dzKaompA3B1vn3fL0ozoYidxlUo3MqtVHhaERJYNODlKHrkL+f0mb
+	 j6jBR7UGzRK/h0Yq4KqV0ub3QsJW2q696j0btdrS1LNyOMaItoVDeqHruAWjzJP+sy6Nw
+	 Q5mWWSnzmkCNJ3BjTy4ZSVyxO4istWLSPnHAoRifPiKe2frzdS0N5TldgcAJRA5zBJaKs
+	 h47pMG4BtgQttyFiQuCRGqvuhH9j9lCR/0CX/VYs4xC1n/nGxC+bfTr5lLPVuU0CXG22k
+	 tZzlwnTJO6h7loMoc7HzV0/2FPEHeW5pFhm3HRBrR0SNuAKT3OxB767rawQdEWnmmAg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1t+iJCI;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 15F151F0156E;
-	Mon, 14 Dec 2026 17:26:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269164;
-	bh=+xiH2WWb0IpiGK8yl9NDOjjzdi88kElP6f++hpJbECU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=S/2oXFrnX1H9T4nDEHCuI5oVhxGyLO2MRcq+XHJ1x1KIMWSQJ0bPs1xMYhpUi0ZVI
-	 sofd/LTiWKkQUNT5m/ln0oKG4SFukZrAYCW5XCZ1SgeI1ogMNXuyFPhFyI+IAD43nI
-	 WYVIEwLGQAw1AyOw+x1FwSfYDEn7ntKBsWQEOuqji+2YHTDLP1MVISXilsUi0phv7I
-	 keTEElfK9FsNCKsSjH88QAa85M0DOZ43q6f1xCl/jnMtd4WGQ9LNwX3ug3MYoC0Bze
-	 u5zknbvM1MMS1fNkApbRc4yIjAgMNkvN2Jm3Lyh0a6wQ0r80gNM6I90phyWpMUZD+k
-	 GKkaAqVao7V3A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9458C53C91;
-	Mon, 14 Dec 2026 17:26:03 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 17:26:02 +0000
-Subject: [PATCH wpan v2 2/3] mac802154: Fix the cleanup after a failed
- start
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE15C606A320
+	for <linux-wpan@vger.kernel.org>; Wed, 16 Dec 2026 06:49:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE15C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1t+iJCI
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-3678f64d078so1387104eec.1
+        for <linux-wpan@vger.kernel.org>; Tue, 15 Dec 2026 22:49:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797403741; x=1798008541; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iCF1ws+ybXWIMRHI+2QxzrU17OLuNfphogzN+kCQvdw=;
+        b=m1t+iJCIFn7lMRtkofB1WsUM1o5j7+FZCxfuTwt5EkU9IfLoHO5R2vCYgofSX/p6RZ
+         F1CTRJGedSMChR5mPrP9PL4aFnc87xTwcsodbHb6uzub6hTXg6PbN/ADT7aTcDKaMJXf
+         yegpQWO8G3bm/jvdLdDvHHFr7SpCO3uPrU5U4NyNdyFluGxGhTmwr7vb7ueWBhunMlHn
+         7IRBcv1OYCgwWr7azop85P9SKzx/DEK1poePk23UbCfaHnof4aydE+s/BTweCyrLOIML
+         W5tsU1PojWvdV9eqsAqyT1t4WW+2fZiZ7PrOkGsT0NzhBPxll3rdO6+67Ytj6/kHNga3
+         KP7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797403741; x=1798008541;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iCF1ws+ybXWIMRHI+2QxzrU17OLuNfphogzN+kCQvdw=;
+        b=S5/sgxTQlQa2W1lcGpD1QGl8EQnu4/0d0CymRGF0tcu1aAuw9eSyM8nwI9nCxIaDbB
+         0basVZjh5cLJMJVsNy5B7iypmK2XjwPOZj1ANhIisz8/MavHPk4OvkUVrezVAxqI+hmI
+         JO4l8pU7JnHOgejMj7rt/EI84X9PcKrygOKgpZBnYo1HiEnlDHPvbe6gO/0qft+uwa6r
+         S8OAy/0UKRKUp45ldMxyme8dkB3Y4l5YZXhm02ccAWfY8ROJio39sZwpXwWYv0Aep2OK
+         ysvV7joa2/4F9HueTRJxpKtGsvRvzwRkpAS/UWEF9YI7NncceyaiAd9eqhDv8ZwTk8tI
+         4yPw==
+X-Forwarded-Encrypted: i=1; AL+hErFKHrjxtjLTmmT/Wl5yGp3izEsE+H3pma0WGsCn+0Eh1P1uTyRUK5c5oQw8dQ65OC1ISgq3vds/9MOI@vger.kernel.org
+X-Gm-Message-State: AB4q+uFlAXjeQIScFVka8zR8QPkfyjZGLHw7X51CLGg1Lyumpn54TNH4
+	VYfzHjMncLbTTMzPu95iQwSvsMNVXillXrhxWOeP3+nWZ8f2coY7bjrX
+X-Gm-Gg: AZFdTZf8BkPYq6HIpr4dr+M4CAXn0lWIMoAPyFXI8fsob7Ty3KrFVAoG7zetxsicYoG
+	K3hCt6AAzvPO/Q3JUMJupC7U6KE+R+jZnxFSrK3bithG2SBnFjiirIK7Ivo/8jk4G1semXLwb0P
+	6ioN590ZJF2EdB+58HkuRikA1dKQx/Lo5xFDKTt24sTpXZyWSLKnI7xnSLhIJW9m8lzQ/aQnH+7
+	qXZRHLcZbqcvu0JbzhQElqVIIWuvCZyMlfFQOHSC5dIQqhYqe5iaKKYvv0mdUhoNuquvy3T6gK7
+	sw0jTt8C17ZdP7gp1VdnrsJfmzlwLWKEKdEc+YsAjCkvPA/NdY7/SaObN0+RiZWrCZiOk001PbD
+	vPRCs/7fkKUPO1UWxFmY2xcyKJP+F54StkikbVHcRxFu0abBZRTE5hasETsT4kbvhq+gy9z33K+
+	i5n6LJuZIrPEgbDRj9a6imMUmU4r5kaaHHjGV6Sxws32jyIeefMAIMGPOzY7p8J4GE5tXa2sqXP
+	iZO/olufUzteO7KHB2gZeJyIL6zXVhqn/cVWlKHgCE0SgFR4nNHIxqBQMgxoNtDvIdUTOqsFRfG
+	RCGdFtse3c/9NhnTh/iSUvpo7wCGVvtCQeSSusF5MueerPUOEb/LpUv6EK+rl8Wo5fEfcneDebK
+	TkA==
+X-Received: by 2002:a05:7300:e42f:b0:386:9d4b:9403 with SMTP id 5a478bee46e88-38a5769b4aamr1652602eec.19.1797403740834;
+        Tue, 15 Dec 2026 22:49:00 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a51211590sm4918874eec.19.2026.12.15.22.48.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 22:49:00 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Alexander Aring <alex.aring@gmail.com>,
+	Stefan Schmidt <stefan@datenfreihafen.org>,
+	Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-wpan@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+ea5147c96f50d27d3f96@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: [PATCH net] ieee802154: read the socket state under the socket lock in dgram_sendmsg()
+Date: Wed, 16 Dec 2026 06:48:49 +0000
+Message-ID: <20261216064849.1146964-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -83,181 +107,139 @@ List-Unsubscribe: <mailto:linux-wpan+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-wpan-v2-2-c4688fefa57a@gmail.com>
-References: <20261214-wpan-v2-0-c4688fefa57a@gmail.com>
-In-Reply-To: <20261214-wpan-v2-0-c4688fefa57a@gmail.com>
-To: alex.aring@gmail.com, miquel.raynal@bootlin.com
-Cc: linux-wpan@vger.kernel.org, pabeni@redhat.com, edumazet@kernel.org, 
- andrew+netdev@lunn.ch, davem@davemloft.net, linux-kernel@vger.kernel.org, 
- michael.hennerich@analog.com, horms@kernel.org, netdev@vger.kernel.org, 
- kuba@kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797269161; l=5337;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=u3Llc0IA+RENhw3NogjyTgLgftmFtnlwI40UH2W1QcQ=;
- b=5C6LM3XLRTtWNeUtvcoZNUeS4ZpoVWhRH3S2UFnaEkxcV64T6n4Rrnpi8rdSu6ihaRdoWC2Tf
- yjvkju8XWE4Az2SnBgHhlCeymatq4Z//9gctBoVP1sessVOcA/oAsPv
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+Content-Transfer-Encoding: 8bit
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+dgram_bind(), dgram_connect(), dgram_disconnect() and
+dgram_setsockopt() change the state of a datagram socket under
+lock_sock(), but dgram_sendmsg() reads it without the lock. KCSAN
+reports the race with dgram_bind():
 
-at86rf230_start(), adf7242_start() and mcr20a_start() enable the
-interrupt and then do more work that can fail. They return the error
-with the interrupt still enabled. adf7242 also leaves its RX calibration
-work queued.
+  BUG: KCSAN: data-race in dgram_bind / dgram_sendmsg
 
-mac802154 does not handle a failed start() the same way everywhere. When
-the interface is opened, it returns the error and does not call stop().
-The interrupt stays enabled, and the next start() enables it again. When
-the scan worker restarts the device, the scan cleanup calls stop() after
-the failed start().
+  read-write to 0xffff888100371bd8 of 2 bytes by task 18081 on cpu 1:
+   dgram_bind+0x50/0x2d0 net/ieee802154/socket.c:503
+  ...
+  read to 0xffff888100371bd8 of 2 bytes by task 18073 on cpu 0:
+   dgram_sendmsg+0x3ae/0x780 net/ieee802154/socket.c:678
+  ...
+  value changed: 0x0007 -> 0x0006
 
-Let start() clean up after itself when it fails, as atusb_start()
-already does, and do not call stop() for it:
+dgram_bind() clears bound, changes src_addr and then sets bound again.
+This affects a dgram_sendmsg() running at the same time in two ways:
 
- - Clear local->started in drv_start() if start() fails, so that
-   drv_stop() returns early.
- - Disable the interrupt on the error paths of the three drivers, and
-   cancel the calibration work in adf7242.
+ - If it reads bound while bound is cleared, it sends the frame through
+   the first IEEE 802.15.4 device instead of the bound one.
+ - It reads bound and src_addr twice, once to look up the device and
+   once to build the frame header. A bind between the two reads sends
+   the frame on the old device with the new source address.
 
-Both parts are in one patch, because each of them alone would leave the
-interrupt unbalanced when a restart fails during a scan.
+READ_ONCE() is not enough here: bound and the flags are bitfields, and
+src_addr is a structure that has to match bound. Take the socket lock
+in dgram_sendmsg() while it copies the socket state into local
+variables, and release it before the device lookup and the skb
+allocation.
 
-Calling stop() from drv_start() instead would not be safe for at86rf230.
-When its state change times out, at86rf230_start() returns while an
-asynchronous recovery still uses lp->state, and at86rf230_stop() would
-use the same object again right away.
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: e6f7ed9dc116 ("at86rf230: add support for sleep state")
-Fixes: 7302b9d90117 ("ieee802154/adf7242: Driver for ADF7242 MAC IEEE802154")
-Fixes: 22e8860cf8f7 ("net: ieee802154: fix missing checks for regmap_update_bits")
-Cc: stable@vger.kernel.org
+Fixes: 9ec767160357 ("net: add IEEE 802.15.4 socket family implementation")
+Reported-by: syzbot+ea5147c96f50d27d3f96@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ea5147c96f50d27d3f96
 Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
 Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
 ---
- drivers/net/ieee802154/adf7242.c   | 10 +++++++++-
- drivers/net/ieee802154/at86rf230.c |  7 ++++++-
- drivers/net/ieee802154/mcr20a.c    |  8 ++++++--
- include/net/mac802154.h            |  2 ++
- net/mac802154/driver-ops.h         |  4 ++++
- 5 files changed, 27 insertions(+), 4 deletions(-)
+The syzbot report is still in moderation and has no reproducer. Tested
+in QEMU with the KCSAN config from the report and a small program: one
+datagram socket is bound in turn to the extended addresses of the two
+mac802154_hwsim radios, while two other threads send on it. Only races
+between dgram_bind() and dgram_sendmsg() were reported.
+  without this patch: 1360 reports of this race in 300 s
+  with this patch:    none in 300 s (39 million binds, 8 million sends)
 
-diff --git a/drivers/net/ieee802154/adf7242.c b/drivers/net/ieee802154/adf7242.c
-index cc7ddc40020f..47e71788b1ed 100644
---- a/drivers/net/ieee802154/adf7242.c
-+++ b/drivers/net/ieee802154/adf7242.c
-@@ -697,13 +697,21 @@ static int adf7242_ed(struct ieee802154_hw *hw, u8 *level)
- static int adf7242_start(struct ieee802154_hw *hw)
- {
- 	struct adf7242_local *lp = hw->priv;
-+	int ret;
- 
- 	adf7242_cmd(lp, CMD_RC_PHY_RDY);
- 	adf7242_clear_irqstat(lp);
- 	enable_irq(lp->spi->irq);
- 	set_bit(FLAG_START, &lp->flags);
- 
--	return adf7242_cmd_rx(lp);
-+	ret = adf7242_cmd_rx(lp);
-+	if (ret) {
-+		disable_irq(lp->spi->irq);
-+		cancel_delayed_work_sync(&lp->work);
-+		clear_bit(FLAG_START, &lp->flags);
-+	}
-+
-+	return ret;
- }
- 
- static void adf7242_stop(struct ieee802154_hw *hw)
-diff --git a/drivers/net/ieee802154/at86rf230.c b/drivers/net/ieee802154/at86rf230.c
-index f1adca942e3d..416ed8e210d8 100644
---- a/drivers/net/ieee802154/at86rf230.c
-+++ b/drivers/net/ieee802154/at86rf230.c
-@@ -913,11 +913,16 @@ static int
- at86rf230_start(struct ieee802154_hw *hw)
- {
- 	struct at86rf230_local *lp = hw->priv;
-+	int ret;
- 
- 	at86rf230_awake(lp);
- 	enable_irq(lp->spi->irq);
- 
--	return at86rf230_sync_state_change(lp, STATE_RX_AACK_ON);
-+	ret = at86rf230_sync_state_change(lp, STATE_RX_AACK_ON);
-+	if (ret)
-+		disable_irq(lp->spi->irq);
-+
-+	return ret;
- }
- 
- static void
-diff --git a/drivers/net/ieee802154/mcr20a.c b/drivers/net/ieee802154/mcr20a.c
-index d7e076397550..7d4a7f8f6e07 100644
---- a/drivers/net/ieee802154/mcr20a.c
-+++ b/drivers/net/ieee802154/mcr20a.c
-@@ -533,16 +533,20 @@ mcr20a_start(struct ieee802154_hw *hw)
- 	ret = regmap_update_bits(lp->regmap_dar, DAR_PHY_CTRL2,
- 				 DAR_PHY_CTRL2_SEQMSK, 0x0);
- 	if (ret < 0)
--		return ret;
-+		goto err_disable_irq;
- 
- 	/* Start the RX sequence */
- 	dev_dbg(printdev(lp), "start the RX sequence\n");
- 	ret = regmap_update_bits(lp->regmap_dar, DAR_PHY_CTRL1,
- 				 DAR_PHY_CTRL1_XCVSEQ_MASK, MCR20A_XCVSEQ_RX);
- 	if (ret < 0)
--		return ret;
-+		goto err_disable_irq;
- 
- 	return 0;
-+
-+err_disable_irq:
-+	disable_irq(lp->spi->irq);
-+	return ret;
- }
- 
- static void
-diff --git a/include/net/mac802154.h b/include/net/mac802154.h
-index d72006a85f02..5aa5de396ebc 100644
---- a/include/net/mac802154.h
-+++ b/include/net/mac802154.h
-@@ -134,6 +134,8 @@ enum ieee802154_hw_flags {
-  *
-  * start: Handler that 802.15.4 module calls for device initialization.
-  *	  This function is called before the first interface is attached.
-+ *	  If it fails, it must undo what it did, because stop is
-+ *	  not called after a failed start.
-  *
-  * stop:  Handler that 802.15.4 module calls for device cleanup.
-  *	  This function is called after the last interface is removed.
-diff --git a/net/mac802154/driver-ops.h b/net/mac802154/driver-ops.h
-index 1f5fe1df3e10..4e6c5c6d920e 100644
---- a/net/mac802154/driver-ops.h
-+++ b/net/mac802154/driver-ops.h
-@@ -209,6 +209,10 @@ static inline int drv_start(struct ieee802154_local *local,
- 	smp_mb();
- 	ret = local->ops->start(&local->hw);
- 	trace_802154_drv_return_int(local, ret);
-+	/* A failed start() cleans up after itself, do not call stop() for it */
-+	if (ret)
-+		local->started = false;
-+
- 	return ret;
- }
- 
+The receive path, ieee802154_match_sock(), also reads bound and
+src_addr without the socket lock. This patch does not change it.
 
+AI tools assisted with the analysis, the code and the changelog.
+
+ net/ieee802154/socket.c |   37 +++++++++++++++++++++++++------------
+ 1 file changed, 25 insertions(+), 12 deletions(-)
+
+diff --git a/net/ieee802154/socket.c b/net/ieee802154/socket.c
+index 362457d..c5c1c7a 100644
+--- a/net/ieee802154/socket.c
++++ b/net/ieee802154/socket.c
+@@ -615,8 +615,10 @@ static int dgram_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
+ 	struct sk_buff *skb;
+ 	struct ieee802154_mac_cb *cb;
+ 	struct dgram_sock *ro = dgram_sk(sk);
+-	struct ieee802154_addr dst_addr;
++	struct ieee802154_addr dst_addr, src_addr;
+ 	DECLARE_SOCKADDR(struct sockaddr_ieee802154*, daddr, msg->msg_name);
++	bool connected, bound, want_ack, secen, secen_override, seclevel_override;
++	u8 seclevel;
+ 	int hlen, tlen;
+ 	int err;
+ 
+@@ -625,8 +627,20 @@ static int dgram_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
+ 		return -EOPNOTSUPP;
+ 	}
+ 
++	lock_sock(sk);
++	connected = ro->connected;
++	dst_addr = ro->dst_addr;
++	bound = ro->bound;
++	src_addr = ro->src_addr;
++	want_ack = ro->want_ack;
++	secen = ro->secen;
++	secen_override = ro->secen_override;
++	seclevel = ro->seclevel;
++	seclevel_override = ro->seclevel_override;
++	release_sock(sk);
++
+ 	if (msg->msg_name) {
+-		if (ro->connected)
++		if (connected)
+ 			return -EISCONN;
+ 		if (msg->msg_namelen < IEEE802154_MIN_NAMELEN)
+ 			return -EINVAL;
+@@ -635,15 +649,14 @@ static int dgram_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
+ 			return err;
+ 		ieee802154_addr_from_sa(&dst_addr, &daddr->addr);
+ 	} else {
+-		if (!ro->connected)
++		if (!connected)
+ 			return -EDESTADDRREQ;
+-		dst_addr = ro->dst_addr;
+ 	}
+ 
+-	if (!ro->bound)
++	if (!bound)
+ 		dev = dev_getfirstbyhwtype(sock_net(sk), ARPHRD_IEEE802154);
+ 	else
+-		dev = ieee802154_get_dev(sock_net(sk), &ro->src_addr);
++		dev = ieee802154_get_dev(sock_net(sk), &src_addr);
+ 
+ 	if (!dev) {
+ 		pr_debug("no dev\n");
+@@ -673,14 +686,14 @@ static int dgram_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
+ 
+ 	cb = mac_cb_init(skb);
+ 	cb->type = IEEE802154_FC_TYPE_DATA;
+-	cb->ackreq = ro->want_ack;
+-	cb->secen = ro->secen;
+-	cb->secen_override = ro->secen_override;
+-	cb->seclevel = ro->seclevel;
+-	cb->seclevel_override = ro->seclevel_override;
++	cb->ackreq = want_ack;
++	cb->secen = secen;
++	cb->secen_override = secen_override;
++	cb->seclevel = seclevel;
++	cb->seclevel_override = seclevel_override;
+ 
+ 	err = wpan_dev_hard_header(skb, dev, &dst_addr,
+-				   ro->bound ? &ro->src_addr : NULL, size);
++				   bound ? &src_addr : NULL, size);
+ 	if (err < 0)
+ 		goto out_skb;
+ 
 -- 
-2.34.1
-
+2.53.0
 
