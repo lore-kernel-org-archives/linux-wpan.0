@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797532466;
-	b=pxwguJhEiqLEoKCnx/EDTD5Wv7hSYCJuxvTlxEOStTxUbCyeJudAH/UtBKD84YLW2BBS
-	 2kor/Az2W21W1lvun7SUsCkrK3KHJFwjWoyyRFDlaVeGx4DSWQKoPL7eozA3DqnHiexoo
-	 /KmM/rULBaYI5r3fLrMz2rmO3FLvzHOaPsN/0hIk6PsI6sGtFgTfUPsp2kZZ1XdzJisiX
-	 cE5UHxL/l2e3wwFC0TQPQb3YZiV2DENU6a7m5eYZolEAoEU37okSCJc18SpItnI9wb4QZ
-	 JZT4MoGDzP4YT9YLG+8/EOjCLgkhWM0xW1h4x3vD7jdlFx9TuVGFrYZjjKw0Bo9GA6g==
+	b=zXG2sxCqbVjKWn/TGRPALbmtXsusDaXQ3tu2DiNvGJV8Xzg0GL7BqmmsDMcJKqG9/kyq
+	 nKcoHHugk21VJS1gFN6NKrjxSRauwAj9ZfA4qOugtZHzYnqwufCwItuHcbvHNIRkU6DXd
+	 UeYJXwHcf0D+Zm5Jr7qpWA9OwSA2q7/R9kD3uqQ4bfUYNBpmbiDSxy5BjyLLIMsGz84UJ
+	 pxDNrvmYnai5jGyU9y/+AyMXklBA+AfWTYFpOlaxIjYOhqgWdg82amQdxTzcjR04VDVkc
+	 +lg23XCT2E4hNEQBlinFO4GsaanLDPBOKzMC+yxiCGFb8uaMFXFJC5v/oR6lPJ9X0Dw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797532466;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=SMqrRTi49xuehU1LYash9F/9L8szNxuH653rPNWV9KY=;
-	b=cwwNXup30fR4T3b866qhgNdsuB/2bNM8o39JZ+0eEwCYtkg17POhWr7C+PbnBK+Y0//N
-	 f/mIoqyqPYMHZJ0oTHQ+6xYlGqySRMC5/Sg/t3L1Pg6RJN4Hwq6DLx6IaezgURpfMspj4
-	 1njYcOmh0CRq47Xe72daNVckPpwd45TtnsTUthGPmlzcP+/2hNgfvGMG5kRRGhlK5GLGm
-	 EkdVAyDY/EljAT5facrd1bapXPmywBjpb9gH3SMVZ/HwtIrKWOXXYhKCNTFN28+6Wmw9o
-	 F+XDBIL2MFtwG5PiN2xAk3ie84wHwAnER1CeRt5n9RrRKM9j6Tc50JKbOawDad57IbA==
+	bh=zHHlv5JK0tQJweMbSenk8FN7eYq/3XukeR6dQPG86JQ=;
+	b=EyrXY3Mx+nL0DumQ6h4eFVuY7RjMxijTA4C8EVjdECcfcFnMQgQETXcPOmitFvqsGews
+	 bhnPeWp+r6jg0CzjDz1pvcurwp53KevCYB7Ee+jWiuGQ7//FMqXr8100Hk88Cr97i0D1y
+	 b/cn00pQyO6Xe5zMC/CdDp12PxNbMfVp4DSN10eosrU1sesGF0f7xSU6wfjWSUD6QTVhn
+	 C+6MfBv2kt2XeSDy1epPSN6A0tuV9vvbFV1HWGbduoQKkt3HZzNejohlsbyyahg22ZToJ
+	 dL1b9NXvnkWgDjMVX0i7vnEjJFqoRzXqUYwZZAQB0NjG99fSaHgexBV2wzvN4skcHNA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PIZz/Zg8";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZEqQ9KN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9587606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3087606A323;
 	Thu, 17 Dec 2026 18:34:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIZz/Zg8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZEqQ9KN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797532466;
-	b=LfWH+6/GwO69/KEtH4gZXTa1OxbGDWEV4mm4tTJImYThPX9+6KANXgcV9cEmPZ2wi1mp
-	 +uL4TRHNtD4AAGY3PbckVWecwnF9Xm2ZsnDdzB1uq+pCpLp6KP3SA4U0/b/C4lkC+CZQ/
-	 d9l9s4JwG4SK3GBWxaDw66BId2KDy4ryC6jU6VA6oocWxfY0vBN/r5OXN2U0kHtbd5q9b
-	 Tf5tn4oyuDQxfuPrMq+OBYmr7uALKkJHRsjZ3OSwqapQse0A/BqZzK08ciP/7epQOiLL+
-	 safFuQp0LZRtL3s3OPzfbE+f1yf+0xwxL2Lh7YzR7BsaG8mnE8aSfnVU0xNjcgpXJhQ==
+	b=VThl76hiy/NshxENY4TQEXwN+F5znDHQoD673O10XFv0BjtwYdL1x9kXk0/JjtgB2IMT
+	 5Zp7no9JC63BQ/igFDvRflD3OXPQXPpPArvMWUawr9Tk+0ItPoVXLLzwo3XLUSnKcYD2d
+	 VdbGk0XHBLSG0iS6O9OHdi7KVs5+odTeYUO2TpVtJ4y4PV2EueByvdh++74S49amCjK5D
+	 DjcLAFGX81rwGLy4nfIhaGcHxotjT/NjhuDD85NCCIYzNKWNFeUWtuxOizmJoZeTvCz/p
+	 jwI1AkE4ju2QUHgzL/2WpdXgO3yMMkzLTdqiuZ1Z7HRFETe+7TCR16StoYVBeRg5Lbw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797532466;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=SMqrRTi49xuehU1LYash9F/9L8szNxuH653rPNWV9KY=;
-	b=o+d01u7Ahj9UlJAurfei9UQ17CLcsj7wD49C/zHovP4H1/QZOCL3YtzalqwFxfw/623q
-	 Ue7vo8zW3MnzKfKdnHqNOYcpAbvkmE8K9PXzm8G5GyLXdQLHWIfrgaHp5JeI9dVfyrTYh
-	 0W+nGy38PrmA8vc67GNSddWTmy5yAdX1qKyu2OQwo6l15+fNhOomFQKB6+0hVUc59lof1
-	 lvrLrESjyXL4ZCvrKtxXmS9iJDayM8ofr5xe3EsOS+S8g7ysfVoCuCx2n2GDAhfaAx7tK
-	 VnHjZcd1c3I34I2prgdMzfW9pGNyVw49a8IQexXT+X5kDVSieSZvlC3eVbr5pUC60Ug==
+	bh=zHHlv5JK0tQJweMbSenk8FN7eYq/3XukeR6dQPG86JQ=;
+	b=pIw/WS51l0xHo9mbVjwiRfvKTJ6IQRAuAEf4kciikyJirxbGCb5fjE96CmGZj+spBOlq
+	 faYRjbjl+ibJCi8ZHinCqU94XvJqa1qzEIbJrv20TNaG1Vf3Gn1ctuUWZyMyRWQ6dCPw/
+	 Fl/wBLo1DWauwNBncpOZUuIko/HrPsdRFOaRIZzamfifas5KmCwCz88j3Dwwqy9L4OxMw
+	 8WQ+UZqXmT1BljlxWskxe+7zTIRq+Sv2RjAFgrerI2bNrytCFlP3KJYTDbPb7CUInHpaH
+	 1Q+tFpfu5Lq0XaDBSxcaPjI51dRRbzDRBVlZ1JZKkdOmw2Tkxrv4shUjhElFJ0SyQfA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A97131F000D9;
-	Thu, 17 Dec 2026 18:34:25 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0AF4D1F000DA;
+	Thu, 17 Dec 2026 18:34:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797532466;
-	bh=SMqrRTi49xuehU1LYash9F/9L8szNxuH653rPNWV9KY=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=PIZz/Zg8DIN3FNoaZToflRsfckao3/XNN6xn4lfL/qt1IC8iZCeE8Ogi6HKz/iLgn
-	 AOkR5iVaMmqiSxU/xlDsJuy4LSOVI9DxqEithQ0Tx92XNI9+lwYHeC6uNUmFLHQxKM
-	 fm/9Z5eBbfwKqI4+TXTVWx2Euq8DrlrwRX9FnJ6FyV0mLkqX2obssqN+fdc5WFflsp
-	 QfQGP1ogNelbjKlQ6Z69vS2rWZ37kYbAxVtcJAtHgIdtqZXVRFgRznjmFs3vmD7Egs
-	 xkUa93nywExAhCKwfT1IZMkMS2goizAMhTQ+jmapSLR+xQQd9wetajQLsVsRZ1SBd0
-	 k/0GNCdTxYvgw==
+	bh=zHHlv5JK0tQJweMbSenk8FN7eYq/3XukeR6dQPG86JQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DZEqQ9KNclC+idAmIwxs8ueVmLbqIFSUVGU/xgieQzPkGepM2lslpjvbs8aedg9Xa
+	 G10Cksmo3C2TxUM+GG0PD+6weNtT0Se0cUkPhgMXdwtO/nlbRJN51TbKfRqXmjb75t
+	 maKI1nLBGhwotPJ9FpC1Dx7qgxmK6xXHuZXNvxhEYf9/8/TjCInYIyPFSXkQewbAgk
+	 KG4CM+4S2OL3wkGi7Ki7EDbhmgHkPoZ7g3YezlwltWjGR2gEWjNwWq2I8+srCDykeE
+	 Rir7tZyLRqzyFtSdc1hxv9721hOrWBGa1loTqPQkPkNMEidf13BALeTNI1xSJVTkn2
+	 GQZgaMxtBpBiA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 08371411F4;
+	by lkml.kernel.org (Postfix) with ESMTP id 8A7F241200;
 	Thu, 17 Dec 2026 18:34:25 +0000 (UTC)
 From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Subject: [PATCH wpan v3 0/2] mac802154: Keep starting and stopping the
- device balanced
-Date: Thu, 17 Dec 2026 18:34:22 +0000
-Message-Id: <20261217-wpan-v3-0-dd4004475a78@gmail.com>
+Date: Thu, 17 Dec 2026 18:34:24 +0000
+Subject: [PATCH wpan v3 2/2] mac802154: Fix the cleanup after a failed
+ start
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -86,21 +85,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAC8rJGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Nz3fKCxDxdS+OkFAND01RzY3MDJaDSgqLUtMwKsDHRSiAVSrEQ0eL
- SpKzU5BKQCUq1tQAANJo/bgAAAA==
-X-Change-ID: 20261217-wpan-93bd015e7370
+Message-Id: <20261217-wpan-v3-2-dd4004475a78@gmail.com>
+References: <20261217-wpan-v3-0-dd4004475a78@gmail.com>
+In-Reply-To: <20261217-wpan-v3-0-dd4004475a78@gmail.com>
 To: miquel.raynal@bootlin.com, alex.aring@gmail.com
 Cc: davem@davemloft.net, linux-wpan@vger.kernel.org, 
  michael.hennerich@analog.com, linux-kernel@vger.kernel.org, 
  pabeni@redhat.com, horms@kernel.org, kuba@kernel.org, edumazet@kernel.org, 
  netdev@vger.kernel.org, andrew+netdev@lunn.ch
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797532463; l=2060;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797532463; l=5393;
  i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=Ncy9JLx1wLMXzrXGqXV8apXIT7w8vYxhO39lfbltc4k=;
- b=C+HQtn9rSouhbX1LR6nD8mMx1t1b/SD+dbstGgkWlkHHM1ZoLi744NQVi4jmFzqoDmj8jnyVl
- tAFj2So0FQHAbp0OBsTb740zjDjgv2W6OKgp69fUrpf6AGcXl9LdapX
+ bh=DIBTufzqTOIudut3QiiWuY9kB6gU4JnkCpbXktUCt+w=;
+ b=MR4ymTZ6hmp5zq//8mMhuJauz1RpSqFaX6alm92C2AXRHJUhEDYmfl8YnkW3WSFVElrNNFzzG
+ mw03EaXkfJ5ByN+8zwjPn4x8RSrgvSjV/js2jDSllB/4tO+6mVf2r3U
 X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
  pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
 X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
@@ -108,50 +106,159 @@ X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
 X-Original-From: Suyuan Wang <shyckless@gmail.com>
 Reply-To: shyckless@gmail.com
 
-Several drivers enable their interrupt in start() and disable it in
-stop(). mac802154 does not always call the two in pairs, and then the
-interrupt stays disabled or is enabled twice:
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
- - a scan that runs to its end stops the device twice (patch 1);
- - a failed start() is not undone when the interface is opened
-   (patch 2).
+at86rf230_start(), adf7242_start() and mcr20a_start() enable the
+interrupt and then do more work that can fail. They return the error
+with the interrupt still enabled. adf7242 also leaves its RX calibration
+work queued.
 
-Tested in QEMU with mac802154_hwsim. For the test I changed hwsim to
-count enables and disables as a driver with an interrupt would, and to
-fail start() on request. Without the series, the count is wrong after
-a full scan and after a failed open. With the series, it is right in
-both cases, and lockdep and KASAN report nothing. The changes to
-at86rf230, adf7242 and mcr20a are only compile tested, because I don't
-have the hardware.
+mac802154 does not handle a failed start() the same way everywhere. When
+the interface is opened, it returns the error and does not call stop().
+The interrupt stays enabled, and the next start() enables it again. When
+the scan worker restarts the device, the scan cleanup calls stop() after
+the failed start().
 
-Aborting a scan while the scan worker restarts the device can still
-leave the count wrong. v2 tried to fix that by holding the RTNL in the
-worker, but that is not the right approach, so it is dropped here.
+Let start() clean up after itself when it fails, as atusb_start()
+already does, and do not call stop() for it:
 
-Changes in v3:
-- Drop patch 3 (Miquel).
-- Add Miquel's Reviewed-by to patches 1 and 2.
-- Rebase on next-20261211.
-- Link to v2: https://lore.kernel.org/linux-wpan/20261214-wpan-v2-0-c4688fefa57a@gmail.com/
+ - Clear local->started in drv_start() if start() fails, so that
+   drv_stop() returns early.
+ - Disable the interrupt on the error paths of the three drivers, and
+   cancel the calibration work in adf7242.
 
-Changes in v2:
-- Fix the repeated stop() in the core instead of adding a check to each
-  driver.
-- Keep the cleanup after a failed start() in the drivers, do the same
-  for at86rf230, and tell the core that the device is not started.
-- Add patch 3 for the race between the scan worker and an abort.
-- Link to v1: https://lore.kernel.org/linux-wpan/20261212-ieee802154-start-v1-0-ef74692a0b69@gmail.com/
+Both parts are in one patch, because each of them alone would leave the
+interrupt unbalanced when a restart fails during a scan.
 
+Calling stop() from drv_start() instead would not be safe for at86rf230.
+When its state change times out, at86rf230_start() returns while an
+asynchronous recovery still uses lp->state, and at86rf230_stop() would
+use the same object again right away.
+
+Found with a static analysis tool and checked by hand.
+
+Fixes: e6f7ed9dc116 ("at86rf230: add support for sleep state")
+Fixes: 7302b9d90117 ("ieee802154/adf7242: Driver for ADF7242 MAC IEEE802154")
+Fixes: 22e8860cf8f7 ("net: ieee802154: fix missing checks for regmap_update_bits")
+Cc: stable@vger.kernel.org
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 ---
-Suyuan Wang (2):
-      mac802154: Do not stop a device that is already stopped
-      mac802154: Fix the cleanup after a failed start
-
  drivers/net/ieee802154/adf7242.c   | 10 +++++++++-
  drivers/net/ieee802154/at86rf230.c |  7 ++++++-
  drivers/net/ieee802154/mcr20a.c    |  8 ++++++--
  include/net/mac802154.h            |  2 ++
- net/mac802154/driver-ops.h         |  8 ++++++++
- 5 files changed, 31 insertions(+), 4 deletions(-)
+ net/mac802154/driver-ops.h         |  4 ++++
+ 5 files changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ieee802154/adf7242.c b/drivers/net/ieee802154/adf7242.c
+index cc7ddc40020f..47e71788b1ed 100644
+--- a/drivers/net/ieee802154/adf7242.c
++++ b/drivers/net/ieee802154/adf7242.c
+@@ -697,13 +697,21 @@ static int adf7242_ed(struct ieee802154_hw *hw, u8 *level)
+ static int adf7242_start(struct ieee802154_hw *hw)
+ {
+ 	struct adf7242_local *lp = hw->priv;
++	int ret;
+ 
+ 	adf7242_cmd(lp, CMD_RC_PHY_RDY);
+ 	adf7242_clear_irqstat(lp);
+ 	enable_irq(lp->spi->irq);
+ 	set_bit(FLAG_START, &lp->flags);
+ 
+-	return adf7242_cmd_rx(lp);
++	ret = adf7242_cmd_rx(lp);
++	if (ret) {
++		disable_irq(lp->spi->irq);
++		cancel_delayed_work_sync(&lp->work);
++		clear_bit(FLAG_START, &lp->flags);
++	}
++
++	return ret;
+ }
+ 
+ static void adf7242_stop(struct ieee802154_hw *hw)
+diff --git a/drivers/net/ieee802154/at86rf230.c b/drivers/net/ieee802154/at86rf230.c
+index f1adca942e3d..416ed8e210d8 100644
+--- a/drivers/net/ieee802154/at86rf230.c
++++ b/drivers/net/ieee802154/at86rf230.c
+@@ -913,11 +913,16 @@ static int
+ at86rf230_start(struct ieee802154_hw *hw)
+ {
+ 	struct at86rf230_local *lp = hw->priv;
++	int ret;
+ 
+ 	at86rf230_awake(lp);
+ 	enable_irq(lp->spi->irq);
+ 
+-	return at86rf230_sync_state_change(lp, STATE_RX_AACK_ON);
++	ret = at86rf230_sync_state_change(lp, STATE_RX_AACK_ON);
++	if (ret)
++		disable_irq(lp->spi->irq);
++
++	return ret;
+ }
+ 
+ static void
+diff --git a/drivers/net/ieee802154/mcr20a.c b/drivers/net/ieee802154/mcr20a.c
+index d7e076397550..7d4a7f8f6e07 100644
+--- a/drivers/net/ieee802154/mcr20a.c
++++ b/drivers/net/ieee802154/mcr20a.c
+@@ -533,16 +533,20 @@ mcr20a_start(struct ieee802154_hw *hw)
+ 	ret = regmap_update_bits(lp->regmap_dar, DAR_PHY_CTRL2,
+ 				 DAR_PHY_CTRL2_SEQMSK, 0x0);
+ 	if (ret < 0)
+-		return ret;
++		goto err_disable_irq;
+ 
+ 	/* Start the RX sequence */
+ 	dev_dbg(printdev(lp), "start the RX sequence\n");
+ 	ret = regmap_update_bits(lp->regmap_dar, DAR_PHY_CTRL1,
+ 				 DAR_PHY_CTRL1_XCVSEQ_MASK, MCR20A_XCVSEQ_RX);
+ 	if (ret < 0)
+-		return ret;
++		goto err_disable_irq;
+ 
+ 	return 0;
++
++err_disable_irq:
++	disable_irq(lp->spi->irq);
++	return ret;
+ }
+ 
+ static void
+diff --git a/include/net/mac802154.h b/include/net/mac802154.h
+index d72006a85f02..5aa5de396ebc 100644
+--- a/include/net/mac802154.h
++++ b/include/net/mac802154.h
+@@ -134,6 +134,8 @@ enum ieee802154_hw_flags {
+  *
+  * start: Handler that 802.15.4 module calls for device initialization.
+  *	  This function is called before the first interface is attached.
++ *	  If it fails, it must undo what it did, because stop is
++ *	  not called after a failed start.
+  *
+  * stop:  Handler that 802.15.4 module calls for device cleanup.
+  *	  This function is called after the last interface is removed.
+diff --git a/net/mac802154/driver-ops.h b/net/mac802154/driver-ops.h
+index 1f5fe1df3e10..4e6c5c6d920e 100644
+--- a/net/mac802154/driver-ops.h
++++ b/net/mac802154/driver-ops.h
+@@ -209,6 +209,10 @@ static inline int drv_start(struct ieee802154_local *local,
+ 	smp_mb();
+ 	ret = local->ops->start(&local->hw);
+ 	trace_802154_drv_return_int(local, ret);
++	/* A failed start() cleans up after itself, do not call stop() for it */
++	if (ret)
++		local->started = false;
++
+ 	return ret;
+ }
+ 
+
+-- 
+2.34.1
 
 
