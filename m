@@ -1,60 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797460079;
-	b=usSfD5HyWToCpgkgnpXP3kwdECzbL0Vem8/UBw0EllYZ6E4TWMJzw6xAH6Q6NbZt2Md+
-	 J5+UJ/xq7slmuAeF7oZ5z1AW+K3ec8vnkEq5h3vttCAV1jSjKytStcDz3NMrvnfGy7/lz
-	 S280TWX6jkqw0Ka7u2nl/G43dirtNXUkFO6JgTwWlcq1+8CG9eKu8WLe1vjOKcy5MfnU7
-	 Fq6Y07r8heJTStvcQK18E9vsGUpy0l0uAsNynTsfzMX36xbZcv5WxWrjFlhwy4Cf//HJA
-	 kNhNm9CVo8REz4L+WHOocmymZKgNKQj1ixunGo0zNszs3r8MyNXyV1f3ys/8MdbuRNA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797460079;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=JuA753NmQEyYFjGcLc0dLiUje3XpoKlmM1hCYOlcekA=;
-	b=uY+PE7/wH2tCh+0q4ID276u4BqlWgk6hxSxImJugHxR1W8iDP7b4i9XH9Z5g245IwdU3
-	 PCGvogmPe7fiMO5JTHXLjzds+JrWXTbj8EgLJKGcUEpWNHuRzzqpZ6/LlZYKwo3jViZXg
-	 vW/8QS2f3dFvyvjz6QmT59Lh3JU6UopkXVO7J/oJEkU98cqsR+DNrvJuf8VRKAwrgnwOD
-	 YaVVMqNpEXdlb1CxzEqCkTpPQ5UM6Mk2+7UqyG61XVAQ7vZq7pg1NnUdEkH/8FIpU5Tox
-	 Z4UH20M3/HOJ/uiogMpGSfMkAmwFAJiwd+OZdCZOwSRi7p0T3czCi+Su0E5tEK7SHtA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTKTY1HA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797478666;
+	b=u4hByydohiFRy3YTr/iHh7WnAKWyODHqFYKshXQv7jPdY3pt4M62YvzqHOlCbJTibmut
+	 MznehFUXLSWlI9FoLvJggxN6dfVMCCsFyIOvXQlLKdHHXdWpXVXtJ3S26z4imok8dE2wm
+	 cXvQoYUnTFqrxby0y+AvSfpQagwnQxuDgT/I+8SuVdZloJYCCPQs+j6DzFFzWyFsPKdCD
+	 hapV1cpO0o7ZmDUtvDHBqoVQaOaptDZ+UaZV+lKKJFSD5F6Olz/Ip7US1UXQuS2peeVR+
+	 7eOC0Be3tbSlSOkdkasgVzughKezEbNM1s0k7GtAJmEuDRnu87wZIgeSq+1QtGY7mQA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478666;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Content-Type;
+	bh=uJkaQhsb82ilKawrybLiAfFhG6+TLvqYNONJi9qfr6s=;
+	b=v61ehBS8CMXzyWIAU55pniAZcFIw9qALf7QZoPcICZAU2jhGxD9E7zCRBVvB/SHqxtF6
+	 LKctT0WKzYAycFS2lVO7JDMg+NYUOXx3sz5N7zv73CHr478E3TAfxRE+Ec2C12UCbHjuG
+	 i6S11Enf0kgSMIyxY2CpgluBrHCSQUQkLyIa/xPLlEbF/UY1nQEajLPfonzRbDZX8XjC4
+	 +8xhax2tfCf+LpkBA3KYLx6EdxaBpCJwUxqqeRMpL5duRXw5s2y7v3D/8i3OtHHhsCwEX
+	 LX7ROGfukkXRXOjBa9yM3tTt+yYsV5XkZsoM+aMFPjKE6edwtt0OUtYF/1yWpWqI0bw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="q/OemE7a";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B18606A320;
-	Wed, 16 Dec 2026 22:27:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F0A606A321
+	for <linux-wpan@vger.kernel.org>; Thu, 17 Dec 2026 03:37:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10F0A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTKTY1HA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7FE51F00936;
-	Wed, 16 Dec 2026 22:27:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797460079;
-	bh=JuA753NmQEyYFjGcLc0dLiUje3XpoKlmM1hCYOlcekA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RTKTY1HAjqIcXmD+U9zVmhnJm9vXpNdYcLPAw2YGFaz02MWocaJ9KLy73eTnAFS5c
-	 5qnrU1D6bsTPeVgrla5g99Uwlp/SSVHDr5QuAsVPsBhauXpCuKzzGRT3ph0u62q+Tp
-	 TnqgfnULtB6GY3augkBHC1cPH6H66SpZXEcdZ2MGY8ewP0vq5pYfB8QYU6Sebx0ZaQ
-	 fnT01UPuXQOo769KjCo/q+Ete3MSVxWk6deg16WD5ZqRBLnw+Gn5hEY3T7cXftrOwz
-	 lRuHPHrMN7/vGqoxKZg6wq/UWeH95cN5aXfeCnHm9m2Fcdy/C9nxGCds+dzjXZY7Nj
-	 YQ7kgwWepf3PQ==
-Subject: Re: [PATCH net] mac802154: disable beacon and scan work synchronously
- during teardown
-From: netdev-bot+sashiko@kernel.org
-To: luob87709@gmail.com
-Cc: alex.aring@gmail.com, stefan@datenfreihafen.org, miquel.raynal@bootlin.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, linux-wpan@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 22:27:58 +0000
-Message-ID: <179746007822.3136.12897444930104839765@kernel.org>
-In-Reply-To: <20261214091700.500-1-luob87709@gmail.com>
-References: <20261214091700.500-1-luob87709@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q/OemE7a
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-680b4095ddaso307843d50.0
+        for <linux-wpan@vger.kernel.org>; Wed, 16 Dec 2026 19:37:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797478665; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pp7Bw/tOLZNfMApvygVBnxS8fhLA+BDOxHUB1ZvL/foxqz3tDWeHNmGJqhWcOy+YC6
+         09qjY/czzh3B6yWGHTxI6mxX6NgtjR/Kcd2ZSFyxC3VVghMoKyYOkfl9ERumoe0WLRQY
+         Db6jDNOLdiRgPh50GrsQ7RvH4b41oSLICTtuogEGaDqbMDBDTUZv5Kxy8VxOt3/o6p0s
+         LPcTGzw9g5vl4D8Aqdb5w2dB/NCEjhfKW+FARkNa34BGm4zFvZf1sBy/1A1Cx82bGYiq
+         8I6cEWYfteqxWPQjFUVHZLXP3RURScI0EPMVpTVE12mekyP69YorMJ6vC6HUk/KKBK/L
+         iXAw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
+         :dkim-signature;
+        bh=uJkaQhsb82ilKawrybLiAfFhG6+TLvqYNONJi9qfr6s=;
+        fh=q0Q5yRYMn9U21BAZLanT2dOmPLVT1Dh4dCQlLiZ9fUU=;
+        b=Wl2xYHemjjwOzUvGx7YcCVCOrWD4ecYRzL5mks4bhpx6xcqE0KPAX7YyKSzjk5BK1A
+         K4o/z1p5tzuF2wlTRiooaLiaq9jHoGFfXzfBcwR5PlGS0wdeCjs1lCLkxALh5Dnzvckm
+         UyM7Sh5ah3MZN3Owj0zg1UwblYs4JZBbxhIVBOYv6hs2iAmGAHT1dRmq9arl2eWLIM/U
+         iIkCYDphb+1+Cd6H08Uj6c1geYRxu1PAyJEzJLRxe/d14s0snj3ZYagXVMWO6tzXaxdy
+         rBryD+XD4MtU8d8yUn8vrMOftz9rE5C0Y6J5FHqs5Ahhie8/oNKpPN/NKw0JSfKBctUv
+         qgTw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797478665; x=1798083465; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uJkaQhsb82ilKawrybLiAfFhG6+TLvqYNONJi9qfr6s=;
+        b=q/OemE7aAkJrFsMCa4alqdaCyrQzXktMyCRUMY9iEYj3p8VmDm3IvrbRRat2vhsjqT
+         b84EdZUGgwe8k3XX/92g3gr6hpldLAasdoC2Ug01PtxrUpVJsavlqkNAAfKZxueuNXsD
+         lv9bRUCBnnqdRV9eZIqk8eIdIFTYr/2BGBWrxnVNaLJF8r6JIGnynVzMUsgYm3K7BdrK
+         yThYxw7APeV6QW64i346pkULJWt34Kx6EyaubMj9rS/rHwGfj7oD3Ku25jUouzNUvp3L
+         xyjfkYdpLLAv/jeOIMI2+C37WVkAk2/9jsMGhEkmcM/Y98FamYMOGliQyu6+CGdsgyau
+         K4wA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797478665; x=1798083465;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=uJkaQhsb82ilKawrybLiAfFhG6+TLvqYNONJi9qfr6s=;
+        b=bqzSD86ElRmh5rAQcCgCmA9Yb5tjTCiAtpIdtRs1xu69zFYg79Gw0N3EFKyw4JepJ4
+         LAgBfN9ZDXXmbFa/jQt0U0jOxw6ycfHkZvJdlMnIo63YJ0M/1IAwxfZdsMXX0hjWUc8K
+         pCpkwgVsJD+KlAwCuoc0KGVjW1ReX7Dj9gXHxXbs/Ib0i/vAwoH0IWnsnLFKM6828U+9
+         xdAXDJB3GSnbgSAuHWO76NrwmJ4/bWdnosuLvIDFS82h0mHS+n10iBH18gMLfzX9XiBy
+         JWs4k3b0QzWbX24FqWPvbfnvuMm65khH/2egv030xyubQFKV3lXSLLtFEHOWPNgTQktx
+         TQww==
+X-Forwarded-Encrypted: i=1; AL+hErG4HHlnGO6PjdvRoGVOjkaMAWDmg98/tmXLv1Tll/b9jZY0Vx2HW1T5cDtzG8MZrUfwVOk3rznpkT6T@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDhi4ZCtzMXol97PDmD9GzBnxgPn2InYTr+eL7x77HwvvHE5m2
+	UXF0cvFXD8ZNIA2oCV0Z2VO2jY+EH0pW8sirkhxLmp5HdackD1soEto8oTKKcngYzOfcBjRob4+
+	r2w4V5a+y+gLh7a0BmlPNi4l9TkW2fIE=
+X-Gm-Gg: AZFdTZe/Ry/ffkHYHoU7+sjI5bJhuiHwtZ33s24TiJDOGLxX5Wyh9NtoASZJ3qr5aON
+	+Q+qN90H+rbBvICdNBCGT8QUZsfg4ZOQgAlsezDfqphVh4ZbvjImZzzrqgUkm6IWdXDFwcdTNzJ
+	6KLsdN9wwV7gtrW5Oc0NqwZhaQsSBJWzKMbrOPbJFmHpnHoBf4ChY4h5FdfWtJF/5SewMukb53j
+	9DU6FYrQe97SiGB42oK2GCipGH8PLTAwEkWh96zgXR3Kf54OEI6T6+IH13A81MmcgVsGW1BtgoQ
+	MFxw3eLb12L1SaI5aOp3CQ55IlarrkG8I4vvPOI+3KF7s025NYdc7gHIkuCSSgvJWUoX8ZRzgjZ
+	JiqhK3kGdER9jJJwTL+zEYa50Qm5k6WkxDVuFfPVxf/uWcHo1mDMhU1NY/fWA/lS11OBxXsp+Oj
+	pkjzWVF0FeTy8FIPGQ804cvbX5968IB7wPo0H5fhV3V30Nu1k0aLgZ2WOR2lbsIp6OB4Awz8NPS
+	w2Vc0qKd0Gvz9wBbJCbhvqJZO+fhmKZBIblYYmLvR5+coTZIopCg93Eg/2AZ2Y=
+X-Received: by 2002:a05:690e:814:20b0:680:acf5:29fc with SMTP id
+ 956f58d0204a3-680bd5d01f1mr152971d50.56.1797478664828; Wed, 16 Dec 2026
+ 19:37:44 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 16 Dec 2026 19:37:42 -0800
+In-Reply-To: <179746007822.3136.12897444930104839765@kernel.org>
+References: <20261214091700.500-1-luob87709@gmail.com> <179746007822.3136.12897444930104839765@kernel.org>
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -64,124 +109,43 @@ List-Unsubscribe: <mailto:linux-wpan+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+From: bin luo <luob87709@gmail.com>
+Date: Wed, 16 Dec 2026 19:37:42 -0800
+X-Gm-Features: Aa3M54rJ2vLvygQ-w-lRIb7Ych5ukITGubd9W-0_BkqAg4LTbBkUvNPu37cnkZs
+Message-ID: <CALa7h7G+fiRqq6wQzXy8oScs8Jne_sBOA7USWFToy3C7uX8LFw@mail.gmail.com>
+Subject: Re: [PATCH net] mac802154: disable beacon and scan work synchronously
+ during teardown
+To: netdev-bot+sashiko@kernel.org, luob87709@gmail.com, alex.aring@gmail.com, 
+	stefan@datenfreihafen.org, miquel.raynal@bootlin.com, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	linux-wpan@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Wed, Dec 16, 2026 at 10:27:58PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Medium]
+> The commit message says this check was added "so stopping beacons does not
+> schedule an extra delayed tick". Does it fully close that window?
+> ...
+> The teardown problem itself looks fixed by disable_delayed_work_sync(). This
+> comment is only about the runtime stop/restart path.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Thanks for the review.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The runtime stop/restart race on local->beacon_req (where
+mac802154_stop_beacons_locked() uses non-sync cancel_delayed_work() while
+an already-running mac802154_beacon_worker() holds a stale interval from
+before RTNL was acquired) is pre-existing and orthogonal to this teardown
+UAF fix.  As noted in the review, the hardware teardown bug itself is
+fully fixed by disable_delayed_work_sync() in ieee802154_unregister_hw().
 
-- [Medium] The patch adds a mac802154_is_beaconing() check before
-  mac802154_beacon_worker() re-queues itself.
+The mac802154_is_beaconing(local) check in mac802154_beacon_worker() is
+purely a lightweight best-effort check to avoid re-queueing an extra tick
+when beaconing has already been stopped, without altering runtime locking
+or beacon restart semantics.  Since the patch introduces no regression and
+already has Miquel's Reviewed-by, no respin is needed; any runtime
+stop/restart synchronization of local->beacon_req can be handled
+separately if desired.
 
---
-
-mac802154: disable beacon and scan work synchronously during teardown
-
-This patch changes ieee802154_unregister_hw() to call
-disable_delayed_work_sync() on both scan_work and beacon_work. This stops
-either delayed work from staying armed after struct ieee802154_local is
-freed. It also makes mac802154_beacon_worker() check
-mac802154_is_beaconing() before it re-queues itself.
-
-[ ... ]
-
-> diff --git a/net/mac802154/scan.c b/net/mac802154/scan.c
-> index b590cfb70dac3..63825abd19c44 100644
-> --- a/net/mac802154/scan.c
-> +++ b/net/mac802154/scan.c
-> @@ -434,8 +434,9 @@ void mac802154_beacon_worker(struct work_struct *work)
->  	/* Wait an arbitrary amount of time in case we cannot use the device */
->  	if (local->suspended || !ieee802154_sdata_running(sdata)) {
->  		rcu_read_unlock();
-> -		queue_delayed_work(local->mac_wq, &local->beacon_work,
-> -				   msecs_to_jiffies(1000));
-> +		if (mac802154_is_beaconing(local))
-> +			queue_delayed_work(local->mac_wq, &local->beacon_work,
-> +					   msecs_to_jiffies(1000));
->  		netdev_put(sdata->dev, &dev_tracker);
->  		return;
->  	}
-> @@ -451,7 +452,8 @@ void mac802154_beacon_worker(struct work_struct *work)
->  		dev_err(&sdata->dev->dev,
->  			"Beacon could not be transmitted (%d)\n", ret);
->  
-> -	if (interval < IEEE802154_ACTIVE_SCAN_DURATION)
-> +	if (interval < IEEE802154_ACTIVE_SCAN_DURATION &&
-> +	    mac802154_is_beaconing(local))
->  		queue_delayed_work(local->mac_wq, &local->beacon_work,
->  				   local->beacon_interval);
-
-[Severity: Medium]
-The commit message says this check was added "so stopping beacons does not
-schedule an extra delayed tick". Does it fully close that window?
-
-The test_bit() takes no lock. It also runs after mac802154_transmit_beacon()
-has already dropped RTNL. The stop side still does a non-sync cancel:
-
-mac802154_stop_beacons_locked() {
-    ...
-	clear_bit(IEEE802154_IS_BEACONING, &local->ongoing);
-	cancel_delayed_work(&local->beacon_work);
-    ...
-}
-
-While the worker is running, nothing is pending, so this cancel does
-nothing. Suppose the worker has already seen mac802154_is_beaconing() return
-true when a concurrent nl802154 stop runs. It will then call
-queue_delayed_work() after the stop has returned.
-
-The suspended / !ieee802154_sdata_running() branch in the first hunk has the
-same check-then-queue gap.
-
-Stopping and then restarting beaconing seems to open a wider window. The
-worker reads interval from the old request under RCU. It then blocks in
-rtnl_lock() inside mac802154_transmit_beacon() while
-mac802154_send_beacons_locked() runs:
-
-mac802154_beacon_worker()
-    interval = beacon_req->interval;    /* old request */
-    mac802154_transmit_beacon()
-        rtnl_lock()                     /* blocks */
-
-mac802154_send_beacons_locked()        /* holds RTNL */
-    mac802154_stop_beacons_locked()
-        clear_bit(IEEE802154_IS_BEACONING, ...)
-    rcu_assign_pointer(local->beacon_req, request);
-    set_bit(IEEE802154_IS_BEACONING, &local->ongoing);
-
-When the worker resumes, mac802154_is_beaconing() is true again. The stale
-interval from the old request then decides whether to re-queue. The bit only
-says that some beaconing is active. It does not say that the worker's own
-request is still the current one.
-
-If the new request only answers beacon requests,
-mac802154_send_beacons_locked() returns without queueing anything:
-
-	if (request->interval == IEEE802154_ACTIVE_SCAN_DURATION)
-		return 0;
-
-The stale tick still fires after the old local->beacon_interval. Would that
-send an unsolicited beacon under the new request?
-
-Now suppose a stale tick is already pending when a periodic request starts.
-The call queue_delayed_work(local->mac_wq, &local->beacon_work, 0) in
-mac802154_send_beacons_locked() returns false. The new request's first
-beacon is then delayed by up to one old beacon_interval.
-
-The teardown problem itself looks fixed by disable_delayed_work_sync(). This
-comment is only about the runtime stop/restart path.
-
-Before re-queueing, would it help to check under RTNL that
-rtnl_dereference(local->beacon_req) is still the request the worker started
-with?
-
->  	netdev_put(sdata->dev, &dev_tracker);
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214091700.500-1-luob87709%40gmail.com
+Best regards,
+Bin
