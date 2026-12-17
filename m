@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539300;
-	b=oDK8zr1I5T9O7UYxQrNobnjP3TT+PlGw9W/RkS+sBVZ3ZkR6HgH9hXGlYHBBp8yqK7Gv
-	 7r+28E/FSCnYdqDj0lBWap9nM/C7VVKh3LONoTplWR7JDftDb6u44O3/inUTMq7E9A80E
-	 BN31ayHDwzrM/Ug7q8owghl50VLsytl/822KH60M/aMi3cYFQNgISrpUolxZ3eIwmmG5C
-	 JDHSqK6rQE2kiqhFpnBnlYjs3aSXaofO3LHonvaAJ3nKizTu96/8JNt4uFrBaano0e7t6
-	 lQGfQaTQAV5zJIqLaoUBW7pCVLv2BPAE+wYJcI0/e9WZle0HVj0j3b+J6GOlbv4+M0g==
+	t=1797539302;
+	b=AXnR1iJ+KCMeSP9JT63i9i2R0RQN9FLOba+UAdhcvDFgIfFZdADQkgCVzqpOiZrGamEe
+	 cSlCFmZihP5OT6t/VwtiIhbrKYF0g9B7X3QN6MAJ69FHhwmJ+X88X/v5btN0xNoPuAAA2
+	 Z7ntFT4JEBu0ZV26F/gQur08S6BxAeGhd7yy+hKNASAfGXNY9E0J4B00XQRs6u5YhZoHh
+	 NEPBc6la8ooGfeis9RTTmrh5oABNimu0FVLVUtWDO3JbTPxQiUaV41H/rxhcuoESCOVeq
+	 0GOej5WNowXsGlWhNqye3vMf+nnqdHKjobXlkWHwGKbV5CiQ785iUZLOM2Z2gcOcpxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539302;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ZNTJKaKE+MOOTdP33u4N+tcBVTALCpMv5bMMsGqpQk8=;
-	b=gvPv4qYjOIXmDNGML+RU9bTceRfjxsMHezFCL2F2LO97OuUhjj4cS8AN9oXELsu3Ds6n
-	 /GLVObY2y6oZmnOpQ7elMNk3BFNeek9EBnyfz7YuJOHnQhOZZJ8nGBWRhuJBa17yoKZdY
-	 0rdHD3QbagVDhD1Vp9VxTxFhXy4uljzazmBCHtoXjgZl+dBG442rD1Wi0h0zWw3JckG/k
-	 a8F8i0kbJPfD1dNEbPAn/yGJZ/wy75GEqA1ApBZnkRmlRi29/fYHo7iH9LOmPownxJUs1
-	 daYYJiKknYSkcF4QJKoWJF2JAqsA5IMpI3u5s2n2k4pOAlMDatYtSxDO6+SF7i5B3zw==
+	bh=E/hS5cJSM5yuc96xnLb4A7+9xDahvC05tXIMVDgLjak=;
+	b=Ku9O6qM68dR7DOVmMM8jvuxP1HN4ZItcv5HU7C4YPlPEcF8ytjg4psuJgirjJebi+jGC
+	 CQEi8mK3FUhQKhLYFJWroHfleC/HayyEth40KwKS/G8kGVYJG9VRT/ZZPw4n1XI+UiuP8
+	 b/b0u5hwBRQ9e5OfHL0v6QCUVhlp2pcf+W29fC60JGsESxjbtSH+wFUICsx4UFD9/cnnE
+	 eex35yOGXw+abZAeVEey2c8w372nkuymUBaP9dkLZyzXxL/0buHQOmRmjYP9wTJ3nfBSC
+	 lMZu8nHqKIacVqBLcEhom+vORk94SKb0EAP/YNsbMWOij+hSA8NOAXwBgc6VFYDQNnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kc0SzgtU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGUpHjRv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7260606A31D;
-	Thu, 17 Dec 2026 20:28:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41FBD606A334;
+	Thu, 17 Dec 2026 20:28:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kc0SzgtU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEE311F000DA;
-	Thu, 17 Dec 2026 20:28:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGUpHjRv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30FF91F000DB;
+	Thu, 17 Dec 2026 20:28:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797539300;
-	bh=ZNTJKaKE+MOOTdP33u4N+tcBVTALCpMv5bMMsGqpQk8=;
+	s=k20260515; t=1797539301;
+	bh=E/hS5cJSM5yuc96xnLb4A7+9xDahvC05tXIMVDgLjak=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kc0SzgtUbu0l688a+oJlkKg3JRtBm1Tjt3/9fUcDTHTBieOGc1jQF1H08lDg1kEH2
-	 79hpilhoqNr/XwvnWizipTHy12Um0CsAUGtuQBao/CuNi0Wnt4ct1JmBWIgLAb/26x
-	 7+idUH1UewMF1QDDnXsOPCear4a028JUG5tI1+kPdnZksVnKtnxrbygRESMMGJwvHY
-	 4q+kZJYLYvsV2GGkI+IEhwlG3xUqprL8zB4UNMoY06Upwj9ydoSy/rPSFnr6p40Xoo
-	 xeOumvNg8grLwFr5uYap/gJYFYXcVnT0TraGW6kAfFtlPn9bUwCBzPzdqsQMX5MEqV
-	 nq49cEYURsaDA==
-Subject:
- Re: [PATCH wpan v2 2/3] mac802154: Fix the cleanup after a failed start
+	b=lGUpHjRvUm0oMkujyRmVW+PSdJYJiFTOmURuLbKvtxr2VRdBAUkKcH3+wsm8ehnEZ
+	 DDGRbOEPpiIlyol4RKhNeA6Ma8Yh9SCeeqzsaELcgBBDdGw4ajvztziBym+5+cKRRH
+	 tUSsdmmbC/ModZ1UjX0TIljm0VI1v0hvoS/k3ZS3xSmF0Zm8HO37peVN9v83meezUH
+	 u2EB56bDi5mRsHP5AcdhTTIGY+dj7e1JTVSIcz5wqbZ1IXVjzJwcdC2EkGBXns0/C2
+	 rOcBUMcM2+/8jKV8qrKKT1nM7cMqaoElwbOxpcX6fNsNTBXqouud4SXrFKWKaZUuAK
+	 gkFUVHd0dbZng==
+Subject: Re: [PATCH wpan v2 3/3] mac802154: Hold the RTNL while the scan
+ worker restarts the device
 From: netdev-bot+sashiko@kernel.org
 To: shyckless@gmail.com
 Cc: alex.aring@gmail.com, miquel.raynal@bootlin.com,
@@ -49,11 +49,11 @@ Cc: alex.aring@gmail.com, miquel.raynal@bootlin.com,
  andrew+netdev@lunn.ch, davem@davemloft.net, linux-kernel@vger.kernel.org,
  michael.hennerich@analog.com, horms@kernel.org, netdev@vger.kernel.org,
  kuba@kernel.org
-Date: Thu, 17 Dec 2026 20:28:19 +0000
-Message-ID: <179753929944.3147.13408884097473125631@kernel.org>
-In-Reply-To: <20261214-wpan-v2-2-c4688fefa57a@gmail.com>
-References: <20261214-wpan-v2-2-c4688fefa57a@gmail.com>
-X-sashiko-severity: High
+Date: Thu, 17 Dec 2026 20:28:20 +0000
+Message-ID: <179753930077.3147.17570472238002352306@kernel.org>
+In-Reply-To: <20261214-wpan-v2-3-c4688fefa57a@gmail.com>
+References: <20261214-wpan-v2-3-c4688fefa57a@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-wpan@vger.kernel.org
@@ -66,10 +66,10 @@ List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 3 · Low: 0
+Critical: 0 · High: 0 · Medium: 2 (1) · Low: 0 (2)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,256 +77,227 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] mac802154_scan_cleanup_locked() (net/mac802154/scan.c) still
-  drops the return value of drv_start(local, sdata->required_filtering,…
-- [Medium] The patch adds a rule to the ieee802154_ops kernel-doc
-  (include/net/mac802154.h): a failed start() "must undo what it did,…
-- [Medium] ieee802154: mcr20a: regmap cache desync leaves radio IDLE
-  after failed start
-- [Medium] mac802154: adf7242_rx_cal_work() keeps running after ifdown on
-  start error
+- [Medium] The patch serializes only the first part of each channel hop
+  in mac802154_scan_worker() against the abort path.
+- [Medium] mac802154: RTNL hold turns scan worker synchronize_net() into
+  IPI storms
+
+Pre-existing issues:
+- [Medium] mac802154_scan_cleanup_locked() uses the non-sync
+  cancel_delayed_work().
+- [Low] The block comment above mac802154_scan_cleanup_locked()
+  (scan.c:28-42) says completions are 'asynchronous, not locked by the…
+- [Low] The header comment in scan.c (lines 39-41) says 'The sub-
+  interface and device driver module get both their reference counters…
 
 --
 
-mac802154: Fix the cleanup after a failed start
+mac802154: Hold the RTNL while the scan worker restarts the device
 
-With this patch, drv_start() clears local->started when the driver's
-start() fails, so later drv_stop() calls return early. It also adds
-disable_irq() to the error paths of at86rf230_start(), adf7242_start() and
-mcr20a_start(), and makes adf7242 cancel its calibration work. The
-ieee802154_ops kernel-doc now says that a failed start must undo its own
-work.
+This patch makes mac802154_scan_worker() take the RTNL before calling
+drv_stop() and hold it until drv_start() returns. An abort running
+mac802154_scan_cleanup_locked() can then no longer interleave with the
+stop/set_channel/start sequence. The worker also returns early if the
+scan was aborted before it got the RTNL.
 
-> diff --git a/drivers/net/ieee802154/at86rf230.c b/drivers/net/ieee802154/at86rf230.c
-> index f1adca942e3dc..416ed8e210d81 100644
-> --- a/drivers/net/ieee802154/at86rf230.c
-> +++ b/drivers/net/ieee802154/at86rf230.c
-> @@ -913,11 +913,16 @@ static int
->  at86rf230_start(struct ieee802154_hw *hw)
->  {
->  	struct at86rf230_local *lp = hw->priv;
-> +	int ret;
+> diff --git a/net/mac802154/scan.c b/net/mac802154/scan.c
+> index b590cfb70dac3..12a2e96304e5a 100644
+> --- a/net/mac802154/scan.c
+> +++ b/net/mac802154/scan.c
+> @@ -181,6 +181,17 @@ void mac802154_scan_worker(struct work_struct *work)
+>  	u8 page, channel;
+>  	int ret;
 >  
->  	at86rf230_awake(lp);
->  	enable_irq(lp->spi->irq);
->  
-> -	return at86rf230_sync_state_change(lp, STATE_RX_AACK_ON);
-> +	ret = at86rf230_sync_state_change(lp, STATE_RX_AACK_ON);
-> +	if (ret)
-> +		disable_irq(lp->spi->irq);
+> +	/* Keep the rtnl until the device is started again, so that aborting the
+> +	 * scan cannot stop and start the device in between.
+> +	 */
+> +	rtnl_lock();
+
+[Severity: Medium]
+Does holding the RTNL from here change the cost of every channel hop?
+
+synchronize_net() picks the RCU flavour depending on the RTNL:
+
+	if (from_cleanup_net() || rtnl_is_locked())
+		synchronize_rcu_expedited();
+	else
+		synchronize_rcu();
+
+Before this patch, the drv_stop() and synchronize_net() at the top of
+mac802154_scan_worker() ran without the RTNL, so they used a plain
+synchronize_rcu(). Now rtnl_is_locked() is always true at that point,
+so every channel hop does a synchronize_rcu_expedited(). That sends
+IPIs to all non-idle CPUs and can disturb nohz_full or isolated CPUs.
+A full scan of page 0 can do this up to 27 times.
+
+The retry path is affected too. The local->suspended and
+ieee802154_sdata_running() check only runs after drv_stop() and
+synchronize_net(). While the device is suspended or the interface is
+down, the worker takes the RTNL and runs an expedited grace period
+every 1000 ms, even though drv_stop() returns early when
+local->started is false.
+
+The RTNL hold time per hop grows as well. It now covers the driver
+stop() callback, the grace period, set_channel() and start(). For
+atusb, atusb_stop() calls usb_kill_anchored_urbs() and then
+usb_control_msg_send() with a 1000 ms timeout, and atusb_channel()
+sleeps for up to 11 ms. adf7242_stop() calls
+cancel_delayed_work_sync() and does SPI transfers. Unrelated rtnetlink
+operations on the whole system wait behind all of this.
+
+The commit message doesn't mention this cost. Could the suspended and
+running check be done before drv_stop() and synchronize_net(), so the
+retry path does not hit the expedited grace period? And is an
+expedited grace period under the RTNL on every hop acceptable here, or
+could the worker be serialized against mac802154_scan_cleanup_locked()
+with something narrower than the RTNL?
+
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch. The
+block comment above mac802154_scan_cleanup_locked() in net/mac802154/scan.c
+still says:
+
+ * - Completions are asynchronous, not locked by the rtnl and decided by the
+ *   scan worker.
+
+With this change, mac802154_scan_worker() holds the RTNL from entry until
+drv_start() returns. The end_scan path also runs
+mac802154_scan_cleanup_locked() under the RTNL.
+
+The baseline end_scan path already took the RTNL, so the comment was
+already wrong before this patch.
+
+Could the comment be updated now that the worker's locking is changing?
+
+[Severity: Low]
+This isn't a bug introduced by this patch either. The same header comment
+says:
+
+ * - The sub-interface and device driver module get both their reference
+ *   counters incremented whenever we start a scan, so they cannot disappear
+ *   during operation.
+
+mac802154_trigger_scan_locked() doesn't appear to take any netdev or
+module reference.
+
+The only hold in the scan path is the per-invocation netdev_hold() in
+mac802154_scan_worker(). The comment next to that netdev_hold() says
+sdata->dev can be freed asynchronously by DEL_INTERFACE or PHY teardown,
+so the two comments contradict each other.
+
+Should this part of the header comment be corrected as well?
+
 > +
-> +	return ret;
->  }
+> +	/* The scan was aborted and the device is already restarted */
+> +	if (!mac802154_is_scanning(local)) {
+> +		rtnl_unlock();
+> +		return;
+> +	}
 
 [Severity: Medium]
-With this patch, can adf7242_rx_cal_work() keep running after the
-interface is taken down?
+This is a pre-existing issue and was not introduced by this patch. Can a
+stale worker instance still pick up a newer scan at this check?
 
-The new error path cancels lp->work and clears FLAG_START, but the work
-can be armed again afterwards. mac802154_scan_cleanup_locked() calls
-ieee802154_mlme_op_post(), which wakes the TX queue, and then ignores
-the return value of drv_start(). If adf7242_start() fails there, the
-interface stays up with the queue running, and local->started is now
-false.
+mac802154_scan_cleanup_locked() uses the non-sync cancel_delayed_work().
+A worker that is already blocked in rtnl_lock() keeps running after the
+cancel. Suppose an abort and then a new trigger both get the RTNL before
+that worker does:
 
-Neither ieee802154_tx() nor adf7242_xmit() checks local->started or
-FLAG_START, so the next frame still reaches adf7242_xmit(). With the
-IRQ disabled, the wait on tx_complete times out. The err: label then
-calls adf7242_cmd_rx() unconditionally, which does:
+abort
+mac802154_scan_cleanup_locked()
+    clear_bit(IEEE802154_IS_SCANNING, &local->ongoing);
+    cancel_delayed_work(&local->scan_work);   /* running, so no-op */
 
-    mod_delayed_work(lp->wqueue, &lp->work, msecs_to_jiffies(400));
+NL802154_CMD_TRIGGER_SCAN
+mac802154_trigger_scan_locked()
+    local->scan_channel = -1;
+    set_bit(IEEE802154_IS_SCANNING, &local->ongoing);
+    queue_delayed_work(local->mac_wq, &local->scan_work, 0);
 
-adf7242_rx_cal_work() only checks FLAG_XMIT, not FLAG_START. It calls
-adf7242_cmd_rx() again, so it re-arms itself every 400ms and keeps
-sending CMD_RC_PHY_RDY and CMD_RC_RX over SPI.
+stale worker
+mac802154_scan_worker()
+    rtnl_lock();
+    if (!mac802154_is_scanning(local))   /* bit is set again */
 
-When the interface is closed, ieee802154_stop_device() calls
-drv_stop(). drv_stop() now returns early because local->started is
-false, so adf7242_stop() and its cancel_delayed_work_sync(&lp->work)
-are never reached. The work keeps running with the interface down
-until adf7242_remove() cancels it. Before this patch, ifdown always
-reached adf7242_stop() in this case.
+The stale worker then scans the first channel of the new request. Its
+queue_delayed_work(..., scan_duration) fails because an instance is
+already pending.
 
-Should adf7242_rx_cal_work() and the adf7242_xmit() error path check
-FLAG_START before re-arming the work? Or should mac802154 stop the TX
-path when the restart in the scan cleanup fails?
+The pending instance runs right away on the ordered mac_wq. It calls
+drv_stop() and flushes rx_beacon_list, so the first channel gets almost
+no dwell time and its beacons are dropped.
 
-[Severity: Medium]
-
-The new kernel-doc for start says a failed start "must undo what it did,
-because stop is not called after a failed start". Does this error path do
-that?
-
-Only enable_irq() is undone here. The SLP_TR change made by
-at86rf230_awake() is left in place.
-
-On a timeout, at86rf230_sync_state_change() starts an async recovery and
-returns:
-
-    if (!rc) {
-        at86rf230_async_error(lp, &lp->state, -ETIMEDOUT);
-        return -ETIMEDOUT;
-    }
-
-That recovery then reaches at86rf230_async_error_recover():
-
-    at86rf230_async_state_change(lp, ctx, STATE_RX_AACK_ON,
-                                 at86rf230_async_error_recover_complete);
-
-So after start() has returned the error, the chip ends up awake in
-RX_AACK_ON. It receives and auto-ACKs frames that match its address
-filter, while the host IRQ is masked.
-
-at86rf230_stop() does FORCE_TRX_OFF and then at86rf230_sleep(). It is the
-only code that puts the chip back to sleep. Because drv_start() now clears
-local->started, paths that used to reach at86rf230_stop() no longer do.
-
-One example is a failed ieee802154_resume():
-
-    ret = drv_start(local, local->phy->filtering, &local->addr_filt);
-    if (ret)
-        return ret;
-
-When the interface is closed after that,
-ieee802154_stop_device()->drv_stop() now returns early. The same happens
-when a restart fails in mac802154_scan_cleanup_locked() and the interface
-is closed later. Before this patch, both paths called at86rf230_stop().
-
-Can this leave the transceiver powered and ACKing after the interface is
-down? Can stale IRQ and frame buffer state then be serviced on the next
-enable_irq()?
-
-The commit message explains why stop() can't be called right away while
-the recovery still uses lp->state. It doesn't explain why the radio is
-left awake with no cleanup later.
-
-The other two drivers also leave some state that their own stop()
-callbacks would reset:
-
-adf7242_start() doesn't send CMD_RC_IDLE or call adf7242_clear_irqstat()
-on its error path.
-
-mcr20a_start() leaves the SEQ interrupt unmasked in DAR_PHY_CTRL2 on its
-error path, and it doesn't write MCR20A_XCVSEQ_IDLE.
+This check only tests the bit, so it can't tell a scan that was aborted
+and re-triggered from the scan this worker was queued for. The baseline
+worker behaved the same way, because it read the new scan_req under RCU.
 
 [ ... ]
 
-> diff --git a/net/mac802154/driver-ops.h b/net/mac802154/driver-ops.h
-> index 1f5fe1df3e108..4e6c5c6d920e5 100644
-> --- a/net/mac802154/driver-ops.h
-> +++ b/net/mac802154/driver-ops.h
-> @@ -209,6 +209,10 @@ static inline int drv_start(struct ieee802154_local *local,
->  	smp_mb();
->  	ret = local->ops->start(&local->hw);
->  	trace_802154_drv_return_int(local, ret);
-> +	/* A failed start() cleans up after itself, do not call stop() for it */
-> +	if (ret)
-> +		local->started = false;
-> +
->  	return ret;
->  }
+> @@ -244,14 +255,13 @@ void mac802154_scan_worker(struct work_struct *work)
+>  	local->scan_page = page;
+>  	local->scan_channel = channel;
+>  
+> -	rtnl_lock();
+>  	ret = drv_start(local, IEEE802154_FILTERING_3_SCAN, &local->addr_filt);
+> -	rtnl_unlock();
+>  	if (ret) {
+>  		dev_err(&sdata->dev->dev,
+>  			"Restarting failure after channel change, aborting (%d)\n", ret);
+>  		goto end_scan;
+>  	}
+> +	rtnl_unlock();
+>  
+>  	if (scan_req_type == NL802154_SCAN_ACTIVE) {
+>  		ret = mac802154_transmit_beacon_req(local, sdata);
 
 [Severity: Medium]
-If one of the regmap_update_bits() calls fails here, can the next
-start() silently skip the register write it depends on?
+Once the RTNL is dropped here, can an abort still have its PHY restore
+undone by the worker?
 
-mcr20a_dar_regmap uses REGCACHE_MAPLE, and mcr20a_dar_volatile() only
-marks DAR_IRQ_STS1..3 as volatile. That means DAR_PHY_CTRL1 and
-DAR_PHY_CTRL2 are cached. _regmap_write() updates the cache with
-regcache_write() before calling map->reg_write(). It does not roll the
-cache back when the SPI write fails. _regmap_update_bits() then
-compares against the cached value and skips the bus write when nothing
-would change.
+The rest of the hop in mac802154_scan_worker() runs without the RTNL and
+without checking mac802154_is_scanning() again:
 
-So if the DAR_PHY_CTRL1 update to MCR20A_XCVSEQ_RX fails, the cache
-holds RX while the chip is still in MCR20A_XCVSEQ_IDLE. The
-err_disable_irq path only calls disable_irq().
+mac802154_scan_worker()
+    rtnl_unlock();
+    mac802154_transmit_beacon_req(local, sdata);   /* active scans only */
+    ieee802154_configure_durations(wpan_phy, page, channel);
+    queue_delayed_work(local->mac_wq, &local->scan_work, scan_duration);
 
-Before this patch, the scan path happened to repair this. When the
-worker's drv_start() failed, mac802154_scan_cleanup_locked() called
-drv_stop(), and mcr20a_stop() wrote MCR20A_XCVSEQ_IDLE to
-DAR_PHY_CTRL1. That value differs from the cached RX, so the write
-reached the chip and the cache matched again.
+An abort can land in this window, either from NL802154_CMD_ABORT_SCAN
+via mac802154_abort_scan() or from mac802154_slave_close() during
+ndo_stop. mac802154_scan_cleanup_locked() then clears
+IEEE802154_IS_SCANNING. Its cancel_delayed_work() does nothing because the
+work is running. It also restores the operating channel and durations:
 
-Now drv_start() clears local->started, so that drv_stop() returns
-early. The following drv_start() in mac802154_scan_cleanup_locked()
-runs mcr20a_start() again. The DAR_PHY_CTRL1 update sees
-MCR20A_XCVSEQ_RX in the cache, skips the SPI write and returns 0. The
-driver reports success and local->started becomes true, but the
-transceiver stays idle and receives nothing until something else
-writes DAR_PHY_CTRL1.
+	drv_set_channel(local, wpan_phy->current_page,
+			wpan_phy->current_channel);
+	ieee802154_configure_durations(wpan_phy, wpan_phy->current_page,
+				       wpan_phy->current_channel);
 
-The DAR_PHY_CTRL2_SEQMSK update has the same problem. If it fails, the
-cache says the SEQ interrupt is unmasked, and a later start() won't
-write it again.
+When the worker resumes, three things can go wrong.
 
-The new kernel-doc says a failed start() must undo its own work.
-Should this error path also resynchronize these registers? For
-example, it could drop the cached entries with regcache_drop_region()
-or mark the cache dirty. Writing MCR20A_XCVSEQ_IDLE back may not be
-enough if the bus is still failing.
+First, an active scan sends a Beacon Request on the restored operating
+channel after the scan has ended. Suppose the scanning interface was
+closed while a monitor interface keeps open_count > 0. Does the late
+Beacon Request then trigger this check in ieee802154_mlme_tx_locked()?
 
-[Severity: High]
+	if (WARN_ON_ONCE(!netif_running(sdata->dev)))
+		return -ENETDOWN;
 
-What happens when this path is hit from mac802154_scan_cleanup_locked()?
-That caller still ignores the return value:
+Second, ieee802154_configure_durations(wpan_phy, page, channel)
+overwrites the symbol_duration, lifs_period and sifs_period values that
+the cleanup just restored. It replaces them with the scan channel's
+values, for example 50 us per symbol for page 0 channel 0 instead of
+16 us for channels 11-26.
 
-net/mac802154/scan.c:mac802154_scan_cleanup_locked() {
-    ...
-    /* Cleanup software stack */
-    ieee802154_mlme_op_post(local);
-    ...
-    drv_stop(local);
-    synchronize_net();
-    sdata->required_filtering = sdata->iface_default_filtering;
-    drv_start(local, sdata->required_filtering, &local->addr_filt);
+Third, the re-queued worker takes the new !mac802154_is_scanning() early
+return, so nothing fixes the durations. The wrong IFS timings stay in
+use until the next channel change.
 
-    return 0;
-}
-
-Before this patch, a failed restart there left the driver IRQ enabled and
-local->started set to true. For at86rf230, the async recovery put the chip
-back into RX_AACK_ON, so the interface kept working.
-
-With this patch, at86rf230_start() calls disable_irq() after -ETIMEDOUT,
-mcr20a_start() calls disable_irq() at err_disable_irq, and local->started
-is cleared. The interface is still up, though, and
-ieee802154_mlme_op_post() has already released the TX queue.
-
-Nothing on the TX path checks local->started:
-
-ieee802154_subif_start_xmit()
-  ieee802154_hot_tx()
-    ieee802154_tx()
-      ieee802154_hold_queue()
-      atomic_inc(&local->phy->ongoing_txs)
-      drv_xmit_async()
-
-at86rf230 and mcr20a complete TX only from their IRQ handlers:
-
-at86rf230_isr()->...->at86rf230_tx_complete()
-mcr20a_irq_isr()->...->mcr20a_handle_tx_complete()
-
-With the IRQ disabled, does the first frame ever complete? If it doesn't,
-ongoing_txs stays non-zero and the queue stays held.
-
-In that case, bringing the last interface down would hang while RTNL is
-held:
-
-mac802154_slave_close()
-  ieee802154_sync_and_hold_queue()
-    ieee802154_sync_queue()
-      wait_event(local->phy->sync_txq,
-                 !atomic_read(&local->phy->ongoing_txs));
-
-This can happen when a scan is aborted or finishes, and the restart in the
-cleanup then fails. That includes the end_scan path in
-mac802154_scan_worker() after the worker's own drv_start() fails.
-
-The later patch in the series, "mac802154: Hold the RTNL while the scan
-worker restarts the device", only moves where RTNL is taken. The cleanup
-still ignores the return value of drv_start(), so the problem remains at
-the end of the series.
+The commit message says the worker and the abort cleanup "can mix in
+several ways". Would it close this window to move
+ieee802154_configure_durations() before rtnl_unlock(), and to check the
+scan state again before sending the beacon request?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-wpan-v2-0-c4688fefa57a%40gmail.com
