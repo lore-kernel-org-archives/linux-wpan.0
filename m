@@ -1,73 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583969;
-	b=DcfqfgG9hyri+gJEH8EiCudWRnEQ643v6w4MkppyirGj/C2UstvTCSPh2JmFSQo7Vrg7
-	 NZ1b9IZXwU04tjXvMIeKxTqQEINHwsEzsGSIXcYjef6HpdXNnzhaSU3pEAMbYNc50mRD+
-	 E+MHw3rBwN3vYvIheigKJM3jcYYumpnOjz9a10Em0TWmEtjC5KJrtrxpNV+aetfwbvVVY
-	 2CJCgE16yOigg092RKNq34iVENLepfaESiv4wQx9qgV2sxwpw4LPIvRFwciTucKKI0i1d
-	 HYNRvxU+3ZKc3M1Q66FE1nNR6vAN/X2Fg+cF1Bx2gj6UYCG6nVP/yi9l10KILNeSDlg==
+	t=1797608563;
+	b=BXS6ASIXAgSiGqMtXJA1e+9LbvJy5pvNW+aE9Cgs2yIsZpwbj9cu5gbrJxB9t6QaiO+C
+	 pHwRXq2Z9cAwbJqpMAw/KAGefmJ5c+Br5+BYaY5xiqbk/p5dNLRqYytt05lcDnwmMqGe+
+	 ZuYSAOrLRwUQGklBw2YAQ3nc9Z/DaW3nV5OdWJtjz5JUgcx75ckxYmBrUuT8F9124pJs6
+	 IaIG3+Shdv+FHrPGOKR83fFZL7hHYywoqQYdAhVjx7iSDQxSaOkmMAPUfDfEqVad2+XYX
+	 6FsxorRy03TR9GCxscgxEl40vdGfaz9MPDnhGpBXayPr5hQG/tGmPvtkykXVA8Cwxkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583969;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=1j59MKFcnwv9IXCDnXuqs1OytRBR7vpCGwSbbA/R1tI=;
-	b=3nsqzZ+j0m8yuiIO4AFwt2AaRrU6OS0szPW2B/5LzGEe3TPwwSXtMFKID3/WVGqcU0Qs
-	 jwRpbzkkOBwLLHVfYfbbDrNx8wUG2JMNJFML7zhhgUYXJZ67/vgl3SVQuycxrHXUGtE6Q
-	 /q+XmEDtzDZeJbecsDkGHrB+emLURJQYEU7FS9Pm3EsL36ifeOr+gTfz7dZQyX4WL46yI
-	 7/4kWlmJ3mGjgWJ/MhGfDi2igxUINmZUr3IhGi6JjlB0/AzWKZcB4DgKIx12TsAbY2xEA
-	 hi5OAlVKd/5WoCWWknNjnP3IlXk5HsL4tSElzRokn38yda4UkVaOc6Q3xebC7mOQFmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608563;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=km9q/L7oolYDgxXP3N3Dx0aa0f0Ku6auRj4PY/9E3kg=;
+	b=yZwCsvAKub/0pWojKEhAbUY/ShMuw25ooXI+LpNub1GCd7PgBYbXrJ4ijw2E5+u8sWFj
+	 VgT9vaxcM7FdqaTi54fkmJQERuuLb8imNRBQT8Q67zTVGT8oMyYIz5VOvFkxjFkKxnV6N
+	 SR+kH++69kuiyrZBdWj7JkBDQh2+aHr+pVxZNmHPbq5G3SHwAa7sxHi5pAdclakymmmmo
+	 7pvfgWFKdN14XJeKpiKS/5uyFvzbQB5UUTrnqJo+ILRqXPdb6zG+TsDXa9YarvZGedjBw
+	 D7KtK5qZOUnViqJSr/30+FNj8TT78TeuF18mu7nayvMQzzOpdbiPJ9gvFGKTRjljYjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="j0o1/eL0";
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVWmGXU4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB5B606A32D;
-	Fri, 18 Dec 2026 08:52:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB5B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F11606A32E;
+	Fri, 18 Dec 2026 15:42:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=j0o1/eL0
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id DEF204E41A1B;
-	Fri, 18 Dec 2026 08:52:44 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9A8796054E;
-	Fri, 18 Dec 2026 08:52:44 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A229F103C0FA5;
-	Fri, 18 Dec 2026 09:52:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797583963; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=1j59MKFcnwv9IXCDnXuqs1OytRBR7vpCGwSbbA/R1tI=;
-	b=j0o1/eL0NGa+YzBtbt9IMc0YorkRrLaiYZKePM86iXO13CmtIbTJSG8LCu8GeWcx+pVQPD
-	gDsAHFA6ByomFfqQ4RdZaoD4idfw2MrxejH0ulBps3Qj39xAHdzilO+C7skCumESUe8RpB
-	4rV3KzFXZBft5I5Cb1wjcs8Ti87Wyt9XU1nsDZ4gtOPvL4UL0+V9nKDkgK28sRUBCVPOOR
-	nsddPzdTaAA4EVMyPL3BpOUvdrBMl/nhBQg/pIpLcqqMQGD1h+P3rKcJ+/9neJNcept2DV
-	WNss/E3GjmnvQ5el+GyvV/W84R77hvNzdmlV5Q3qxru01I/QweMPR/xh/QwTrA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Yuqi Xu <xuyuqiabc@gmail.com>
-Cc: netdev@vger.kernel.org,  linux-bluetooth@vger.kernel.org,
-  linux-wpan@vger.kernel.org,  Alexander Aring <alex.aring@gmail.com>,
-  "David S. Miller" <davem@davemloft.net>,  Eric Dumazet
- <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>,  Paolo Abeni
- <pabeni@redhat.com>,  Willem de Bruijn <willemb@google.com>,  Simon Horman
- <horms@kernel.org>,  Marcel Holtmann <marcel@holtmann.org>,  Luiz Augusto
- von Dentz <luiz.dentz@gmail.com>,  stable@vger.kernel.org,  Ren Wei
- <weir@nebusec.ai>,  xuyq21@lenovo.com
-Subject: Re: [PATCH net v2 1/1] 6lowpan: validate the headers used by IPHC
- compression
-In-Reply-To: <6be19a38bd72edf8a90f1d58b53ae9dc0ace8c1a.1797568681.git.xuyuqiabc@gmail.com>
-	(Yuqi Xu's message of "Fri, 18 Dec 2026 12:37:25 +0800")
-References: <cover.1797568681.git.xuyuqiabc@gmail.com>
-	<6be19a38bd72edf8a90f1d58b53ae9dc0ace8c1a.1797568681.git.xuyuqiabc@gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Fri, 18 Dec 2026 09:52:37 +0100
-Message-ID: <87wlp7as2y.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVWmGXU4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 381C61F000DB;
+	Fri, 18 Dec 2026 15:42:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797608563;
+	bh=km9q/L7oolYDgxXP3N3Dx0aa0f0Ku6auRj4PY/9E3kg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=eVWmGXU4124/XxULd8C3llSDkEt94q5vKKsb3DXvefQp/JMGQIkKKfsuFvo9pu6HT
+	 nr7973W8OQD2QLyNq4oR3BYXlpV3uLul+UIem0kJ6tVIQ1yM2vt7NQlkkEPmGb17lB
+	 WpbDbKhSyF4DaDbdDICFj8BHBy9zxEQh7mgseFGMUay86Dy5JydHYA7ASOms6nAj8a
+	 Kb3ML+wv76Xg3J0YRTyYda/RnvtGNWHRA9KJEeodV8t7bafEaHQxCd4V2oyEi4o24W
+	 m0UvYj5pkY2UiWMdCH9hxYzfOh5ahMjslLxoz2+gXmrf1sGn6F7Vp+scuDrnmvnFMt
+	 VeX8SonvvdU3Q==
+Date: Fri, 18 Dec 2026 07:42:42 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Stefan Schmidt <stefan@datenfreihafen.org>
+Cc: davem@davemloft.net, pabeni@redhat.com, linux-wpan@vger.kernel.org,
+ alex.aring@gmail.com, miquel.raynal@bootlin.com, netdev@vger.kernel.org
+Subject: Re: pull-request: ieee802154 for net 2026-12-03
+Message-ID: <20261218074242.48f8328e@kernel.org>
+In-Reply-To: <20261203111447.305861-1-stefan@datenfreihafen.org>
+References: <20261203111447.305861-1-stefan@datenfreihafen.org>
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -77,36 +58,22 @@ List-Unsubscribe: <mailto:linux-wpan+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On 18/12/2026 at 12:37:25 +08, Yuqi Xu <xuyuqiabc@gmail.com> wrote:
+On Thu,  3 Dec 2026 12:14:47 +0100 Stefan Schmidt wrote:
+> An update from ieee802154 for your *net* tree:
+> 
+> Hui Peng fixed problems in the ca8210, cc2520 and mcr20a drivers.
+> 
+> Joas Antonio dos Santos ensured that frame submissions are handled correctly in
+> corner cases for the atusb driver.
+> 
+> Wentao Liang fixes a pending urb in atusb and ensures references are relased in
+> fakelb and phy.
+> 
+> This will be my last pull request for ieee802154, I am stepping down as
+> maintainer. Miquel and Alex will review/ack patches on the list directly.
+> It has been an interesting decade. So long, and thanks for all the fish.
 
-> lowpan_header_compress() parses the IPv6 header without checking that it
-> is present in the linear area.  The NHC compression path also reads and
-> pulls the transport header without ensuring those bytes are linear.  A
-> 40-byte IPv6 frame with nexthdr UDP therefore makes udp_compress() read
-> past the end of the frame and encode those bytes into the IPHC header.
->
-> Make the IPv6 header linear before parsing it, require the transport
-> header to be linear before taking the NHC path (falling back to the
-> inline nexthdr encoding otherwise), and set the transport header to the
-> position directly after the IPv6 header before calling the compressor.
-> For AF_PACKET SOCK_RAW frames, which can reach compression with a
-> non-zero network offset, drop the link header first.
->
-> Validate the IPv6 header in the Bluetooth transmit path before
-> setup_header() reads it.  Propagate compression errors from the
-> ieee802154 and Bluetooth callers, and subtract the dropped link header
-> from the ieee802154 datagram size used for fragmentation.
->
-> Fixes: 44331fe2aa0d ("IEEE802.15.4: 6LoWPAN basic support")
-> Fixes: 3bd5b958c2a2 ("6LoWPAN: UDP header compression")
-> Fixes: 55441070ca1c ("Bluetooth: 6lowpan: Fix memory corruption of
-> ipv6 destination address")
-
-Still there? The rest of the commit looks much better.
-
-With this dropped (unless relevant, but I don't think so),
-
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Pulled now, thanks for all the work Stefan! :(
