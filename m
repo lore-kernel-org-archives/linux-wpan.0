@@ -1,54 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608563;
-	b=BXS6ASIXAgSiGqMtXJA1e+9LbvJy5pvNW+aE9Cgs2yIsZpwbj9cu5gbrJxB9t6QaiO+C
-	 pHwRXq2Z9cAwbJqpMAw/KAGefmJ5c+Br5+BYaY5xiqbk/p5dNLRqYytt05lcDnwmMqGe+
-	 ZuYSAOrLRwUQGklBw2YAQ3nc9Z/DaW3nV5OdWJtjz5JUgcx75ckxYmBrUuT8F9124pJs6
-	 IaIG3+Shdv+FHrPGOKR83fFZL7hHYywoqQYdAhVjx7iSDQxSaOkmMAPUfDfEqVad2+XYX
-	 6FsxorRy03TR9GCxscgxEl40vdGfaz9MPDnhGpBXayPr5hQG/tGmPvtkykXVA8Cwxkg==
+	t=1797636606;
+	b=GutyvYd1N36ufHGRD5gFeWksAYRr+os6XBF3P2d+1HssBo6ExNW3p8FkCdeRJ/FSb/y0
+	 Jq32ccRrGhP3SO8uRL9/ZTmNv3qyqwoTKkp5gGbkuOjqmCyYO2FsEzQr0aSsevH5ZqO7+
+	 RLZJkpyB+ussPMeTD4uv9hScSeMtnUXeXYuBikKzaWOTPCKErhmiF2b6GtQ63JT3z9IEe
+	 glyu+dpJ2lK80T41e5ubtuTdsH6u0FWE3f/8lzLZCs6EN0OJU+aKVwCqjnbKrvunPVrpT
+	 PdedARQZ+C18pSzP8XowiCpLhJVV9zkcQmbAFSHVPpMqFrKKSahpNM6XCg/oCL7wfrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608563;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=km9q/L7oolYDgxXP3N3Dx0aa0f0Ku6auRj4PY/9E3kg=;
-	b=yZwCsvAKub/0pWojKEhAbUY/ShMuw25ooXI+LpNub1GCd7PgBYbXrJ4ijw2E5+u8sWFj
-	 VgT9vaxcM7FdqaTi54fkmJQERuuLb8imNRBQT8Q67zTVGT8oMyYIz5VOvFkxjFkKxnV6N
-	 SR+kH++69kuiyrZBdWj7JkBDQh2+aHr+pVxZNmHPbq5G3SHwAa7sxHi5pAdclakymmmmo
-	 7pvfgWFKdN14XJeKpiKS/5uyFvzbQB5UUTrnqJo+ILRqXPdb6zG+TsDXa9YarvZGedjBw
-	 D7KtK5qZOUnViqJSr/30+FNj8TT78TeuF18mu7nayvMQzzOpdbiPJ9gvFGKTRjljYjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797636606;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=syowVpOqv/WOuzyclRSah/9JAGpoiUgsFmSK+fg2sCw=;
+	b=J4lo8rBRRH3BAPvCO8jo3ytooRlcwLDw5aTjLazUt31iv4+WuRqhZPzVEM5/fw5lZYC7
+	 8I7Op5qU1d+aPcc31ZT7FHsfolmS7ELAr1YEH7+bGe72L1pMR4PkOh9ewvTpPm6lTsWbe
+	 0laCSyKmkdnV+3w2/laCUMeQGU1zJjHYgH8dodmASaeg4YcKZLBTApaKDTbeDhKoiPPz1
+	 nVq0tn0+1zgvqScBni2M+iCTNeNetp+CeOzE6Ze2JukZaKUFcHdXoGHHKpLCTUKXr9EoY
+	 /QDCTukammTL7TgfrVud5k1/5qL3icrr73ajVwxhI7dXwsG8UYWkCWc8oxVq4gI454g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVWmGXU4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CF5BVRAV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F11606A32E;
-	Fri, 18 Dec 2026 15:42:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6213606A32D;
+	Fri, 18 Dec 2026 23:30:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVWmGXU4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 381C61F000DB;
-	Fri, 18 Dec 2026 15:42:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CF5BVRAV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEC401F000DA;
+	Fri, 18 Dec 2026 23:30:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797608563;
-	bh=km9q/L7oolYDgxXP3N3Dx0aa0f0Ku6auRj4PY/9E3kg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=eVWmGXU4124/XxULd8C3llSDkEt94q5vKKsb3DXvefQp/JMGQIkKKfsuFvo9pu6HT
-	 nr7973W8OQD2QLyNq4oR3BYXlpV3uLul+UIem0kJ6tVIQ1yM2vt7NQlkkEPmGb17lB
-	 WpbDbKhSyF4DaDbdDICFj8BHBy9zxEQh7mgseFGMUay86Dy5JydHYA7ASOms6nAj8a
-	 Kb3ML+wv76Xg3J0YRTyYda/RnvtGNWHRA9KJEeodV8t7bafEaHQxCd4V2oyEi4o24W
-	 m0UvYj5pkY2UiWMdCH9hxYzfOh5ahMjslLxoz2+gXmrf1sGn6F7Vp+scuDrnmvnFMt
-	 VeX8SonvvdU3Q==
-Date: Fri, 18 Dec 2026 07:42:42 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Stefan Schmidt <stefan@datenfreihafen.org>
-Cc: davem@davemloft.net, pabeni@redhat.com, linux-wpan@vger.kernel.org,
- alex.aring@gmail.com, miquel.raynal@bootlin.com, netdev@vger.kernel.org
-Subject: Re: pull-request: ieee802154 for net 2026-12-03
-Message-ID: <20261218074242.48f8328e@kernel.org>
-In-Reply-To: <20261203111447.305861-1-stefan@datenfreihafen.org>
-References: <20261203111447.305861-1-stefan@datenfreihafen.org>
+	s=k20260515; t=1797636606;
+	bh=syowVpOqv/WOuzyclRSah/9JAGpoiUgsFmSK+fg2sCw=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=CF5BVRAVJEns8x85RP7vD3YasPxCauPbhGKh/2li714rB7l2yDQgGur3Vb2Xs++mr
+	 pEj06ZzanLFFlVx3AiYooBeAeznOPJj5LbqYnvbm7x7pD3KL0WTZ2PtOBdZhZOXd18
+	 7f8R5/tI2BlgiOxeKAeo1++b8jUUUEREw+AEeeiZWBvLwRWUpe6sr0dNDPSgbRseRN
+	 lK8WkjbUWFomQRZ7bK3eHqi1thVBhrVb97BgbphWvg4RhmLSL3A/h5KXDMkT/j/7z4
+	 L4ZvCx03YYyAnxNny+0by56FSXPwtOvfK+Hn9+YiP1xhnoTsAcqxecpq2cc5pP1CQm
+	 BSuJ5JYc8aA5g==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id A3AFC392ED77;
+	Fri, 18 Dec 2026 23:30:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -58,22 +53,47 @@ List-Unsubscribe: <mailto:linux-wpan+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] mac802154: disable beacon and scan work synchronously
+ during teardown
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179763660550.2030876.2490276768416027439.git-patchwork-notify@kernel.org>
+Date: Fri, 18 Dec 2026 23:30:05 +0000
+References: <20261214091700.500-1-luob87709@gmail.com>
+In-Reply-To: <20261214091700.500-1-luob87709@gmail.com>
+To: bin luo <luob87709@gmail.com>
+Cc: alex.aring@gmail.com, stefan@datenfreihafen.org,
+ miquel.raynal@bootlin.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ linux-wpan@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
-On Thu,  3 Dec 2026 12:14:47 +0100 Stefan Schmidt wrote:
-> An update from ieee802154 for your *net* tree:
-> 
-> Hui Peng fixed problems in the ca8210, cc2520 and mcr20a drivers.
-> 
-> Joas Antonio dos Santos ensured that frame submissions are handled correctly in
-> corner cases for the atusb driver.
-> 
-> Wentao Liang fixes a pending urb in atusb and ensures references are relased in
-> fakelb and phy.
-> 
-> This will be my last pull request for ieee802154, I am stepping down as
-> maintainer. Miquel and Alex will review/ack patches on the list directly.
-> It has been an interesting decade. So long, and thanks for all the fish.
+Hello:
 
-Pulled now, thanks for all the work Stefan! :(
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Mon, 14 Dec 2026 17:17:00 +0800 you wrote:
+> From: Bin Luo <luob87709@gmail.com>
+> 
+> mac802154_stop_beacons_locked() uses cancel_delayed_work(), which does
+> not wait for a currently running mac802154_beacon_worker().  While
+> ieee802154_unregister_hw() holds RTNL in ieee802154_remove_interfaces(),
+> an in-flight mac802154_beacon_worker() can be blocked waiting on RTNL
+> inside mac802154_transmit_beacon().  Once ieee802154_unregister_hw()
+> releases RTNL, the worker resumes and unconditionally re-arms
+> local->beacon_work for local->beacon_interval.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net] mac802154: disable beacon and scan work synchronously during teardown
+    https://git.kernel.org/netdev/net/c/83f83e344587
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
