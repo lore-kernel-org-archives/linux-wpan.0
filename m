@@ -1,61 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539302;
-	b=AXnR1iJ+KCMeSP9JT63i9i2R0RQN9FLOba+UAdhcvDFgIfFZdADQkgCVzqpOiZrGamEe
-	 cSlCFmZihP5OT6t/VwtiIhbrKYF0g9B7X3QN6MAJ69FHhwmJ+X88X/v5btN0xNoPuAAA2
-	 Z7ntFT4JEBu0ZV26F/gQur08S6BxAeGhd7yy+hKNASAfGXNY9E0J4B00XQRs6u5YhZoHh
-	 NEPBc6la8ooGfeis9RTTmrh5oABNimu0FVLVUtWDO3JbTPxQiUaV41H/rxhcuoESCOVeq
-	 0GOej5WNowXsGlWhNqye3vMf+nnqdHKjobXlkWHwGKbV5CiQ785iUZLOM2Z2gcOcpxA==
+	t=1797564816;
+	b=SFn0MdyFNrmrRHZXYbVgzaw6hr3FlnR10AW/TTJt2XdDHbg96Kmrin1hW2wyV/Ihxjht
+	 Gq6cCMiKoZ1sKWEJi4y2Wn+f2h+oPZ2fe+nbeHzGMLU5jKsBJ5FXzFwJdpo/0pGzGHQtX
+	 XdStX7qjQN9ezLrhKwbYRR4Si/TT5whEtbNh/4a6WaDqWZyE/xmncu9PWH7yP75FkxdxS
+	 7x+An8KchrKuqOjmqmdHqde1oxL539FCnsGieq8+W2yD61azjkP7V8lQleP9l93U6k1BS
+	 EblDtgV6XJqXFlTDSr/dl4JfsxohDiA/b+bWrGec+pXRpwUvLVsRTuc9Rn2H57VwICA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539302;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=E/hS5cJSM5yuc96xnLb4A7+9xDahvC05tXIMVDgLjak=;
-	b=Ku9O6qM68dR7DOVmMM8jvuxP1HN4ZItcv5HU7C4YPlPEcF8ytjg4psuJgirjJebi+jGC
-	 CQEi8mK3FUhQKhLYFJWroHfleC/HayyEth40KwKS/G8kGVYJG9VRT/ZZPw4n1XI+UiuP8
-	 b/b0u5hwBRQ9e5OfHL0v6QCUVhlp2pcf+W29fC60JGsESxjbtSH+wFUICsx4UFD9/cnnE
-	 eex35yOGXw+abZAeVEey2c8w372nkuymUBaP9dkLZyzXxL/0buHQOmRmjYP9wTJ3nfBSC
-	 lMZu8nHqKIacVqBLcEhom+vORk94SKb0EAP/YNsbMWOij+hSA8NOAXwBgc6VFYDQNnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564816;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Date:Message-ID:In-Reply-To:References:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=lRJMxrw7Z26xOF3o5+01n6jLm2UV2VI+GQaY7H8/Hvk=;
+	b=i7Awk1v5o/6Gq4LC/iXktZ9JmKkUaIXwfPrBnU3gWDNCIsiDH7D0pxwkqvmr12JmLReA
+	 RvYnYzSqdSK0DInFeqzm4YcC9pDLoPR/G6BA2eFG0NdPwVMn3Rx5oVcXbbjDVfAPJDhI5
+	 YRvNCKUhJ83jrVOLESVSygU9T1XtnEBwEYFbSmbSWg+NivT17qZVqsaChUgmKlLuW+RnX
+	 L9qRzxWXmb+8lvQgXMWLlWlcBPOCV+KlrAJyJ8FmJf5tymDr3fYdtj3Fk4ZCaCSfT7tI+
+	 p2iXaeieac3dC0hKQ2pHT9jFRn3qxTuDg3z0Q4gs9CSKvxQbKWer9ecrVMLXXQSr3cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGUpHjRv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M7Z2J0mj;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41FBD606A334;
-	Thu, 17 Dec 2026 20:28:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB40606A31D
+	for <linux-wpan@vger.kernel.org>; Fri, 18 Dec 2026 03:33:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AB40606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGUpHjRv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30FF91F000DB;
-	Thu, 17 Dec 2026 20:28:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797539301;
-	bh=E/hS5cJSM5yuc96xnLb4A7+9xDahvC05tXIMVDgLjak=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lGUpHjRvUm0oMkujyRmVW+PSdJYJiFTOmURuLbKvtxr2VRdBAUkKcH3+wsm8ehnEZ
-	 DDGRbOEPpiIlyol4RKhNeA6Ma8Yh9SCeeqzsaELcgBBDdGw4ajvztziBym+5+cKRRH
-	 tUSsdmmbC/ModZ1UjX0TIljm0VI1v0hvoS/k3ZS3xSmF0Zm8HO37peVN9v83meezUH
-	 u2EB56bDi5mRsHP5AcdhTTIGY+dj7e1JTVSIcz5wqbZ1IXVjzJwcdC2EkGBXns0/C2
-	 rOcBUMcM2+/8jKV8qrKKT1nM7cMqaoElwbOxpcX6fNsNTBXqouud4SXrFKWKaZUuAK
-	 gkFUVHd0dbZng==
-Subject: Re: [PATCH wpan v2 3/3] mac802154: Hold the RTNL while the scan
- worker restarts the device
-From: netdev-bot+sashiko@kernel.org
-To: shyckless@gmail.com
-Cc: alex.aring@gmail.com, miquel.raynal@bootlin.com,
- linux-wpan@vger.kernel.org, pabeni@redhat.com, edumazet@kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, linux-kernel@vger.kernel.org,
- michael.hennerich@analog.com, horms@kernel.org, netdev@vger.kernel.org,
- kuba@kernel.org
-Date: Thu, 17 Dec 2026 20:28:20 +0000
-Message-ID: <179753930077.3147.17570472238002352306@kernel.org>
-In-Reply-To: <20261214-wpan-v2-3-c4688fefa57a@gmail.com>
-References: <20261214-wpan-v2-3-c4688fefa57a@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M7Z2J0mj
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so97473a91.0
+        for <linux-wpan@vger.kernel.org>; Thu, 17 Dec 2026 19:33:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797564816; x=1798169616; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:subject
+         :references:in-reply-to:message-id:date:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=lRJMxrw7Z26xOF3o5+01n6jLm2UV2VI+GQaY7H8/Hvk=;
+        b=M7Z2J0mjO/iYYYklj3AnI7gu7m8K9KH8IgUESKXAdIQ7cDosCk/jSEMu89ih2kjj2z
+         pHCXlkqdQQExpZHoxCjtOGIpbM9ky34fXQXwuz09DaS9cQFeaE+S1i0EAnaRnFI9YWMK
+         dU/wS8PWSpc8+rMCdGYZUFJcVtYyEvCaja0sd3VWNuukHz4jzQX2YYQdrChlbif35fEI
+         qQoQDc7LKtN9AduYYvRMZq3JYzbqUUgM+RbH621YPxxUd0P/Vq0fNr4GlrNrbRnbyVhb
+         lTYAk4eplDRR50X/m0PGspL9nkuQl7sKdKl2n0bsPiBBSg3eqGMQeCvES3MPlHjXAifd
+         hnyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797564816; x=1798169616;
+        h=content-transfer-encoding:content-type:mime-version:subject
+         :references:in-reply-to:message-id:date:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lRJMxrw7Z26xOF3o5+01n6jLm2UV2VI+GQaY7H8/Hvk=;
+        b=xa32Up9bv2QnQJ1AeLJ0AOncv277sAzE7LqCUSHV4i+18rUWiSU0XnljaQg2Ko0BTD
+         KDA0Jvchrokt2rXHJy5sbduNh/hTOWnAqc4bzq6+AMEBLDu3QNqUV2PwHZkeWvyHYeVj
+         7Z7+OIQAOm4hZPKxQUyQce5+5w6Oc0hlNJ/MGoDZPhiDCPE66Ft1+1Ri/h3pMSwZLYEe
+         Fc4wS2c6rDvQkdF+Y7QbccvzNofVXIuMDb3ggVolw+IPMQUZM0DaAJEMsX0A2Drx/3/J
+         F6Lt3o5WbGZrcsotyE+A3Y0ziLU998nS8mhlL4Jirh+NxKJWG5f75Sq76Env9hl3hD6O
+         4c2A==
+X-Forwarded-Encrypted: i=1; AL+hErEkpDFmZXqwOHZdbJhaf1/YeJNSmr+V0vLZ02bPIaacbeGz9zaqgtaMBOverKSRbsceQPBGYQnXYixG@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtMiGwV0G1P0yDzZmJd8hxp9Ht/ZQ4BIuMl9v9uSMzaLrMSE7e
+	Ltls3Hd1+4YbY8739NWuN/BgoZilXS5IEBcj9fK+rDvKAujhZNF00Mfc5LRa+/pE3rw+Ow==
+X-Gm-Gg: AZFdTZe7SHkzdHqIUJGYbuW97rXHgz9qCR4DrSOJ8Tai22O0D1bZlZqoPmKZh2LqT2L
+	lP54ehiO8YzQve3TI8L0b6pxmXRR85aB5GeGTE9eFoq8YLcCTiqifbHaQgZwbuJRSXmzaoSDv+L
+	Oq38G47AVCkmaI9q8A8xTA/7zkdYe4MnnPu6luj26OMQAB11lnfBu1/TUgeF700wVXtDfV0BghU
+	Yze8CfSprFFc71rNFt21klO3MW2/4OqWZs7xBwcnPISAC9qLi1aaoBsDi4yMquZi4UMZWU82IAA
+	hzmwx5ElQeORtQH56MrHj/OW5CCtZNqmkx0RlIktUk4lfZSZrSWWso8CoDRR74Degx8e0gmVxjp
+	2TKtJK0QsNJz4CZ63w/BZYorwI30u/6rb57YCyAEv9bX4g72O59EQNF5rryzbyrPlVZk2yX4m9a
+	AvuZRcgLlhKaXavE02R37f17kMaJ4uvFEQ7uaCyxEfk+5CWNKJzowSUsV7UDA0n2dulz1CWDWRt
+	DbLkdcEiD1sWmNsjVxFaFXrvOMlx7zycGeVg/YoRLptY5yLwB0YlVG+hzW47kIMRnUTTRuQSxr/
+	b7XA2wluCyWyFaY1xqlFT3fxeXy2cNncjfKd+nqKklnLKP+ri9Rr6zFDU9FwUSAQglwUgQfDgJI
+	B7py2YaRmMbyRlLGB9JF5Ll/v
+X-Received: by 2002:a17:90b:3b49:b0:3a8:337d:228a with SMTP id 98e67ed59e1d1-3b96fac3cd3mr2218621a91.6.1797564815798;
+        Thu, 17 Dec 2026 19:33:35 -0800 (PST)
+Received: from reply.eml ([139.226.0.251])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934dbba1asm19589732a91.15.2026.12.17.19.33.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 19:33:35 -0800 (PST)
+From: Yuqi Xu <xuyuqiabc@gmail.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+    netdev@vger.kernel.org
+Cc: linux-bluetooth@vger.kernel.org,
+    linux-wpan@vger.kernel.org,
+    Alexander Aring <alex.aring@gmail.com>,
+    "David S. Miller" <davem@davemloft.net>,
+    Eric Dumazet <edumazet@kernel.org>,
+    Jakub Kicinski <kuba@kernel.org>,
+    Paolo Abeni <pabeni@redhat.com>,
+    Willem de Bruijn <willemb@google.com>,
+    Simon Horman <horms@kernel.org>,
+    Marcel Holtmann <marcel@holtmann.org>,
+    Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+    stable@vger.kernel.org,
+    Vega <vega@nebusec.ai>,
+    Ren Wei <weir@nebusec.ai>,
+    xuyq21@lenovo.com
+Date: Fri, 18 Dec 2026 11:33:13 +0800
+Message-ID: <20261218113313.266992-rreply-miquel-xuyuqiabc@gmail.com>
+In-Reply-To: <87h5gbdg78.fsf@bootlin.com>
+References: <cover.1797519720.git.xuyuqiabc@gmail.com> <702a3867a84661386b85220a24eb45a0f0290076.1797519720.git.xuyuqiabc@gmail.com> <87sdzvdi3t.fsf@bootlin.com> <87h5gbdg78.fsf@bootlin.com>
+Subject: Re: [PATCH net 1/1] 6lowpan: validate the headers used by IPHC
+ compression
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -65,239 +113,62 @@ List-Unsubscribe: <mailto:linux-wpan+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hi Miquel,
 
-Critical: 0 · High: 0 · Medium: 2 (1) · Low: 0 (2)
+Thanks for the review.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> That is too long. Write it yourself.
 
-- [Medium] The patch serializes only the first part of each channel hop
-  in mac802154_scan_worker() against the abort path.
-- [Medium] mac802154: RTNL hold turns scan worker synchronize_net() into
-  IPI storms
+You're right, it is too long.  I will rewrite it concisely for v2.
 
-Pre-existing issues:
-- [Medium] mac802154_scan_cleanup_locked() uses the non-sync
-  cancel_delayed_work().
-- [Low] The block comment above mac802154_scan_cleanup_locked()
-  (scan.c:28-42) says completions are 'asynchronous, not locked by the…
-- [Low] The header comment in scan.c (lines 39-41) says 'The sub-
-  interface and device driver module get both their reference counters…
+> That cannot be a real list. Trim it down please.
 
---
+You're right.  I will keep only the two commits that introduced the
+unchecked accesses:
 
-mac802154: Hold the RTNL while the scan worker restarts the device
+Fixes: 44331fe2aa0d ("IEEE802.15.4: 6LoWPAN basic support")
+Fixes: 3bd5b958c2a2 ("6LoWPAN: UDP header compression")
 
-This patch makes mac802154_scan_worker() take the RTNL before calling
-drv_stop() and hold it until drv_start() returns. An abort running
-mac802154_scan_cleanup_locked() can then no longer interleave with the
-stop/set_channel/start sequence. The worker also returns early if the
-scan was aborted before it got the RTNL.
+I will also drop the Bluetooth IPv6 header validation hunk, because
+bluetooth-next already has c779b53b14e4c ("Bluetooth: 6lowpan: Validate
+IPv6 header length in setup_header()") with the same check.  v2 will keep
+only the lowpan_header_compress() error propagation there.
 
-> diff --git a/net/mac802154/scan.c b/net/mac802154/scan.c
-> index b590cfb70dac3..12a2e96304e5a 100644
-> --- a/net/mac802154/scan.c
-> +++ b/net/mac802154/scan.c
-> @@ -181,6 +181,17 @@ void mac802154_scan_worker(struct work_struct *work)
->  	u8 page, channel;
->  	int ret;
->  
-> +	/* Keep the rtnl until the device is started again, so that aborting the
-> +	 * scan cannot stop and start the device in between.
-> +	 */
-> +	rtnl_lock();
+> We need individuals identities because there are rights attached to the
+> contributions.
 
-[Severity: Medium]
-Does holding the RTNL from here change the cost of every channel hop?
+The report came from an AI-assisted static analysis at Nebusec, not from
+an individual, so I will drop Reported-by: Vega in v2 rather than put a
+non-existent person there.  Nebusec is at https://nebusec.ai/ and the
+finding is tracked at https://bugtracker.nebusec.ai/f/10805.  The AI
+assistance is recorded by the Assisted-by tag, and my Signed-off-by
+covers my contribution after verifying and testing the patch.
 
-synchronize_net() picks the RCU flavour depending on the RTNL:
+> This cannot happen, can it? ...
 
-	if (from_cleanup_net() || rtnl_is_locked())
-		synchronize_rcu_expedited();
-	else
-		synchronize_rcu();
+You're right, the negative case cannot occur on these TX paths.  v2 will
+drop those negative checks.
 
-Before this patch, the drv_stop() and synchronize_net() at the top of
-mac802154_scan_worker() ran without the RTNL, so they used a plain
-synchronize_rcu(). Now rtnl_is_locked() is always true at that point,
-so every channel hop does a synchronize_rcu_expedited(). That sends
-IPIs to all non-idle CPUs and can disturb nohz_full or isolated CPUs.
-A full scan of page 0 can do this up to 27 times.
+> How has this worked since the beginning? ...
 
-The retry path is affected too. The local->suspended and
-ieee802154_sdata_running() check only runs after drv_stop() and
-synchronize_net(). While the device is suspended or the interface is
-down, the worker takes the RTNL and runs an expedited grace period
-every 1000 ms, even though drv_stop() returns early when
-local->started is false.
+On the regular IPv6 TX path the offset is always 0, so the accounting
+change is a no-op there.  It only differs for AF_PACKET SOCK_RAW:
+packet_snd() resets the network header, then moves data back by
+hard_header_len (40 bytes for a lowpan device) with skb_reserve();
+because the frame is at least hard_header_len + sizeof(struct ipv6hdr),
+the network header is not reset again.  Thus lowpan_xmit() reaches
+lowpan_header_compress() with data 40 bytes before the network header.
+The QEMU test as root (CAP_NET_ADMIN/CAP_NET_RAW) logs:
 
-The RTNL hold time per hop grows as well. It now covers the driver
-stop() callback, the grace period, set_channel() and start(). For
-atusb, atusb_stop() calls usb_kill_anchored_urbs() and then
-usb_control_msg_send() with a 1000 ms timeout, and atusb_channel()
-sleeps for up to 11 ms. adf7242_stop() calls
-cancel_delayed_work_sync() and does SPI transfers. Unrelated rtnetlink
-operations on the whole system wait behind all of this.
+  DBGENTRY len=80 data_len=0 headlen=80 th=136 nh=96
+  UDP header: can't compress
+  header len 41 skb 73
 
-The commit message doesn't mention this cost. Could the suspended and
-running check be done before drv_stop() and synchronize_net(), so the
-retry path does not hit the expedited grace period? And is an
-expedited grace period under the RTNL on every hop acceptable here, or
-could the worker be serialized against mac802154_scan_cleanup_locked()
-with something narrower than the RTNL?
+So it is not reachable through the regular IPv6 TX path, but it is
+reachable through AF_PACKET SOCK_RAW.
 
-[Severity: Low]
-This is a pre-existing issue and was not introduced by this patch. The
-block comment above mac802154_scan_cleanup_locked() in net/mac802154/scan.c
-still says:
-
- * - Completions are asynchronous, not locked by the rtnl and decided by the
- *   scan worker.
-
-With this change, mac802154_scan_worker() holds the RTNL from entry until
-drv_start() returns. The end_scan path also runs
-mac802154_scan_cleanup_locked() under the RTNL.
-
-The baseline end_scan path already took the RTNL, so the comment was
-already wrong before this patch.
-
-Could the comment be updated now that the worker's locking is changing?
-
-[Severity: Low]
-This isn't a bug introduced by this patch either. The same header comment
-says:
-
- * - The sub-interface and device driver module get both their reference
- *   counters incremented whenever we start a scan, so they cannot disappear
- *   during operation.
-
-mac802154_trigger_scan_locked() doesn't appear to take any netdev or
-module reference.
-
-The only hold in the scan path is the per-invocation netdev_hold() in
-mac802154_scan_worker(). The comment next to that netdev_hold() says
-sdata->dev can be freed asynchronously by DEL_INTERFACE or PHY teardown,
-so the two comments contradict each other.
-
-Should this part of the header comment be corrected as well?
-
-> +
-> +	/* The scan was aborted and the device is already restarted */
-> +	if (!mac802154_is_scanning(local)) {
-> +		rtnl_unlock();
-> +		return;
-> +	}
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch. Can a
-stale worker instance still pick up a newer scan at this check?
-
-mac802154_scan_cleanup_locked() uses the non-sync cancel_delayed_work().
-A worker that is already blocked in rtnl_lock() keeps running after the
-cancel. Suppose an abort and then a new trigger both get the RTNL before
-that worker does:
-
-abort
-mac802154_scan_cleanup_locked()
-    clear_bit(IEEE802154_IS_SCANNING, &local->ongoing);
-    cancel_delayed_work(&local->scan_work);   /* running, so no-op */
-
-NL802154_CMD_TRIGGER_SCAN
-mac802154_trigger_scan_locked()
-    local->scan_channel = -1;
-    set_bit(IEEE802154_IS_SCANNING, &local->ongoing);
-    queue_delayed_work(local->mac_wq, &local->scan_work, 0);
-
-stale worker
-mac802154_scan_worker()
-    rtnl_lock();
-    if (!mac802154_is_scanning(local))   /* bit is set again */
-
-The stale worker then scans the first channel of the new request. Its
-queue_delayed_work(..., scan_duration) fails because an instance is
-already pending.
-
-The pending instance runs right away on the ordered mac_wq. It calls
-drv_stop() and flushes rx_beacon_list, so the first channel gets almost
-no dwell time and its beacons are dropped.
-
-This check only tests the bit, so it can't tell a scan that was aborted
-and re-triggered from the scan this worker was queued for. The baseline
-worker behaved the same way, because it read the new scan_req under RCU.
-
-[ ... ]
-
-> @@ -244,14 +255,13 @@ void mac802154_scan_worker(struct work_struct *work)
->  	local->scan_page = page;
->  	local->scan_channel = channel;
->  
-> -	rtnl_lock();
->  	ret = drv_start(local, IEEE802154_FILTERING_3_SCAN, &local->addr_filt);
-> -	rtnl_unlock();
->  	if (ret) {
->  		dev_err(&sdata->dev->dev,
->  			"Restarting failure after channel change, aborting (%d)\n", ret);
->  		goto end_scan;
->  	}
-> +	rtnl_unlock();
->  
->  	if (scan_req_type == NL802154_SCAN_ACTIVE) {
->  		ret = mac802154_transmit_beacon_req(local, sdata);
-
-[Severity: Medium]
-Once the RTNL is dropped here, can an abort still have its PHY restore
-undone by the worker?
-
-The rest of the hop in mac802154_scan_worker() runs without the RTNL and
-without checking mac802154_is_scanning() again:
-
-mac802154_scan_worker()
-    rtnl_unlock();
-    mac802154_transmit_beacon_req(local, sdata);   /* active scans only */
-    ieee802154_configure_durations(wpan_phy, page, channel);
-    queue_delayed_work(local->mac_wq, &local->scan_work, scan_duration);
-
-An abort can land in this window, either from NL802154_CMD_ABORT_SCAN
-via mac802154_abort_scan() or from mac802154_slave_close() during
-ndo_stop. mac802154_scan_cleanup_locked() then clears
-IEEE802154_IS_SCANNING. Its cancel_delayed_work() does nothing because the
-work is running. It also restores the operating channel and durations:
-
-	drv_set_channel(local, wpan_phy->current_page,
-			wpan_phy->current_channel);
-	ieee802154_configure_durations(wpan_phy, wpan_phy->current_page,
-				       wpan_phy->current_channel);
-
-When the worker resumes, three things can go wrong.
-
-First, an active scan sends a Beacon Request on the restored operating
-channel after the scan has ended. Suppose the scanning interface was
-closed while a monitor interface keeps open_count > 0. Does the late
-Beacon Request then trigger this check in ieee802154_mlme_tx_locked()?
-
-	if (WARN_ON_ONCE(!netif_running(sdata->dev)))
-		return -ENETDOWN;
-
-Second, ieee802154_configure_durations(wpan_phy, page, channel)
-overwrites the symbol_duration, lifs_period and sifs_period values that
-the cleanup just restored. It replaces them with the scan channel's
-values, for example 50 us per symbol for page 0 channel 0 instead of
-16 us for channels 11-26.
-
-Third, the re-queued worker takes the new !mac802154_is_scanning() early
-return, so nothing fixes the durations. The wrong IFS timings stay in
-use until the next channel change.
-
-The commit message says the worker and the abort cleanup "can mix in
-several ways". Would it close this window to move
-ieee802154_configure_durations() before rtnl_unlock(), and to check the
-scan state again before sending the beacon request?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-wpan-v2-0-c4688fefa57a%40gmail.com
+Thanks,
+Yuqi
