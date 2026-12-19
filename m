@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797636606;
-	b=GutyvYd1N36ufHGRD5gFeWksAYRr+os6XBF3P2d+1HssBo6ExNW3p8FkCdeRJ/FSb/y0
-	 Jq32ccRrGhP3SO8uRL9/ZTmNv3qyqwoTKkp5gGbkuOjqmCyYO2FsEzQr0aSsevH5ZqO7+
-	 RLZJkpyB+ussPMeTD4uv9hScSeMtnUXeXYuBikKzaWOTPCKErhmiF2b6GtQ63JT3z9IEe
-	 glyu+dpJ2lK80T41e5ubtuTdsH6u0FWE3f/8lzLZCs6EN0OJU+aKVwCqjnbKrvunPVrpT
-	 PdedARQZ+C18pSzP8XowiCpLhJVV9zkcQmbAFSHVPpMqFrKKSahpNM6XCg/oCL7wfrw==
+	t=1797705606;
+	b=ywUKReCuLt26On/kLi8qZ2NPVZYf/ZgSYjLNSuXjbe6WZa+Sdl7bDiE0UWjxCHXeMZFO
+	 RHPGTdoXZ3S+nsYfgWNfPVwk/7hDz4xlxuzGVH2n9+o5FLAjp5okMbtkERfmAF8J8o29W
+	 BgGvfP6LEONkRL8kV374H6otlGnOri6zStfIXjc8B5VTiTJgu0ToBpt33MTojlRZjkVlP
+	 WxU9NKE5dl9iFX7ds+aCTuROQXKO4FzTlTbcP5V0xqsKMFRh9eZf2Eq63IiSm02u0L9VY
+	 uv2ZShubzIVE7vVB5YqGp+ccXeHxLhhBhyaMX9HcM5S0qL3Ta11l6bho3WKebZde7hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797636606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797705606;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=syowVpOqv/WOuzyclRSah/9JAGpoiUgsFmSK+fg2sCw=;
-	b=J4lo8rBRRH3BAPvCO8jo3ytooRlcwLDw5aTjLazUt31iv4+WuRqhZPzVEM5/fw5lZYC7
-	 8I7Op5qU1d+aPcc31ZT7FHsfolmS7ELAr1YEH7+bGe72L1pMR4PkOh9ewvTpPm6lTsWbe
-	 0laCSyKmkdnV+3w2/laCUMeQGU1zJjHYgH8dodmASaeg4YcKZLBTApaKDTbeDhKoiPPz1
-	 nVq0tn0+1zgvqScBni2M+iCTNeNetp+CeOzE6Ze2JukZaKUFcHdXoGHHKpLCTUKXr9EoY
-	 /QDCTukammTL7TgfrVud5k1/5qL3icrr73ajVwxhI7dXwsG8UYWkCWc8oxVq4gI454g==
+	bh=bJxumCpEuT49mvXU9RQ9JNALxOmPJ6OjVroMNujlLVE=;
+	b=bCl4p3hEMigfKuNwD2AqD28BucD+Od5BATduJB++Vb1ezg1q+Iwfiq6OKKzsuSnZsGed
+	 rjN90ojzeMh0yRHH1xdztghzq9Jl2UIv2Qn+sXzxhSZYd7hqPBDmnByCtxaC2PWRPNoaD
+	 omLAIwWV+RKgFJLcmYoDyfzLbP3fFh19AdsUslNgCr80eitKK/g6z9n9HfhGCX5S58Vep
+	 E6+v9IAsm18keiqM5+cPNBJbfnKcKaHe7KBajiyC4lYV5tQQ1qfUCvizQ3skgEGMK1bOi
+	 dmNJjEW9V7FioySzceG/uqacywixv3F+k1ys+52He6zO8HwjuX8m3Ae2h6ggJltRO2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CF5BVRAV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WD1PLVNt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6213606A32D;
-	Fri, 18 Dec 2026 23:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 448B4606A32F;
+	Sat, 19 Dec 2026 18:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CF5BVRAV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEC401F000DA;
-	Fri, 18 Dec 2026 23:30:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WD1PLVNt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 009361F000D9;
+	Sat, 19 Dec 2026 18:40:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797636606;
-	bh=syowVpOqv/WOuzyclRSah/9JAGpoiUgsFmSK+fg2sCw=;
+	s=k20260515; t=1797705606;
+	bh=bJxumCpEuT49mvXU9RQ9JNALxOmPJ6OjVroMNujlLVE=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=CF5BVRAVJEns8x85RP7vD3YasPxCauPbhGKh/2li714rB7l2yDQgGur3Vb2Xs++mr
-	 pEj06ZzanLFFlVx3AiYooBeAeznOPJj5LbqYnvbm7x7pD3KL0WTZ2PtOBdZhZOXd18
-	 7f8R5/tI2BlgiOxeKAeo1++b8jUUUEREw+AEeeiZWBvLwRWUpe6sr0dNDPSgbRseRN
-	 lK8WkjbUWFomQRZ7bK3eHqi1thVBhrVb97BgbphWvg4RhmLSL3A/h5KXDMkT/j/7z4
-	 L4ZvCx03YYyAnxNny+0by56FSXPwtOvfK+Hn9+YiP1xhnoTsAcqxecpq2cc5pP1CQm
-	 BSuJ5JYc8aA5g==
+	b=WD1PLVNtKHUM0N2DEI+e/9q1rQryj6CKwZZRgPEu7rOjRpRWtAHu4bpVvbHlTw5kD
+	 BYV2yhjo13eY9clFoTyoRBoA9h/Quq69yq3trta3m421uVNhPoGU0OrSw/SrcPGWPv
+	 9IN57T7vGfxtx7jk78XOUCdIBV6N8C7mc7SYOJH64+Yp29GkERpfkiiN2ZWeOdAnNt
+	 WSZgVElsUOtAo2s5TCJIF1n1EvOwzvdkvMqFz3VwXJDsigULeoodnZo9au5jUfVcq4
+	 wj0+D3CgLOsBignItcVDrKj1tUcuaDBMzV8kGKQn2x0wNoMgOZwKlx4yykzZyivc0R
+	 V86FPBWFl1+FA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id A3AFC392ED77;
-	Fri, 18 Dec 2026 23:30:06 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9CFB39D0C3A;
+	Sat, 19 Dec 2026 18:40:05 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
@@ -54,42 +54,42 @@ List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] mac802154: disable beacon and scan work synchronously
- during teardown
+Subject: Re: [PATCH net] ieee802154: read the socket state under the socket
+ lock
+ in dgram_sendmsg()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179763660550.2030876.2490276768416027439.git-patchwork-notify@kernel.org>
-Date: Fri, 18 Dec 2026 23:30:05 +0000
-References: <20261214091700.500-1-luob87709@gmail.com>
-In-Reply-To: <20261214091700.500-1-luob87709@gmail.com>
-To: bin luo <luob87709@gmail.com>
+ <179770560475.2433626.892526652362558343.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 18:40:04 +0000
+References: <20261216064849.1146964-1-zhangjiayi1014@gmail.com>
+In-Reply-To: <20261216064849.1146964-1-zhangjiayi1014@gmail.com>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
 Cc: alex.aring@gmail.com, stefan@datenfreihafen.org,
- miquel.raynal@bootlin.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- linux-wpan@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+ miquel.raynal@bootlin.com, kaixuan.li@ntu.edu.sg, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, linux-wpan@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ syzbot+ea5147c96f50d27d3f96@syzkaller.appspotmail.com,
+ syzkaller-bugs@googlegroups.com
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
+by Jakub Kicinski <kuba@kernel.org>:
 
-On Mon, 14 Dec 2026 17:17:00 +0800 you wrote:
-> From: Bin Luo <luob87709@gmail.com>
+On Wed, 16 Dec 2026 06:48:49 +0000 you wrote:
+> dgram_bind(), dgram_connect(), dgram_disconnect() and
+> dgram_setsockopt() change the state of a datagram socket under
+> lock_sock(), but dgram_sendmsg() reads it without the lock. KCSAN
+> reports the race with dgram_bind():
 > 
-> mac802154_stop_beacons_locked() uses cancel_delayed_work(), which does
-> not wait for a currently running mac802154_beacon_worker().  While
-> ieee802154_unregister_hw() holds RTNL in ieee802154_remove_interfaces(),
-> an in-flight mac802154_beacon_worker() can be blocked waiting on RTNL
-> inside mac802154_transmit_beacon().  Once ieee802154_unregister_hw()
-> releases RTNL, the worker resumes and unconditionally re-arms
-> local->beacon_work for local->beacon_interval.
+>   BUG: KCSAN: data-race in dgram_bind / dgram_sendmsg
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] mac802154: disable beacon and scan work synchronously during teardown
-    https://git.kernel.org/netdev/net/c/83f83e344587
+  - [net] ieee802154: read the socket state under the socket lock in dgram_sendmsg()
+    https://git.kernel.org/netdev/net/c/7c790c7d8869
 
 You are awesome, thank you!
 -- 
