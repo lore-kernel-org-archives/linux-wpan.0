@@ -1,59 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.47.171.185
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797784101;
-	b=VZeBfrbfLF6+wN7ho8u9LZKZKN/S+saA31W4THZTjN2lP9koZ6Aj8IB/xteXRN/Y10Ly
-	 ioSKWNJTTRHdASIe+pnZj0NvUVaaYGnvGd/+rAROROqdxmtY2u6YW1rCjewQ4OCh0CipX
-	 kdmhN0WXZYGSCeyySeFSYaD0cxUI/txTEVdYe5CpGxKBd8UXZHoD86u1l1cSq/elDiQMg
-	 dPWyrK8U8QSBQrkISz+RLXJQwItZ1w92f/kZXRqgiJCojHQgtLGnEQZnKIuGVk+0HUyFH
-	 jirlaspQnopsku0aeP3hermtyCZ84jH+zXakkh2Gm00cKtSoBEEGA/TmwWc5f6kg8/Q==
+	t=1797837723;
+	b=fmRxTP9dYsdxPMmSnFKWDH/KtBkw0mIwuMyj3UtQhAYBGMKHzxAtZVEgrAFUqAic+17W
+	 eh92jy+5dUkwi4p8cW0GbPdmRaDSHfo8O+1DC4DjA0xar0hPVqkEm3oQsyN8gz354DFFG
+	 QiALIWh0sLML1iAmWNky5GBuqUbBGW5JUeZlGukLFil+ltAX7JuDoRoxvgqRiKKsNr7Ff
+	 ldy5Udx1vgK6D1SrToX6w+Udb4DuIehoJCpDAhFxxWIpRreWjEddH2xEE5/mgejn+KLpV
+	 3wcKw67YK6Y7RZuoeQscbg7xPxetQpus19QhggMrjsOybuFGUZ4L00TvpB1oDM7ygKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784101;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=dvay4KJu7HT0JVSTtY+Boxkd/QGrVaLRSGBeSexuBMc=;
-	b=eGI1mj9s5rW5c+HrbIf0R5byKWgr5PDEkv2F8dIb2JI9jCl/drmhqD7ueFXpHAXShjCE
-	 vuEMpvWttBlj7GxWoAw2AzsycB5Z+G8+dkfaYcNRhVZg9xwkN2FJqrsvDCpLHWgmg3+SB
-	 e1KromJyzaJ5NSLO/Joaed83+gWIvZGPUVQZFmY2RoctD1liCknTwBpz79jI4Cfn8SbOt
-	 kTOzwI/G6McEmA4hNi30RMsr+mOyCxlOAn8mIcw2DQQGitnQXEUyYHMJWo71QDJTXcGUu
-	 XyA4SUGCI+1qjzarjZ1g6NTZ9r6gPiLYGd0leMSB0xSbeihcrArf+o6NarltnpJhP5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797837723;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=x0p/vrEho+ilsLWAgcD/7bBtOhfWUCeqOgWVQqLHncc=;
+	b=yO5A/To+x5JwQSA2FYf5z/JZGTZ5kMGgSngaRTBDJ8zC//NSikvBN0cw4TyhX2wq4v3N
+	 TMUJWox5g0NbeAVEPAQzKo5vdBurJgSaERUGAp0lNwfP2GcgRhXimfJjK9ozWUK/UrKEO
+	 fhgxVmX7cJ/DqUefxYEx24MaEIDl1MiHVM0z9/z1HMHH647jjVyT5++Ht2M8vrNfkbnWU
+	 uVAzTCt+GuDxl6Mm3Qpr7VG9bt3LwdGgEOgKtc539om4TE2SS/N1wYmEOFNnSISMgSDg1
+	 bUCD6em25Ped6sOS/xB/9OjrvK0iy5vYmtuybEJQiggs4ftofDFyboMPPVfbEXWmHCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=datenfreihafen.org;
-	spf=pass smtp.mailfrom=datenfreihafen.org;
-	dkim=pass header.d=datenfreihafen.org header.i=@datenfreihafen.org header.a=rsa-sha256 header.s=2021 header.b=BGOnWKLL;
-	arc=none smtp.remote-ip=78.47.171.185
-Received: from proxima.lasnet.de (proxima.lasnet.de [78.47.171.185])
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C05606A31A;
-	Sun, 20 Dec 2026 16:28:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19C05606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=datenfreihafen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=datenfreihafen.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=datenfreihafen.org header.i=@datenfreihafen.org header.a=rsa-sha256 header.s=2021 header.b=BGOnWKLL
-Received: from [192.168.2.30] (unknown [46.253.254.170])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: stefan@datenfreihafen.org)
-	by proxima.lasnet.de (Postfix) with ESMTPSA id 6221EC08B2;
-	Sun, 20 Dec 2026 17:28:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=datenfreihafen.org;
-	s=2021; t=1797784091;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dvay4KJu7HT0JVSTtY+Boxkd/QGrVaLRSGBeSexuBMc=;
-	b=BGOnWKLLljVqaMfsGTLciDuqSzWsbqYK3+3WpHDoDMlnD1pw6VHalWxyMu/LsW91msJDEP
-	A7AteYUoPiG1SiBHkKio23J/ghKZXgcR8nQ4qYLIxf1VKxGWLQHOrdSY6dqEqGqbbs05Dz
-	s0WBOHCYV9aJWIHF4L06ZdEQcLxruA29HJ1GSrd8wAtme29HUg2k00ogCn1LENA9UgB54X
-	NC9K0E2NYq4elsYc8Q6k5jCC0LEU3PYrC8xcMqsXFc7rBX9Kgo4fc6kZSkPerI8tqqNonK
-	N2XXEgyZDqwzA846k0gt7SnHhgQAHmtdbAQWD0Kk5fh9bJICXQFHkjxLXmOPuQ==
-Message-ID: <909868a8-9a47-476f-96a6-7a5d6c859856@datenfreihafen.org>
-Date: Sun, 20 Dec 2026 17:28:05 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C35606A31A;
+	Mon, 21 Dec 2026 07:22:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53C35606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-03 (Coremail) with SMTP id rQCowABHmGOD0yhreYOPAA--.14010S10;
+	Mon, 21 Dec 2026 15:22:00 +0800 (CST)
+From: wangyang <wangyang25@otcaix.iscas.ac.cn>
+To: linux-wpan@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Subject: [BUG] ieee802154: ca8210: SPI DMA buffers in struct cas_control share
+ cachelines
+Date: Mon, 21 Dec 2026 07:21:39 -0000
+Message-ID: <179783769963.7822.10281705700953087508@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -63,42 +51,57 @@ List-Unsubscribe: <mailto:linux-wpan+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: pull-request: ieee802154 for net 2026-12-03
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: davem@davemloft.net, pabeni@redhat.com, linux-wpan@vger.kernel.org,
- alex.aring@gmail.com, miquel.raynal@bootlin.com, netdev@vger.kernel.org
-References: <20261203111447.305861-1-stefan@datenfreihafen.org>
- <20261218074242.48f8328e@kernel.org>
-From: Stefan Schmidt <stefan@datenfreihafen.org>
-Content-Language: en-US
-In-Reply-To: <20261218074242.48f8328e@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:rQCowABHmGOD0yhreYOPAA--.14010S10
+X-Coremail-Antispam: 1UD129KBjvJXoWxJrWUWFWxtrWruF4Uuw43trb_yoW8GF1xpF
+	ZFkr4UCFy8J34DCay2kr18Zryag3Z5W34UGayktwsYqasFvry7CF12kF15Zr43GryS9ay7
+	uFW7K34xu3WkArDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28C
+	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI
+	8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E
+	87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij2
+	8IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jryl
+	Yx0Ex4A2jsIE14v26F4j6r4UJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2
+	xSY4AK67AK6r4xMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E
+	5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXV
+	WUAwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY
+	1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI
+	0_Gr1j6F4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZE
+	Xa7IU5d9NDUUUUU==
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Hello Jakub,
+Align `tx_buf`, `tx_in_buf`, and the trailing `priv` field in `struct cas_control` (`drivers/net/ieee802154/ca8210.c`) to `ARCH_DMA_MINALIGN` boundaries.
 
-On 12/18/26 16:42, Jakub Kicinski wrote:
-> On Thu,  3 Dec 2026 12:14:47 +0100 Stefan Schmidt wrote:
->> An update from ieee802154 for your *net* tree:
->>
->> Hui Peng fixed problems in the ca8210, cc2520 and mcr20a drivers.
->>
->> Joas Antonio dos Santos ensured that frame submissions are handled correctly in
->> corner cases for the atusb driver.
->>
->> Wentao Liang fixes a pending urb in atusb and ensures references are relased in
->> fakelb and phy.
->>
->> This will be my last pull request for ieee802154, I am stepping down as
->> maintainer. Miquel and Alex will review/ack patches on the list directly.
->> It has been an interesting decade. So long, and thanks for all the fish.
-> 
-> Pulled now, thanks for all the work Stefan! :(
+Affected Location:
+- Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
+- File: `drivers/net/ieee802154/ca8210.c:265`
 
-Thanks for getting this in. No need to be sad. It's all good. It has 
-been a good time. :-)
+```c
+ * spi exchange.
+ */
+struct cas_control {
+	struct spi_message msg;
+	struct spi_transfer transfer;
 
-regards
-Stefan Schmidt
+	u8 tx_buf[CA8210_SPI_BUF_SIZE];
+	u8 tx_in_buf[CA8210_SPI_BUF_SIZE];
+
+	struct ca8210_priv *priv;
+};
+
+/**
+```
+
+Analysis:
+SPI DMA buffer cacheline-sharing defect in `drivers/net/ieee802154/ca8210.c:265` (`struct cas_control`).
+
+Verification:
+LP64 struct offset verification (`gcc -O2`) on representative layouts confirms DMA buffers share the same 64-byte cacheline with each other and adjacent driver state (`tle62x0_state`: `nr_gpio=40, tx_buff=48, rx_buff=52`; `snd_at73c213`: `wbuffer=64, rbuffer=66, lock=88`). Full kernel driver builds were not run.
+
+Note: Verified struct layout still lacks cacheline/DMA alignment on `torvalds/linux` master. Because SPI DMA buffer isolation changes struct layout and requires Kbuild/driver-owner confirmation (no full kernel build or hardware test was run locally), this is reported as a bug report rather than an untested patch.
+
+--
+wangyang
+wangyang25@otcaix.iscas.ac.cn
 
