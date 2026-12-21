@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797837723;
-	b=fmRxTP9dYsdxPMmSnFKWDH/KtBkw0mIwuMyj3UtQhAYBGMKHzxAtZVEgrAFUqAic+17W
-	 eh92jy+5dUkwi4p8cW0GbPdmRaDSHfo8O+1DC4DjA0xar0hPVqkEm3oQsyN8gz354DFFG
-	 QiALIWh0sLML1iAmWNky5GBuqUbBGW5JUeZlGukLFil+ltAX7JuDoRoxvgqRiKKsNr7Ff
-	 ldy5Udx1vgK6D1SrToX6w+Udb4DuIehoJCpDAhFxxWIpRreWjEddH2xEE5/mgejn+KLpV
-	 3wcKw67YK6Y7RZuoeQscbg7xPxetQpus19QhggMrjsOybuFGUZ4L00TvpB1oDM7ygKw==
+	t=1797837726;
+	b=lt3DXEHvFRNsuhavGkfFBLdVEa+CCGcaLP+LlxXbey0lXVISMebIUy9szWi+GEb9Lga+
+	 IkYCHAXbrV7AymkIAEISn01iVrEkvPkneprTdQdYzDXqGUvsnw4gYA7SUwl6CdFnGEHHN
+	 N30tWq8SvEqjsgW+c2b0CdNbkn9JApOYxrvTbIiwVFuCNRx/fRu1FZfzLk/CSRWt5muE7
+	 M/X9DG8K2nNVWPBGc0SNU3uL+f/SDG4wPop/w8jQsJqcxxYmbzzg3g/PfHMpXfo0dyKFW
+	 OTI6wFs14G1b9CEhoBeKOdWX+0MYrD02TUY4bRrSA4j3sNPhca9k06BF4aC7hpKBLvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797837723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797837726;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=x0p/vrEho+ilsLWAgcD/7bBtOhfWUCeqOgWVQqLHncc=;
-	b=yO5A/To+x5JwQSA2FYf5z/JZGTZ5kMGgSngaRTBDJ8zC//NSikvBN0cw4TyhX2wq4v3N
-	 TMUJWox5g0NbeAVEPAQzKo5vdBurJgSaERUGAp0lNwfP2GcgRhXimfJjK9ozWUK/UrKEO
-	 fhgxVmX7cJ/DqUefxYEx24MaEIDl1MiHVM0z9/z1HMHH647jjVyT5++Ht2M8vrNfkbnWU
-	 uVAzTCt+GuDxl6Mm3Qpr7VG9bt3LwdGgEOgKtc539om4TE2SS/N1wYmEOFNnSISMgSDg1
-	 bUCD6em25Ped6sOS/xB/9OjrvK0iy5vYmtuybEJQiggs4ftofDFyboMPPVfbEXWmHCg==
+	bh=Js5FxaYDQwoUqdkQQSkPmLzoNmpaJI8R1tO+slqOcgg=;
+	b=XePFEs/2Zsg+o8CF5tzKPHnqkoL55x32P0kSfPxCEdoLd2M0x9E+Laj4j8fyHRAGq/OQ
+	 PS8QAJai9hSME6JJeTCVLZ7QUMLRVZbdxa1BnPZiA2KgkgmQnxRQcAGjQ2eF8pzxAOz6Q
+	 i0qGhEuw3vNXZ7PTpnF/019bwCX55hJeitCsTbM1qCKGs2iud5NHajnwuZH62aF9StA8Z
+	 xEOSvNyljFmnj7RHwQLm4MUMqC2BBrtj9EqlpgAdTe/6op1kx34TdfNrSqmWTU00SEngh
+	 XX7qkMG88MWO6iEtRTpPrb0QxC3GvGIKBqIz3Q80PeOTrNjFhgW5hXnkyFKI1Koy5Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=otcaix.iscas.ac.cn;
 	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
@@ -25,21 +25,21 @@ Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C35606A31A;
-	Mon, 21 Dec 2026 07:22:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53C35606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9370B606A31A;
+	Mon, 21 Dec 2026 07:22:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9370B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
 Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-03 (Coremail) with SMTP id rQCowABHmGOD0yhreYOPAA--.14010S10;
-	Mon, 21 Dec 2026 15:22:00 +0800 (CST)
+	by APP-03 (Coremail) with SMTP id rQCowABHmGOD0yhreYOPAA--.14010S11;
+	Mon, 21 Dec 2026 15:22:02 +0800 (CST)
 From: wangyang <wangyang25@otcaix.iscas.ac.cn>
 To: linux-wpan@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
-Subject: [BUG] ieee802154: ca8210: SPI DMA buffers in struct cas_control share
- cachelines
+Subject: [BUG] ieee802154: mcr20a: SPI DMA buffers share cachelines with
+ spi_transfer metadata
 Date: Mon, 21 Dec 2026 07:21:39 -0000
-Message-ID: <179783769963.7822.10281705700953087508@otcaix.iscas.ac.cn>
+Message-ID: <179783769963.7822.16536480335890057531@otcaix.iscas.ac.cn>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-wpan@vger.kernel.org
@@ -51,14 +51,14 @@ List-Unsubscribe: <mailto:linux-wpan+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:rQCowABHmGOD0yhreYOPAA--.14010S10
-X-Coremail-Antispam: 1UD129KBjvJXoWxJrWUWFWxtrWruF4Uuw43trb_yoW8GF1xpF
-	ZFkr4UCFy8J34DCay2kr18Zryag3Z5W34UGayktwsYqasFvry7CF12kF15Zr43GryS9ay7
-	uFW7K34xu3WkArDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:rQCowABHmGOD0yhreYOPAA--.14010S11
+X-Coremail-Antispam: 1UD129KBjvJXoW7trykuryUuF4kXFy8Kw15urg_yoW8WF4UpF
+	Wqga1UAF48Jr1ku3WUGr4jvrW5tws5W3y8K348J39YqF9YvryfAF12kF17JF15JFyI9a9r
+	Zr1jqr17u3WkCrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUPmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
 	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI
+	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI
 	8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E
 	87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij2
 	8IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jryl
@@ -71,30 +71,30 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxJrWUWFWxtrWruF4Uuw43trb_yoW8GF1xpF
 	Xa7IU5d9NDUUUUU==
 X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Align `tx_buf`, `tx_in_buf`, and the trailing `priv` field in `struct cas_control` (`drivers/net/ieee802154/ca8210.c`) to `ARCH_DMA_MINALIGN` boundaries.
+Separate DMA-mapped byte arrays (`tx_header`, `tx_len`, `reg_cmd`, `reg_data`, `rx_header`, `rx_lqi`, `rx_buf`, `irq_header`, `irq_data`) from CPU-accessed `spi_message`/`spi_transfer` structs using `ARCH_DMA_MINALIGN` alignment in `drivers/net/ieee802154/mcr20a.c`.
 
 Affected Location:
 - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-- File: `drivers/net/ieee802154/ca8210.c:265`
+- File: `drivers/net/ieee802154/mcr20a.c:421`
 
 ```c
- * spi exchange.
- */
-struct cas_control {
-	struct spi_message msg;
-	struct spi_transfer transfer;
+	/* data of tx packet */
+	struct spi_transfer tx_xfer_buf;
+	struct sk_buff *tx_skb;
 
-	u8 tx_buf[CA8210_SPI_BUF_SIZE];
-	u8 tx_in_buf[CA8210_SPI_BUF_SIZE];
+	/* for read length rxfifo */
+	struct spi_message reg_msg;
+	u8 reg_cmd[1];
+	u8 reg_data[MCR20A_IRQSTS_NUM];
+	struct spi_transfer reg_xfer_cmd;
+	struct spi_transfer reg_xfer_data;
 
-	struct ca8210_priv *priv;
-};
-
-/**
+	/* receive handling */
+	struct spi_message rx_buf_msg;
 ```
 
 Analysis:
-SPI DMA buffer cacheline-sharing defect in `drivers/net/ieee802154/ca8210.c:265` (`struct cas_control`).
+SPI DMA buffer cacheline-sharing defect in `drivers/net/ieee802154/mcr20a.c:421` (`struct mcr20a_local`).
 
 Verification:
 LP64 struct offset verification (`gcc -O2`) on representative layouts confirms DMA buffers share the same 64-byte cacheline with each other and adjacent driver state (`tle62x0_state`: `nr_gpio=40, tx_buff=48, rx_buff=52`; `snd_at73c213`: `wbuffer=64, rbuffer=66, lock=88`). Full kernel driver builds were not run.
