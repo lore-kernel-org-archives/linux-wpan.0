@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798070096;
-	b=x1akjfc01gjSI9auTIfR5eJRh4kXEy2NWzZKr3rh//hRIen5/Ypsmc1dF6UUqUPod6Z/
-	 roMoz6RD0seUdLNMgNUf3j6OjZAXjmE7JekoH/Yx5YiW5kIZ1Bx37gitOBU2tmbJ4DEtF
-	 odxgtGUHX5Gf3VhlKPuDK+AK3RsmaNDp5I/iStKgW3gasPQXysE3H2hsxe7Q+dH/kZNJm
-	 loQFuSAx90kgsvT6tWRtKxrRVTbLQps09c4qHsn7ASglhWDAg+928ivzB3qqtewWxjzOO
-	 rKtqHtCBILgs9WDwbdNybtVRfV2qeQYKB/Pp7wdcbfuxWTigbV+HaQRhyu7/GuZFBNQ==
+	t=1798097766;
+	b=qD2u5dCSeVzBEQLXtrO/gNAamBkAwkiGJXV1pGCQ9nq88cX0vHTuCK+6E7r+f9ap3buj
+	 k0kxhS+FyjTC58Vz3HuDb+kH9LFiIWfhEWDAdWzjKgbgd+a4fSOC5CaDhm6VNphsj6sdJ
+	 aKx7v+yrZFXojCDAkPZCeBgtrXFWSS9Mvj4PgtnO+j3f7LmJobLJ9O/zaDHePwmuedo04
+	 fXOdHqDXBQen5Rh0RmOoLz3tIUvP3Ka3GHlD1y0AuHUXRyShFmyR8o/xguWQsB7RynTB2
+	 1UpSXmrAnbJnzFeDT6x/FVyXm3gpEQMkMFJWNqjftzxqfgb0FucAfGy1vObgwUEKqKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798070096;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=BWRV7ASkYIcPZ5DA60gT240oYHBPYf/yTd2BVwXkZyI=;
-	b=aXTOFn9PDvLCvOJ2tLnnE7LaYrpJLw6SMgqv8ATIlKs+MuuP1KZuWmz28ce8igiqUpTZ
-	 YXdNagBWyyUtfQRCVPKntRjfO3vxl5B7IjqVHds8n2ppVxeuLKUkHgG4eJiWR+FQMgStW
-	 RQLaiHWYdgfO8tS27fJTm2avTRQZ9elY+R4G5VJ5so990NpqvHbOp7nX2l7T7NB0n0vBl
-	 6/Ud+3Dxp1yfoOeTUn0YUOrCNXiSt80TOV6lxyMKlsZCT2VAnCob5+6SUboxUTb2ZiaPg
-	 AH4Z8n6uyzSITVRQYW0EpvlSsbIp4u0i3EMrrgKdzZAhSNAPUNmNHLdZUeLNwyTwiCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798097766;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=MNxocs5cxgroBhg7l6RYZHtXxbsUWBqTMKhgJvREU2c=;
+	b=uTUlHLn9u+ujvne0OoZf+L9n+CAA6GoWkQzEJKNa8eXdDaHhnmgffAZlcNAekSGhSNPW
+	 bA17LnN2g0Vme5cgfnBEQ9t3h7q2D0c12qZECIRBnNMfGJfu8IqS2eQvR7uPAmc+nmtjK
+	 LWgtda12HaOOP45ek46C8qzNLlvzYyYc0HcMq6n5RwS/88k8uLF2pC69K4Hf1zGPPFmnO
+	 RKXwhrk1vX1ieXqZ/PlshMxgzeSCLpFbOK5N+gdhvhgD+RUhpn2xC0xaPfFtstpYYQ4kd
+	 zm6zBzfZV1e8cBqhrDnuOu7wkv/freB7wzcKtPF5R2tY8xojnbqhxURhJA0vfCj8oEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="K/lWLZPV";
-	arc=none smtp.remote-ip=185.70.43.22
-Received: from mail-4322.protonmail.ch (mail-4322.protonmail.ch [185.70.43.22])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dtfDAOf6;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C77A8606A31A;
-	Wed, 23 Dec 2026 23:54:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C77A8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F6E6606A336;
+	Thu, 24 Dec 2026 07:36:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F6E6606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=K/lWLZPV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1798070092; x=1798329292;
-	bh=BWRV7ASkYIcPZ5DA60gT240oYHBPYf/yTd2BVwXkZyI=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=K/lWLZPV9WsRp+FYoYpsuhrQzGQbjoNydGRKc/2tpaOXUl01CX4SNpH1nA3ONgdYW
-	 ZCMMfT35/MLiyhH92wszNYvgUXLD8rinW+v2kI2Ldbum/Uj1vWZ0jt0P9LtNAzoQ6x
-	 ZIm5hVKq+MC7WWNRIg1FqqEMrj/DTMmxFB2yVqAZO9xb++fUsDNgpXwpJyFDQff8mk
-	 meai4Xhff3r0hQO5x+3Sbdx8WXBHqtXafCTPcFt6dX14LqgCdYSyQ+2X7xA2zUxHIb
-	 EyOQpn844/eok0gk0vnWTnU3URnmn4sCPi13tXdlTYqLptg+BQ2/6vNWqEDQ+UQiin
-	 r28sLrP+wr+Nw==
-Date: Wed, 23 Dec 2026 23:54:47 +0000
-To: Alexander Aring <alex.aring@gmail.com>, Miquel Raynal <miquel.raynal@bootlin.com>
-From: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: linux-wpan@vger.kernel.org, netdev@vger.kernel.org
-Subject: [PATCH net v3] mac802154: free the skb when MLME TX is rejected
-Message-ID: <179807008285.459885.511066386899176181@proton.me>
-Feedback-ID: 167971190:user:proton
-X-Pm-Message-ID: 7e85e3cae70e5530415b947f7fdb74be176c34f5
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dtfDAOf6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=MN
+	xocs5cxgroBhg7l6RYZHtXxbsUWBqTMKhgJvREU2c=; b=dtfDAOf6p6AYCkG0qX
+	L/3+uNu5cqBr7QCD3hV9G9r+SvmsqQO3BlT7p7uokZJ9KWUyBwgzcckQWGZ79n3J
+	hT3zl9vqb5bswf+upiDiJ0xH+5uGZUa56pQDFfBz0jOo0OpJc7PGpQqRQ/HUhhY7
+	Ch4i7bTceOGHB7M3xe3r8PxTM=
+Received: from shaos.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgDXnydKyyxr+HNyMw--.54068S2;
+	Thu, 24 Dec 2026 15:35:38 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: Alexander Aring <alex.aring@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: linux-wpan@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH net] mac802154: enforce configured security levels on RX
+Date: Thu, 24 Dec 2026 07:35:38 +0000
+Message-Id: <20261224073538.1581722-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -61,71 +60,111 @@ List-Unsubscribe: <mailto:linux-wpan+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgDXnydKyyxr+HNyMw--.54068S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAFWDJryDWF1UZw18WFykZrb_yoW5KFyDpF
+	nIkrn8Ar1kX3ZrurnxtF4kWryrtrWkJanYyrZ3JFn5A3s8ZryUXFZ2vry2qFy7JFs3Zay5
+	ZF1DGa15Cw1DGaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jY-eOUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwvq+Gssy0siEwAA3g
 
-ieee802154_mlme_tx_locked() returns -ENETDOWN without freeing the skb
-if no interface is open or the netdev is not running. Its callers
-expect it to consume the skb, resulting in a leak on both paths.
+LLSEC rules must be checked before a received frame is accepted. When LLSEC
+is enabled, mac802154_llsec_decrypt() currently returns early for frames
+without the security-enabled bit. For protected frames, it also accepts
+security levels that are absent from the configured mask.
 
-Free the skb before returning from either error path.
+Apply the configured level policy to unsecured frames as level zero, using
+the command identifier for MAC command frames. Preserve the explicit
+level-zero and exempt-device overrides, and reject protected frames whose
+level is not allowed.
 
-I found this during an LLM-assisted review of the MLME TX error paths.
-An earlier review of beacon TX also identified the leak.
+Review of the receive path identified both missing policy checks. A
+deterministic test was added as a temporary built-in initcall in the test
+kernel and called the production decrypt path. It confirmed the behavior on
+the base and patched trees. The affected object builds with W=1.
 
-I reproduced both error paths on net/main using mac802154_hwsim
-by bringing interfaces down during scans and association handling.
-Tracing confirmed that the rejected skbs leaked before the fix
-and were freed after it.
-
-The patched kernel built successfully on x86_64. The in-tree
-selftests were not run.
-
-Link: https://lore.kernel.org/linux-wpan/179370015236.488856.90621354054915=
-25675@kernel.org/
-Fixes: ddd9ee7cda12 ("net: mac802154: Introduce a synchronous API for MLME =
-commands")
-Fixes: 4f790184139b ("net: mac802154: Add a warning in the slow path")
-Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
+Fixes: 4c14a2fb5d14 ("mac802154: add llsec decryption method")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
-v3:
-- Submit the skb leak fix separately from the locking changes.
-- Add error-path test results.
-- No code changes.
+Tested: QEMU baseline/fixed runs with the temporary in-kernel reproducer;
+no existing mac802154 selftest covers this policy path; llsec.o builds with
+W=1 under allyesconfig and allmodconfig. Full-tree builds stop on unrelated
+existing W=1 diagnostics outside this patch.
+Verification summary: https://gist.github.com/shaos26/e9e18a386498d0d4ff5a731f3acecfa6
+Reproducer source is available to maintainers; it is not in the public Gist.
 
-v2: https://lore.kernel.org/linux-wpan/179595738440.2351517.690012207270016=
-2037@proton.me/
+net/mac802154/llsec.c |   46 ++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 42 insertions(+), 4 deletions(-)
 
- net/mac802154/tx.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/net/mac802154/tx.c b/net/mac802154/tx.c
-index 4d13f18f6f..af5003b931 100644
---- a/net/mac802154/tx.c
-+++ b/net/mac802154/tx.c
-@@ -147,14 +147,18 @@ int ieee802154_mlme_tx_locked(struct ieee802154_local=
- *local,
- =09ASSERT_RTNL();
-=20
- =09/* Ensure the device was not stopped, otherwise error out */
--=09if (!local->open_count)
-+=09if (!local->open_count) {
-+=09=09kfree_skb(skb);
- =09=09return -ENETDOWN;
-+=09}
-=20
- =09/* Warn if the ieee802154 core thinks MLME frames can be sent while the
- =09 * net interface expects this cannot happen.
- =09 */
--=09if (WARN_ON_ONCE(!netif_running(sdata->dev)))
-+=09if (WARN_ON_ONCE(!netif_running(sdata->dev))) {
-+=09=09kfree_skb(skb);
- =09=09return -ENETDOWN;
-+=09}
-=20
- =09ieee802154_tx(local, skb);
- =09return ieee802154_sync_queue(local);
---=20
-2.56.1
-
+diff --git a/net/mac802154/llsec.c b/net/mac802154/llsec.c
+index 32565f18897e5..cb3c0cb9c2933 100644
+--- a/net/mac802154/llsec.c
++++ b/net/mac802154/llsec.c
+@@ -1009,14 +1009,53 @@ int mac802154_llsec_decrypt(struct mac802154_llsec *sec, struct sk_buff *skb)
+ 	struct ieee802154_llsec_key_id key_id;
+ 	struct mac802154_llsec_device *dev;
+ 	struct ieee802154_llsec_seclevel seclevel;
++	u8 cmd_frame_id = 0;
+ 	int err;
+ 	__le64 dev_addr;
+ 	u32 frame_ctr;
+ 
+ 	if (ieee802154_hdr_peek(skb, &hdr) < 0)
+ 		return -EINVAL;
+-	if (!hdr.fc.security_enabled)
++	if (!hdr.fc.security_enabled) {
++		/* Unsecured frames have level 0 and still need policy checks. */
++		read_lock_bh(&sec->lock);
++		if (!sec->params.enabled) {
++			read_unlock_bh(&sec->lock);
++			return 0;
++		}
++		read_unlock_bh(&sec->lock);
++
++		/* The command identifier is the first octet of an unsecured payload. */
++		if (hdr.fc.type == IEEE802154_FC_TYPE_MAC_CMD &&
++		    skb_copy_bits(skb, 0, &cmd_frame_id, sizeof(cmd_frame_id)))
++			return -EINVAL;
++
++		rcu_read_lock();
++		if (llsec_lookup_seclevel(sec, hdr.fc.type, cmd_frame_id,
++					  &seclevel) < 0) {
++			err = -EINVAL;
++			goto fail;
++		}
++
++		if (seclevel.sec_levels & BIT(IEEE802154_SCF_SECLEVEL_NONE)) {
++			rcu_read_unlock();
++			return 0;
++		}
++
++		if (!seclevel.device_override) {
++			err = -EINVAL;
++			goto fail;
++		}
++
++		dev = llsec_lookup_dev(sec, &hdr.source);
++		if (!dev || !dev->dev.seclevel_exempt) {
++			err = -EINVAL;
++			goto fail;
++		}
++
++		rcu_read_unlock();
+ 		return 0;
++	}
+ 	if (hdr.fc.version == 0)
+ 		return -EINVAL;
+ 	if (hdr.sec.level == IEEE802154_SCF_SECLEVEL_NONE)
+@@ -1048,9 +1087,8 @@ int mac802154_llsec_decrypt(struct mac802154_llsec *sec, struct sk_buff *skb)
+ 		goto fail_dev;
+ 	}
+ 
+-	if (!(seclevel.sec_levels & BIT(hdr.sec.level)) &&
+-	    (hdr.sec.level == 0 && seclevel.device_override &&
+-	     !dev->dev.seclevel_exempt)) {
++	/* Level 0 was rejected above; all other levels must match the policy. */
++	if (!(seclevel.sec_levels & BIT(hdr.sec.level))) {
+ 		err = -EINVAL;
+ 		goto fail_dev;
+ 	}
 
