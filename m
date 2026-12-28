@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798422539;
-	b=JaRhKU0do+ddmoUR5X2euhzmPlpxOCR5yflkEqm6YfUf05FVhw8WuWy0cDpHLVTZYEfC
-	 JlCt2paF1ejUbX6ypz4CF2dS+sb9+9ab6bEp2L8xBNbO15B1XHQFUnYbAxGF5qz639el7
-	 yWcCGeOwQyXVBbcO7TYWvcPe57VQ0VXLkLszAA0JEI6vx388OQpoi1GsxAEFvVBZYKHpE
-	 H5TESL2ci//0Gt5o48bvfUa7rugI+9XeQ1WL45nlQj3rrZHZbtc+RJVYQzieCEgF/yzFo
-	 th/XL0tyfW5CVS57wFG43vR6m4Rpf0pW3hAnZ/afFc2pl/JX7FWbp84pnAHP/g52z8w==
+	t=1798422586;
+	b=Z/Ar55YyBUGYICt6Sn9Yjl8dUnrge8pcfDnTRd6DVhqIEYhqZYrq2KgC62YkV4r6hpiY
+	 I6zE+Ik/zpTX5rIDuMC6mdAP5ql2SJhLSYvoNXdke8+YjBhjje12Aj4jzhd9NY5gFTfIY
+	 i/+yQjSsOwfU5rwCN0XQJPRRTl4X97uszzktY9IYC8Ll/peUDkDXwo5ngACmszz2Og5Wi
+	 HTHd8lb6SVwzK0SxK01Z31dEbUI8qbrHFNa+j13CsrdCRBiWrofLe0kD5Al/Ef4ESYUD4
+	 TU+Hz8khKqhiFemu7adGcL5HKAWBqFMJ8NTdWi8ySM26B+5aDpVBQQdqAGFcjTndx6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798422539;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kN3+5LRuw0HIeKdCNoU5PiPBSM9MQnJfRnluLufKp2E=;
-	b=VMoOlaGO1Caq8qerXWfUrO3Ik7nExLSyBE/tAk7A/b+0YMMJ8K1mk3tDs68pogjpA2sC
-	 fpIR2ZNrZDw00HVAhIL9IMsBVkxbgOTot2vd7P4yOABwFYfXnpyzIA0RoIJ3B/cfn6U49
-	 mvIrlXslVheoAhzTFq6DOWq2PlCXrHW1seD9ejNHimgNJGUZfJatK+uGgxGXZHY/cosk+
-	 YAhk5Iqm7eEl7ghFEK3SKXKXbpbHMmWfKzuL3xESmNA/wBK+N9DfJUsyOZW1+kDyIicDB
-	 lCVcKisqHlrYtXYyo4iHC59Bc5aaW/fQVN6v8uW02JqqFN1iTawtpt7Ei7USHRcAqRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798422586;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=B6CWN+4b+9C1BcDbHxeZmjTO8MR2gL9eC45tHPB8XR/zhHjFJ2PsbLDOmQ4cUigr0cMZ
+	 SuCD6RecdzhUhUZjz88KhJg0EAX1Kl+Co28LTIWVzcfI32xSZVgkr06tSlqB4Q3aeXMsk
+	 MMOiQJ8KgE+DH4x+NJo3QzSbBJy9cH9n2KbYKtGPIWBgXr5SUAURvZRrSwiaiGG+o0TyT
+	 +fhPpQzkSwsFYPuXsE0QhhJEc/Hm4UNOCotB7h0Bc5SaafM3cAeyNa5DZM8bn1QyKLeDb
+	 G1B4EKMfyiuWMji9Rp2qlqsEkEr3enbKUBZH+9U0gbrUSjBzIydQjKgk4qpxKZB17Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=O3Pfwj2h;
-	arc=none smtp.remote-ip=185.70.43.102
-Received: from mail-43102.protonmail.ch (mail-43102.protonmail.ch [185.70.43.102])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fV+r2phx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A6B606A32A
-	for <linux-wpan@vger.kernel.org>; Mon, 28 Dec 2026 01:48:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58A6B606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48904606A31F;
+	Mon, 28 Dec 2026 01:49:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=O3Pfwj2h
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1798422536; x=1798681736;
-	bh=kN3+5LRuw0HIeKdCNoU5PiPBSM9MQnJfRnluLufKp2E=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=O3Pfwj2hJvtFTYrY2LGNANCXf/443yOBSJLUkGKsnh/T6hd5WJvjFydJU2ZuS7iyu
-	 +anOqOWGLake2mHMwEa28qLggKeTmyPIDj1kjDbuMpgrrUHuzNi6yQu9+G7gs3RbZK
-	 ZyzZZCX2NvLshw5HM0Z/u4n7HEslvLlIjdFbQJcmoEU7FQb7XvHIf2TurZKaekmLAY
-	 +5DUExymAR6vWy51Kd3MRWTf3IUuMjF06243OI1IHDVQGsbsfo3M0DO5Wgui9Gl7KK
-	 sPmnQB2t1HglCqcwXvBj4arpO7Tc1234O+MRRpOUG3CZzC5JAtR96dCFX/NAOVqoi4
-	 +u9ioExiJerwg==
-Date: Mon, 28 Dec 2026 01:48:51 +0000
-To: Alexander Aring <alex.aring@gmail.com>, Miquel Raynal <miquel.raynal@bootlin.com>
-From: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: linux-wpan@vger.kernel.org, netdev@vger.kernel.org
-Subject: [PATCH net] ieee802154: hwsim: honor LQI when creating a new edge
-Message-ID: <179842252700.2166497.4448128119785460760@proton.me>
-Feedback-ID: 167971190:user:proton
-X-Pm-Message-ID: 2d098709b51a66303d0c14453ef50b764a939e79
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fV+r2phx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B4E21F000D9;
+	Mon, 28 Dec 2026 01:49:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798422585;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fV+r2phxwwYux25K/9Xvjay0t1RR8Oltj9wVaMtHw1u9p0P4ni3UwvkB/Cly1sibO
+	 zdpWKupyQJzM1pnMs/24NCFaSL9sEjVQxx0kZikfMlJOo0N4ymNP1PIVD5eYRTw0vt
+	 kbrJSRNQUS0IErhE+BpkyE/c4yv4bIyrkdhPDWQl/eQt2FKAOd3zdae351cMVxPog0
+	 Phagj/oZvVGLyWG3cyOvnHmpiktsq53H149OKk/FggVdfLXeUbiSe+t9IewLG1AsCp
+	 yFyNgsQGiEiWnhs2LmZrySf9JHZ6rpi5agNtYNETH/SBpRSAxV/gkSNdQsZUQZeGJb
+	 MwTWdBrEcuhzg==
+From: netdev-bot+sinfo@kernel.org
+To: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: Alexander Aring <alex.aring@gmail.com>,
+ Miquel Raynal <miquel.raynal@bootlin.com>, linux-wpan@vger.kernel.org,
+ netdev@vger.kernel.org
+Subject: Re: [PATCH net] ieee802154: hwsim: honor LQI when creating a new edge
+Date: Mon, 28 Dec 2026 01:49:45 +0000
+Message-ID: <179842258512.3287.13618808579255629459@kernel.org>
+In-Reply-To: <179842252700.2166497.4448128119785460760@proton.me>
+References: <179842252700.2166497.4448128119785460760@proton.me>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -61,75 +62,22 @@ List-Unsubscribe: <mailto:linux-wpan+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-hwsim_alloc_edge() ignores its lqi argument and always stores 0xff, and
-hwsim_new_edge_nl() ignores the optional MAC802154_HWSIM_EDGE_ATTR_LQI
-attribute and passes a hard-coded 0xff.  An edge created with NEW_EDGE
-and a specific LQI is therefore reported as 0xff by GET_RADIO until
-SET_EDGE is called.
+Hi!
 
-Store the provided LQI in hwsim_alloc_edge() and parse the optional LQI
-attribute in hwsim_new_edge_nl(), keeping 0xff as the default when the
-attribute is absent.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Verified over Generic Netlink that default, 0x00, 0x80, 0xff and 0x42
-are returned by GET_RADIO, that SET_EDGE still updates LQI, and that a
-received frame reports the configured edge LQI via WPAN_WANTLQI.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Fixes: f25da51fdc38 ("ieee802154: hwsim: add replacement for fakelb")
-Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
----
- drivers/net/ieee802154/mac802154_hwsim.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-diff --git a/drivers/net/ieee802154/mac802154_hwsim.c b/drivers/net/ieee802=
-154/mac802154_hwsim.c
-index 056e64b31b..4ec6a36646 100644
---- a/drivers/net/ieee802154/mac802154_hwsim.c
-+++ b/drivers/net/ieee802154/mac802154_hwsim.c
-@@ -558,7 +558,7 @@ static struct hwsim_edge *hwsim_alloc_edge(struct hwsim=
-_phy *endpoint, u8 lqi)
- =09=09return NULL;
- =09}
-=20
--=09einfo->lqi =3D 0xff;
-+=09einfo->lqi =3D lqi;
- =09rcu_assign_pointer(e->info, einfo);
- =09e->endpoint =3D endpoint;
-=20
-@@ -583,6 +583,7 @@ static int hwsim_new_edge_nl(struct sk_buff *msg, struc=
-t genl_info *info)
- =09struct hwsim_phy *phy_v0, *phy_v1;
- =09struct hwsim_edge *e;
- =09u32 v0, v1;
-+=09u8 lqi =3D 0xff;
-=20
- =09if (!info->attrs[MAC802154_HWSIM_ATTR_RADIO_ID] ||
- =09    !info->attrs[MAC802154_HWSIM_ATTR_RADIO_EDGE])
-@@ -594,6 +595,9 @@ static int hwsim_new_edge_nl(struct sk_buff *msg, struc=
-t genl_info *info)
- =09if (!edge_attrs[MAC802154_HWSIM_EDGE_ATTR_ENDPOINT_ID])
- =09=09return -EINVAL;
-=20
-+=09if (edge_attrs[MAC802154_HWSIM_EDGE_ATTR_LQI])
-+=09=09lqi =3D nla_get_u8(edge_attrs[MAC802154_HWSIM_EDGE_ATTR_LQI]);
-+
- =09v0 =3D nla_get_u32(info->attrs[MAC802154_HWSIM_ATTR_RADIO_ID]);
- =09v1 =3D nla_get_u32(edge_attrs[MAC802154_HWSIM_EDGE_ATTR_ENDPOINT_ID]);
-=20
-@@ -623,7 +627,7 @@ static int hwsim_new_edge_nl(struct sk_buff *msg, struc=
-t genl_info *info)
- =09}
- =09rcu_read_unlock();
-=20
--=09e =3D hwsim_alloc_edge(phy_v1, 0xff);
-+=09e =3D hwsim_alloc_edge(phy_v1, lqi);
- =09if (!e) {
- =09=09mutex_unlock(&hwsim_phys_lock);
- =09=09return -ENOMEM;
---=20
-2.56.1
-
-
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
