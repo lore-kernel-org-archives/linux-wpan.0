@@ -1,74 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637576;
-	b=QgXQ+0XsAsB08Gh125Z1kw9Nb9PSzVHb73YPchjfjMJ98lxp3riEStvJ7CMq2QQAznTy
-	 6fbLnjzii2v9emV54sxqCEtfQLm/hzL1jJueBL/S6TFnaXUqieBah+c/efEMMCMRVBIlw
-	 4C4N2X2QZVVYUToxc0z8MhgOLpz07pcg19KjtUMlEsulYypfClw/qTLaxtgYjBsvpOTlf
-	 Rg76kxZZ5ad4jZ8XNsVXZiM8wiqQTcmh21RGvdYZKbCrOnBuM3dcQRYFG4ceQDksbPciq
-	 Syi3IuWbmnHSgaO7A4HSFtFZR660nr0monK/MzeT4lL4sabPEvQSI9vaLZvtR6OVZrg==
+	t=1798653113;
+	b=gQ1skOFJ1cqHsfBOihXrFSsE31A57xgZg+UuqqSnl+2UWFVnrAezGyk/2RK6UWvWNakb
+	 /o1WxDt1fA6nhS0t4UnoWqsS1ui+Qg+bsXByyrqV2zr3/P3fdNqXWiX2v/nyil3OMpMcJ
+	 nyAa4IWW+17HGCuZantvTPRZAQOBXfKTn4qJUt/7ob3lS8B/DiJ295JHnjer4/jM6fcQR
+	 aW/nkivO7fZb6mJG8VhY9K/Q9fAdMZPf53rQ+1UvQAUJ7wIkUbeynWNgwr7LVcxmnRk/c
+	 zkxHFqeWtOOv5X3w4KZmkrUDsdduMPRs64CldBQW+h9r6KtVb7ZdV7W8Mtdq4FaIFrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637576;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798653113;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=R7bjZq3DPMknhrmuinTHt6s4Ge2rObYjW6b71YyRlVQ=;
-	b=uTVJKUOiBXttlE36U+LKmbNqGRvKfjXZvHu3PrRhaTgpZE7p8V0J8pAst9gZLcH3fhhv
-	 MFP4ZGR1sIcOzzqAQLkpV8z+qG3YfvBc55UPDmPQHfORzJPthbOva2OedC4HAHN8pwgZ7
-	 uMIQn+GnlfQbRGbRF9gZ3+Eoef5U91Eau7DE3oT3EkWalkHBIG1vLj7aCUWIEf/OM4Yo2
-	 urP+LLh4EboLBIQhYqdBlni1rbhZt/TmFveOTQBG713dHXdU3KnubInh55eUucU4mnyYp
-	 ZryMPSvvwwavOy7WbEr5PSlF7AQTbfI7LdMSY30CodjDeUx6x3mOk21w4Zx2xXJCvuQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=b4vXhY+NNHv7obbscqxPlJLRtcvz6pcf1AO3UJ7k+BU=;
+	b=37nLKIMd0/dH1X/ppIye1JPQ8xKqpGVN8H9myp13/7yHQIXpTXvMRefNF0Y953meueH9
+	 Rjd9Zc/Cct5BNCb3hiQ+SD+LTBzk7H3GsqOBaOToFNIrSewegrOvrYeisaJfMcZQAgjia
+	 V5vlTn8ms8JhSlX7c7eG+fVgPaVu6QW2w89ciC8BdZKXrIUUs6/5jZiYI24Ra18kt6sb0
+	 gX/u237RmrBxeXKyZ5KLtF+KsYAYQqm1Y2ASlV2MD5cXktZoJzmAcKBAi0llab7ubGmr7
+	 aSTr0560KlGXf8u6WcUx4Fyz9w29p8lhKNwBjfQEe1RblJN7i78EzfJ8IPDAEna+USw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N0BmVhyt;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=trP1vtyG;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B153F606A335
-	for <linux-wpan@vger.kernel.org>; Wed, 30 Dec 2026 13:32:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B153F606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB9D4606A684
+	for <linux-wpan@vger.kernel.org>; Wed, 30 Dec 2026 17:51:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB9D4606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N0BmVhyt
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94b0b5cdadfso1432394185a.1
-        for <linux-wpan@vger.kernel.org>; Wed, 30 Dec 2026 05:32:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=trP1vtyG
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bbf590f4fdso2746839a91.1
+        for <linux-wpan@vger.kernel.org>; Wed, 30 Dec 2026 09:51:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798637574; x=1799242374; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=R7bjZq3DPMknhrmuinTHt6s4Ge2rObYjW6b71YyRlVQ=;
-        b=N0BmVhytdKw4EgEbBWznZPPEQG7F1VLo4+kH/MkWCso6w4hlLw1rDgLnIWu41mkrL6
-         /QkTtH1dhlKrycsrkTPFSsvQkFdhTEsk5WFzg6xv8QCZz8gm6jAXVaba7yf9FNd56bx5
-         wKqWGEQ2eLewXZT1drNIpzsn0JeA6ZLAAEJuD5PIJDWAOd/Y9moBeSODD6pzJAr47uQl
-         y2t/IU7FAiBqaI18M28Fn8uR3eHbS0n6YMBwSziiP0tVNH7mX9UcttyO0pU61LfKoE4n
-         3rJ1mQatLfffRQ6G9Mp1J3p7RyqtHVbo2VqROAyIluyaC1XotZJF0csKwW5XRsopDng7
-         votw==
+        d=gmail.com; s=20260707; t=1798653112; x=1799257912; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=b4vXhY+NNHv7obbscqxPlJLRtcvz6pcf1AO3UJ7k+BU=;
+        b=trP1vtyGBxz2NWl2/3RjQwvLy0cnF8SSqryQ+gZxuc0vWgzTN1Mf1l8CvuSUYmn7/q
+         1YTZxYFfhZIzG6WKzAjrC0te0fNeqjI8TXHK0RwLVoPZK6b8B2wsJ/Gcsl920u6CW8TF
+         q9tgaAuYrVrncx7TC7B6ZIKG2F1Zyk9VHnrNqZbSvEdRkdSJ4uAxC1ctZrpN9xB9xsrL
+         joQYbzWhbOCbUIcn3dsiO2JniMTjZLv/MxGZBKCrg+eKUmPGIHahCTZiNqX4R/SrQV0F
+         SFL8UNYalkX5oyXxDDRiDxLlnW3fQCxJDgXiQxwNHACeHMXAS4agpflD3GuT3AD+Aw9z
+         st9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798637574; x=1799242374;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798653112; x=1799257912;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=R7bjZq3DPMknhrmuinTHt6s4Ge2rObYjW6b71YyRlVQ=;
-        b=IWF6PPaE9vhoPrtzYecdUtf9O+qCs9qFUPeu9PEu/J5Vav9CO6TfJJX97hafki8an8
-         K34u7A/qbD6FC61JPjr+8Sw2WE97YvR3LqEFz+Tq3aakTOnKByCa3MpiZupUsevDKWcn
-         UdaYqSpVjy+6f1ahG0cC5dUpjfTMeg/u5jz3DKpj9QhYVrLv6JMEIkbuvrsdbgHpa+XN
-         v0QQ0SEQP9Gfbh5ejOeuHY8yQlUIr4qFvdZVJ5D5Bs3bqllY8ItLNkHxq+nEwTinCQol
-         5qZuxOoXQ+sbkZo38HXtd5c0wEqgPv7vgbrApyZjvxm7vNMAztGAWR1CG2kz6DT63upj
-         MDzA==
-X-Forwarded-Encrypted: i=1; AL+hErFBEKSwIHBe9dCRYJUUq8ZiuKOZLGCh9KKx8e3M+VUTq1WdqeFrcg3yvW3zQ8rr/vshNs8sHaExDR6g@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8jSvNPHH7QMVvHDk57T/rRjq05G2xGQscKbUpENFxL3K3thLB
-	bJfRo+Fxni95Q4AEnu3wMWdZzzwmabJqOErtZfYGjpqHxYUQ1Mmlz0xaqUBd/aPnJv84gpINgmc
-	vJey5mFNSOQ==
-X-Received: from qknri6.prod.google.com ([2002:a05:620a:8f86:b0:952:5043:a7be])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:f06:b0:952:eb7c:8b38
- with SMTP id af79cd13be357-9562c4dab48mr4378381685a.32.1798637574255; Wed, 30
- Dec 2026 05:32:54 -0800 (PST)
-Date: Wed, 30 Dec 2026 08:32:53 -0500
-In-Reply-To: <Kjd4UY_IMpUxRVZUbsSWqatQrwwsq-AE2sduSekp83hnxeVUkuGRLAEc_mQ4CGmWLdXmnScMePr4R8ibYh1ehv8OLOQxYJ8N4AHjg3teDVA=@proton.me>
+        bh=b4vXhY+NNHv7obbscqxPlJLRtcvz6pcf1AO3UJ7k+BU=;
+        b=b9EVJRuIoEWrDH0nGMXjK13UDGl6Hvul3EEW1LOic85npD7G02RFmAEbXBTvNrad//
+         hJvrVXsxTju15ZfzK9qH8s2oTWNs7lTz+oQP+AlLevBg/ENMcS/3oVtIzX4BelO8aKEW
+         HAbJftn/skJug5dD9NgeiI5aaaOkWWCUQPAIExvKqd9avsPmT5XIYqbwWI4AUsGnkhZ/
+         oIlPZqnJTNlVuQ/jNq9s4vEDV4Emw8KdNo+Oxl1dnQpPvv4jyQAQOoReubFj33YENe3U
+         88J4mDkPLhI4aSE19KUKhajUUFDSr2P8aZmNmUhrgnO1+xQNkLBN5sObXCoalDiuSIbx
+         3oUw==
+X-Forwarded-Encrypted: i=1; AL+hErFuj+xY2l4EbGrFN2pIGtpzaLYO6lrUmFyhEQHKAk7453xGyNJk2a6bMI+4aGw3GaSs9FN+6NOiZVbn@vger.kernel.org
+X-Gm-Message-State: AB4q+uFrYj9wPeUtti82sj2m5RjzRwGxnwdH8darTQv3RgoPK/OjP3ob
+	ZoQDn25JYNH0yTsrQudyH6Tml0nSeULrjPMOS3qTML7w7l0Zyfze+Bfp
+X-Gm-Gg: AZFdTZcjw03cKbWWmz2195o7sDzIXsPwsTVB1XYgWyFnGxo5WPExzdhbjy7xauVNazl
+	5VQmaHldpOkHDlmA2gc9rIBQr9MCeySVNCa/speum5+T2mWqk1eRLMd4CS5f08wLKMxOjFxvuoJ
+	Wq9fmEJJMKpZEdq72/IHgYSgSAK+uixyfOd/MQQc0NdgZ41vF36uoH+JNpoN/4WksUIkrYo4ZKV
+	zG+FSSzD9cV3n1AzU0yiNdvXBvxvdpFKhQ+lHhxXi2huT4+GBxYnBTAZGw3SSUTX3gahlES0Mpu
+	nV2DXrwN2Dc0+tmeNSmi3j4y9jYFJQOerjQ5ixSrSfgDFQ7NAkhKN1o5yaij1wrcF+MRcYPpJRR
+	Hc3dvZrdbYplL7xZHF+r1KWc8m8pc7sE/kaPgCPS05DXg/gGaLpSvWpJLCswYdAdM1fWmINTcKA
+	X6acOwdnlTAtH7USR44npiBdO/j1lI48K1OaqXzkTR6pySu4AYAyiy6KfKE23XIVuANxAmCEk7Q
+	+gHIUCKdZ2B5E+1CfEO9UTkirbOTW2BK7un4Da3GVbs84hVfD2VxDkjfze6L34AdYgfjj2mrSjY
+	Kz1POwTw/f1vMeR/92IcJZQSa+Dakf+kGn4=
+X-Received: by 2002:a17:90b:3bc3:b0:3b9:b547:abc6 with SMTP id 98e67ed59e1d1-3bbbb486d1bmr21483320a91.13.1798653112065;
+        Wed, 30 Dec 2026 09:51:52 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcaa9cb2bfsm13439551a91.3.2026.12.30.09.51.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 09:51:51 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Stefan Schmidt <stefan@datenfreihafen.org>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Fan Wu <fanwu01@zju.edu.cn>,
+	Hui Peng <benquike@gmail.com>,
+	linux-wpan@vger.kernel.org,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ieee802154: cc2520: disable fifop_irqwork on probe failure
+Date: Thu, 31 Dec 2026 01:51:45 +0800
+Message-ID: <20261230175145.1826928-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wpan@vger.kernel.org
 List-Id: <linux-wpan.vger.kernel.org>
 List-Post: <mailto:linux-wpan@vger.kernel.org>
@@ -77,107 +103,53 @@ List-Subscribe: <mailto:linux-wpan+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-wpan+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wpan+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261230034743.1481558-1-willemb@google.com> <Kjd4UY_IMpUxRVZUbsSWqatQrwwsq-AE2sduSekp83hnxeVUkuGRLAEc_mQ4CGmWLdXmnScMePr4R8ibYh1ehv8OLOQxYJ8N4AHjg3teDVA=@proton.me>
-Message-ID: <willemb.259bab833f239@google.com>
-Subject: Re: [PATCH net] ieee802154: 6lowpan: avoid read beyond tail on
- PF_PACKET sends
-From: Willem de Bruijn <willemb@google.com>
-To: Lee Keon-Hyeong <leegun25@proton.me>, Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, Alexander Aring <alex.aring@gmail.com>, 
-	Miquel Raynal <miquel.raynal@bootlin.com>, linux-wpan@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Lee Keon-Hyeong wrote:
-> On Wednesday, December 30th, 2026 at 12:47, Willem de Bruijn <willemb@google.com> wrote:
-> 
-> > Validate the IPv6 network header length in lowpan_xmit() with
-> > pskb_may_pull(), instead of repurposing hard_header_len.
-> > 
-> > This matches the behavior of net/bluetooth/6lowpan.c and other L3 devices
-> > with hard_header_len == 0, such as ip6_tunnel, sit, and gtp.
-> > 
-> > Commit 87a93e4eceb4 ("ieee802154: change needed headroom/tailroom") moved
-> > 802.15.4 MAC headroom into needed_headroom. And repurposed hard_header_len
-> > as sizeof(struct ipv6hdr) to make AF_PACKET SOCK_RAW reject frames shorter
-> > than an IPv6 header.
-> > 
-> > The non-standard hard_header_len makes AF_PACKET set skb->network_header
-> > 40 bytes beyond the IPv6 header. Which makes lowpan_header_compress() read
-> > ipv6_hdr(skb) past skb->tail on 40-to-79-byte frames (and wrong payload
-> > bytes on larger frames).
-> > 
-> > Discovered by Sashiko review; tested over mac802154_hwsim with AF_PACKET.
-> > 
-> > Fixes: 87a93e4eceb4 ("ieee802154: change needed headroom/tailroom")
-> > Signed-off-by: Willem de Bruijn <willemb@google.com>
-> > 
-> > ---
-> > 
-> > This issue was discovered in the process of removing dev_validate_header()
-> > and min_header_len in [1].
-> > 
-> > [1] https://lore.kernel.org/netdev/20261129163327.893403-1-willemb@google.com/
-> > ---
-> >  net/ieee802154/6lowpan/core.c | 3 +--
-> >  net/ieee802154/6lowpan/tx.c   | 3 ++-
-> >  2 files changed, 3 insertions(+), 3 deletions(-)
-> > 
-> > diff --git a/net/ieee802154/6lowpan/core.c b/net/ieee802154/6lowpan/core.c
-> > index 6a8d6852cb93..0c84614e9bb1 100644
-> > --- a/net/ieee802154/6lowpan/core.c
-> > +++ b/net/ieee802154/6lowpan/core.c
-> > @@ -109,8 +109,7 @@ static const struct net_device_ops lowpan_netdev_ops = {
-> >  static void lowpan_setup(struct net_device *ldev)
-> >  {
-> >  	memset(ldev->broadcast, 0xff, IEEE802154_ADDR_LEN);
-> > -	/* We need an ipv6hdr as minimum len when calling xmit */
-> > -	ldev->hard_header_len	= sizeof(struct ipv6hdr);
-> > +	ldev->hard_header_len	= 0;
-> >  	ldev->flags		= IFF_BROADCAST | IFF_MULTICAST;
-> >  	ldev->priv_flags	|= IFF_NO_QUEUE;
-> > 
-> > diff --git a/net/ieee802154/6lowpan/tx.c b/net/ieee802154/6lowpan/tx.c
-> > index d346e906e41e..5cf71c1e21ca 100644
-> > --- a/net/ieee802154/6lowpan/tx.c
-> > +++ b/net/ieee802154/6lowpan/tx.c
-> > @@ -255,7 +255,8 @@ netdev_tx_t lowpan_xmit(struct sk_buff *skb, struct net_device *ldev)
-> > 
-> >  	pr_debug("package xmit\n");
-> > 
-> > -	if (skb->protocol != htons(ETH_P_IPV6)) {
-> > +	if (skb->protocol != htons(ETH_P_IPV6) ||
-> > +	    !pskb_may_pull(skb, sizeof(struct ipv6hdr))) {
-> >  		kfree_skb(skb);
-> >  		return NET_XMIT_DROP;
-> >  	}
-> 
-> This appears to regress AF_PACKET TX_RING with PACKET_LOSS enabled.
-> 
-> Moving the length check to lowpan_xmit() causes short frames to
-> hit the out_status path in tpacket_snd() instead of tpacket_error,
-> leaving the slot in TP_STATUS_SEND_REQUEST without advancing the ring.
-> 
-> Confirmed on mac802154_hwsim: with PACKET_LOSS=1, a short frame
-> causes repeated ENOBUFS errors and blocks subsequent frames.
-> 
-> Can we preserve the existing behavior here?
+cc2520_probe() registers the devm-managed cc2520_fifop_isr() handler
+before requesting the SFD IRQ and calling cc2520_register(). On
+failure, the err_hw_init path only calls flush_work(&priv->fifop_irqwork)
+before mutex_destroy(&priv->buffer_mutex) and returning.
 
-Thanks for the report!
+Because the devm-managed FIFOP IRQ remains active until
+devres_release_all() runs after cc2520_probe() returns,
+cc2520_fifop_isr() can fire after flush_work() returns and re-queue
+priv->fifop_irqwork. The worker then runs after buffer_mutex is
+destroyed and priv and priv->buf are freed by devres, causing a
+use-after-free.
 
-The issue here is returning NET_XMIT_DROP, which is interpreted as
-transient backpressure, rather than persistent failure.
+Use disable_work_sync(&priv->fifop_irqwork) in err_hw_init, matching
+cc2520_remove(). priv->fifop_irqwork is initialized before any jump to
+err_hw_init, so disabling it is safe on all error paths.
 
-Return NET_XMIT_OK should fix it. And should be the return code for
-all non-transient errors, as it is in the other quoted drivers like
-sit_tunnel_xmit.
+Fixes: 0da6bc8cc341 ("ieee802154: cc2520: adds driver for TI CC2520 radio")
+Cc: stable@vger.kernel.org # v6.10+
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Notes:
+  Compile-tested on x86_64 gcc 15.2.0 (CONFIG_IEEE802154_CC2520=y/m,
+  make W=1, 0 warnings). Reproduced pre-fix KASAN slab-use-after-free
+  (assign_work / move_linked_works) and verified 10/10 clean iterations
+  post-fix in QEMU with a mocked SPI/GPIO harness; not tested on
+  physical hardware.
 
-NET_XMIT_DROP is a qdisc return code that tpacket_snd() interprets
-as transient backpressure (retry same slot). Working around that in
-this driver, in this one branch, is not a correct long-term strategy.
+ drivers/net/ieee802154/cc2520.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-But we should not break behavior indeed! Will respin.
+diff --git a/drivers/net/ieee802154/cc2520.c b/drivers/net/ieee802154/cc2520.c
+index 6d1e24b..49b7017 100644
+--- a/drivers/net/ieee802154/cc2520.c
++++ b/drivers/net/ieee802154/cc2520.c
+@@ -1153,7 +1153,7 @@ static int cc2520_probe(struct spi_device *spi)
+ 	return 0;
+ 
+ err_hw_init:
+-	flush_work(&priv->fifop_irqwork);
++	disable_work_sync(&priv->fifop_irqwork);
+ 	mutex_destroy(&priv->buffer_mutex);
+ 	return ret;
+ }
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.53.0
 
-pw-bot: cr
